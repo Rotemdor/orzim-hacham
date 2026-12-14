@@ -1,0 +1,3212 @@
+
+
+/* Base site styles | עיצוב בסיסי של האתר */
+/* Shared layout and typography | פריסה וגופנים משותפים */
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    direction: rtl;
+    font-family: "Rubik", Arial, sans-serif;
+}
+[hidden] { display: none !important; }
+
+/* Keep the quiz below the game until all three game stages are completed. | פתיחת השאלון רק אחרי השלמת שלושת שלבי המשחק */
+body.game-locked #quiz {
+    display: none !important;
+}
+
+.main-nav a[aria-disabled="true"] {
+    opacity: .45;
+    pointer-events: none;
+}
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible {
+    outline: 3px solid #204f3f;
+    box-shadow: 0 0 0 2px #fff;
+    outline-offset: 3px;
+}
+
+/* Fixed navigation; hidden only while the game is in view. | ניווט קבוע שמוסתר בזמן הצגת המשחק */
+
+/* Learner name next to the fixed navigation, without changing its layout. | מיקום שם הלומד לצד הניווט */
+.nav-learner {
+    position: fixed;
+    z-index: 1000;
+    align-items: center;
+    gap: 5px;
+    border-radius: 50px;
+    color: var(--green);
+    white-space: nowrap;
+    transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+}
+.nav-learner strong {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+}
+/* Hide the greeting along with the navigation during the full-screen game. | הסתרת הברכה בזמן משחק במסך מלא */
+
+/* Opening scene | מסך הפתיחה */
+
+.start-button, .primary-button {
+    display: inline-block;
+    border: 0;
+    padding: 10px 29px;
+    color: white;
+    background: var(--green);
+    border-radius: 36px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: transform .2s, background .2s;
+}
+.start-button:hover, .primary-button:hover {
+    background: #2d6a53;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Keep the opening call-to-action proportional to the smaller title. | התאמת גודל כפתור ההתחלה לכותרת */
+
+/* Intro with Roni and the garden | אזור ההיכרות עם רוני והגינה */
+.story-intro {
+    position: relative;
+    min-height: 660px;
+    overflow: hidden;
+    background: transparent;
+    isolation: isolate;
+    padding: 154px 25px 85px;
+}
+.intro-copy {
+    position: relative;
+    z-index: 2;
+    width: min(655px, calc(100% - 455px));
+    margin: 30px 12% 0 auto;
+    text-align: center;
+    font-size: clamp(17px, 1.55vw, 20px);
+    line-height: 1.65;
+}
+.intro-copy h2 {
+    margin: 0 0 16px;
+    color: #171f1c;
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 800;
+}
+.intro-copy p { margin: 0 0 10px; }
+.intro-copy .intro-highlight { color: var(--green); font-weight: 700; margin-top: 6px; }
+.intro-path { position: absolute; z-index: 0; top: -360px; left: -130px; height: 950px; width: auto; pointer-events: none; }
+.intro-island { position: absolute; left: -80px; bottom: -20px; width: 570px; z-index: 0; pointer-events: none; }
+.intro-roni { position: absolute; left: 85px; bottom: 0; height: 390px; z-index: 1; pointer-events: none; }
+.intro-tree { position: absolute; right: -75px; bottom: -90px; height: 430px; z-index: 1; pointer-events: none; }
+.intro-down {
+    position: absolute;
+    bottom: 27px;
+    right: 50%;
+    transform: translateX(50%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 64px;
+    color: var(--green);
+    text-decoration: none;
+}
+.intro-down svg { display: block; width: 29px; height: 43px; animation: arrowBounce 1.65s ease-in-out 2; }
+@keyframes arrowBounce { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(8px); } }
+
+/* Overview: the same gradient blobs, dotted orbits and floating artwork as the original site. | רקעים ואיורים באזור סקירת הצעדים */
+.steps-overview {
+    background: transparent;
+    text-align: center;
+}
+.overview-heading { margin-bottom: 25px; }
+.overview-heading h2, .overview-heading p {
+    color: var(--green);
+}
+.overview-grid {
+    display: grid;
+    width: min(960px, 100%);
+    margin: 0 auto 25px;
+    direction: rtl;
+}
+.overview-step { text-align: center; direction: rtl; min-width: 0; }
+.overview-step h3 {
+    color: #1b2621;
+    font-weight: 700;
+}
+
+/* Original illustration effects and their original step-specific colors. | צבעים ואפקטים של איורי הצעדים */
+.step-art { position: relative; isolation: isolate; min-width: 0; }
+.art-shape {
+    position: absolute;
+    z-index: 0;
+    width: 84%;
+    height: 78%;
+    top: 12%;
+    left: 8%;
+    background: linear-gradient(140deg, #d3f5f6, #8cdae6);
+    border-radius: 55% 45% 58% 42% / 45% 55% 45% 55%;
+    animation: none;
+}
+.art-orbit {
+    position: absolute;
+    z-index: 0;
+    width: 88%;
+    height: 85%;
+    top: 8%;
+    left: 6%;
+    border: 2px dashed rgba(13,136,152,.3);
+    border-radius: 50%;
+    animation: none;
+}
+.art-number {
+    position: absolute;
+    z-index: 0;
+    top: 8%;
+    left: 5%;
+    font-size: 90px;
+    font-weight: bold;
+    line-height: 1;
+    color: rgba(17,130,144,.14);
+}
+.art-image {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 94%;
+    left: 0;
+    bottom: 3%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 15px rgba(27,73,76,.12));
+    animation: imageFloat 5s ease-in-out 1;
+}
+.art-star { position: absolute; z-index: 2; color: #ffc443; animation: sparkle 4s ease-in-out 1; }
+.star-one { top: 5%; right: 10%; font-size: 25px; }
+.star-two { bottom: 8%; left: 12%; font-size: 21px; animation-delay: 1s; }
+.step-art-two .art-shape { background: linear-gradient(140deg, #ffe0c2, #ffc1d9, #ffe9ba); }
+.step-art-two .art-orbit { border-color: rgba(232,116,146,.35); }
+.step-art-two .art-number { color: rgba(232,116,146,.15); }
+.step-art-three .art-shape { background: linear-gradient(140deg, #ead6ff, #cbb8fb, #fff0ba); }
+.step-art-three .art-orbit { border-color: rgba(148,108,194,.4); }
+.step-art-three .art-number { color: rgba(144,112,194,.17); }
+.overview-art { height: 258px; width: 100%; }
+.overview-art .art-number { font-size: 68px; top: 3%; left: 9%; }
+.overview-art .art-image { width: 101%; height: 93%; bottom: 0; }
+.overview-art .art-star { font-size: 21px; }
+
+/* Detailed learning steps | עיצוב שלושת צעדי הלמידה המפורטים */
+.learning-step {
+    background: transparent;
+    min-height: 0;
+}
+.step-topline {
+    direction: rtl;
+    align-items: center;
+}
+.chapter-label { font-size: 14px; font-weight: 700; color: #176e6e; }
+.chapter-position { font-size: 13px; font-weight: 700; color: #37696c; }
+
+.detail-copy { text-align: center; color: #1d2521; }
+.detail-copy h2 {
+    color: var(--green);
+    line-height: 1.35;
+    margin: 0 0 12px;
+}
+.detail-copy h3 {
+    color: var(--green);
+    font-size: clamp(18px, 1.6vw, 22px);
+    font-weight: 700;
+    margin: 16px 0 7px;
+}
+.detail-copy > p { margin: 0 0 11px; }
+.detail-visual { width: 100%; }
+.detail-visual .art-number { font-size: 95px; }
+.sticky-note {
+    position: relative;
+    width: min(360px, 96%);
+    background: var(--note);
+    margin: 22px auto 0;
+    padding: 16px 20px 20px;
+    border-radius: 30px 18px 32px 21px;
+    transform: rotate(-1deg);
+    box-shadow: 0 6px 0 rgba(206,147,77,.04);
+}
+.sticky-note::before {
+    position: absolute;
+    inset: 4px;
+    border-radius: 39% 61% 45% 55% / 60% 31% 69% 40%;
+    opacity: .15;
+    background: #f4c783;
+    z-index: -1;
+}
+.sticky-note h3 { color: #1b211e; font-weight: 800; }
+.sticky-note p { color: #242421; }
+.note-pin {
+    position: absolute;
+    right: -9px;
+    top: -14px;
+    width: 28px;
+    height: 35px;
+    background: radial-gradient(circle at 34% 26%, #91d6ff, #1182bc 70%);
+    border-radius: 60% 44% 65% 48%;
+    transform: rotate(32deg);
+    box-shadow: 2px 4px 3px rgba(15,69,100,.22);
+}
+.note-pin::after { content: ""; position: absolute; left: 10px; bottom: -9px; width: 3px; height: 12px; border-radius: 3px; background: #6d7a7e; }
+.golden-tip {
+    margin: 12px auto 0;
+    padding: 5px 15px;
+    width: min(100%, 940px);
+    text-align: center;
+    color: #232823;
+    font-size: 16px;
+    line-height: 1.6;
+}
+.golden-tip span { color: #f6b53b; }
+
+/* Full-height invitation between the lessons and the game. | הזמנה למשחק בגובה המסך */
+
+.game-invite-copy { position: relative; z-index: 2; text-align: center; }
+.game-invite-copy h2 {
+    color: var(--green);
+}
+.game-invite-copy p {
+    margin: 0 auto 11px;
+    font-size: clamp(16px, 1.35vw, 18px);
+    line-height: 1.65;
+    max-width: 470px;
+}
+.game-invite-checks {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 19px 0 24px;
+}
+.game-invite-checks span {
+    padding: 6px 12px;
+    border-radius: 35px;
+    background: rgba(255,255,255,.85);
+    color: #24685e;
+    font-size: 13px;
+    font-weight: 600;
+}
+.game-invite-picture { position: relative; width: 100%; padding: 20px 10px; }
+.game-invite-picture img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+    border-radius: 37% 22% 34% 25%;
+    box-shadow: 0 14px 28px rgba(35,99,82,.13);
+    animation: imageFloat 5s ease-in-out 1;
+}
+.game-invite-halo {
+    position: absolute;
+    width: 82%;
+    height: 82%;
+    top: 10%;
+    left: 9%;
+    border: 2px dashed rgba(22,135,135,.25);
+    border-radius: 44% 56% 53% 47%;
+    transform: rotate(-8deg);
+}
+.game-invite-deco { position: absolute; z-index: 2; color: #ffc44b; font-size: 29px; }
+.game-invite-deco.deco-a { top: 2%; right: 6%; }
+.game-invite-deco.deco-b { bottom: 2%; left: 4%; font-size: 23px; }
+
+/* Final quiz | עיצוב השאלון המסכם */
+.quiz-section {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 25px 95px;
+}
+
+.quiz-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.quiz-heading { text-align: center; margin-bottom: 32px; }
+.quiz-heading h2 { color: #103f42; }
+.quiz-heading p { font-size: 18px; line-height: 1.6; margin: 0 auto; }
+
+.quiz-layout {
+    display: grid;
+    align-items: start;
+}
+
+.quiz-main { min-width: 0; }
+
+.quiz-card {
+    width: 100%;
+    padding: 28px;
+}
+
+.quiz-welcome h3, .question-panel h3 {
+    color: #103f42;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 17px 0;
+    line-height: 1.4;
+}
+
+.quiz-welcome > p, .question-panel > p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.quiz-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 43px;
+    height: 43px;
+    padding: 0 10px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Learner details | פרטי הלומד */
+.student-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0 18px;
+}
+
+.form-field label {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+/* SCORM learner display and availability notices. | שם הלומד והודעות שמירה במודל */
+.learner-greeting {
+    margin: 0;
+    padding: 13px 16px;
+    border: 2px solid #e3e8e8;
+    border-radius: 14px;
+    color: #765226;
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+.lms-notice {
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 14px;
+    border: 1px solid #dfbe77;
+    background: #fff6dd;
+    color: #5a4218;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.form-field input {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #708b8b;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #103f42;
+}
+
+.form-field input:focus { border-color: #25aaa2; }
+
+/* Progress bar | מד התקדמות */
+.quiz-progress { margin-bottom: 18px; }
+
+.quiz-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #187b78;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.quiz-progress-track {
+    height: 12px;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.quiz-progress-fill {
+    width: 25%;
+    height: 100%;
+    border-radius: 30px;
+    transition: width .35s ease;
+}
+
+/* Questions and answer options | שאלות ואפשרויות תשובה */
+.question-fieldset {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 18px 0 0;
+}
+
+.question-prompt {
+    display: block;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    font-size: 19px;
+    line-height: 1.55;
+    color: #103f42;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+.quiz-hint {
+    font-size: 15px !important;
+    color: #486669;
+    margin: 0 0 15px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    border-radius: 15px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.answer-option input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #08756e;
+    cursor: pointer; accent-color: var(--green);
+}
+
+/* Feedback | עיצוב המשובים */
+.question-feedback {
+    margin: 16px 0;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.6; box-shadow: none;
+}
+
+.question-feedback:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+}
+
+.question-feedback[data-kind="correct"] {
+    background: #e0f6e8;
+    color: #166c44;
+    border: 1px solid #94d3ae;
+    border-radius: 15px;
+    padding: 15px 18px;
+}
+
+.question-feedback[data-kind="wrong"],
+.question-feedback[data-kind="partial"],
+.question-feedback[data-kind="missing"] {
+    background: #fff0df;
+    color: #80501b;
+    border: 1px solid #efc58d;
+    border-radius: 15px;
+    padding: 15px 18px;
+}
+
+/* Quiz buttons | כפתורי השאלון */
+.question-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.quiz-button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Step ordering | סידור הצעדים לפי הסדר */
+.order-list {
+    list-style: decimal outside;
+    padding-right: 28px;
+    margin: 22px 0;
+}
+
+.order-item {
+    display: list-item;
+    border-radius: 17px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.order-item::marker { color: #08756e; font-weight: bold; }
+
+.order-item > span {
+    display: inline-block;
+    max-width: calc(100% - 115px);
+    vertical-align: middle;
+}
+
+.order-controls {
+    display: inline-flex;
+    gap: 7px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.order-controls button {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 23px;
+    cursor: pointer;
+    border-color: rgba(4,78,70,.35) !important;
+}
+
+/* Dropdown list | רשימת בחירה נפתחת */
+.quiz-select {
+    display: block;
+    width: 100%;
+    padding: 15px 18px;
+    margin-top: 15px;
+    color: #103f42;
+    border: 2px solid #708b8b;
+    border-radius: 15px;
+    font: 16px/1.5 Arial, sans-serif;
+    cursor: pointer;
+}
+
+/* Quiz illustration | איורי השאלון */
+.quiz-side { position: sticky; }
+.quiz-art { position: relative; isolation: isolate; }
+
+.quiz-art-shape {
+    position: absolute;
+    z-index: 0;
+    background: linear-gradient(130deg,#fde2b9,#f7c1d9,#d9d0fb);
+    animation: none;
+}
+
+.quiz-deco {
+    position: absolute;
+    z-index: 2;
+    color: #ffc447;
+    font-size: 38px;
+    animation: sparkle 4s ease-in-out 1;
+}
+
+.deco-one { top: 5%; right: 5%; }
+.deco-two { bottom: 10%; left: 8%; }
+
+.quiz-floating-note {
+    z-index: 3;
+    right: 0;
+    top: 15%;
+    color: #135b5c;
+    font-weight: bold;
+}
+
+.quiz-reminder h3 {
+    font-weight: bold;
+    color: #765226;
+    margin-bottom: 12px;
+}
+
+.quiz-reminder p {
+    line-height: 1.7;
+    margin: 0;
+    color: #634c2c;
+}
+
+/* Success screen | מסך סיום */
+.quiz-success {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+.success-medal { animation: imageFloat 4s ease-in-out 1; }
+
+.quiz-success h3 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.quiz-success p { font-size: 17px; line-height: 1.6; }
+#success-greeting { color: #c43866; }
+
+.success-steps {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.success-steps span {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.quiz-success .success-promise {
+    font-weight: bold;
+}
+
+.retry-button, .back-home-button {
+    margin: 8px 5px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Site footer | תחתית האתר וקרדיטים */
+.site-footer {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.site-footer p { margin-bottom: 7px; font-size: 17px; font-weight: bold; }
+.site-footer small { font-size: 13px; }
+
+/* Animations | אנימציות */
+@keyframes imageFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes blobMove {
+    from { transform: rotate(-4deg) scale(1); }
+    to { transform: rotate(4deg) scale(1.03); }
+}
+
+@keyframes orbitMove {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes stickerFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: .65; transform: scale(.9); }
+    50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* ===== Quiz refresh: softer per-question colors + larger side artwork ===== | צבעים ואיורים של כרטיסי השאלות */
+.quiz-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+    gap: 48px;
+}
+.quiz-card {
+    border-width: 2px;
+}
+.quiz-side { top: 96px; }
+.quiz-art-shape {
+    left: 2%;
+    top: 7%;
+    width: 96%;
+    height: 84%;
+}
+.quiz-art img {
+    z-index: 1;
+    left: -4%;
+    bottom: -1%;
+}
+.quiz-floating-note {
+    font-size: 16px;
+}
+.quiz-reminder h3 { font-size: 22px; }
+.quiz-reminder p { font-size: 17px; }
+
+/* more playful but accessible question card colors | צבעים נגישים לכרטיסי השאלות */
+#question-1 {
+    background: #f5faea;
+    border-color: #cfe5a1;
+}
+#question-1 .quiz-number {
+    background: #dcefb9;
+    color: #3f6820;
+}
+#question-1 .answer-option:hover,
+#question-1 .answer-option:has(input:checked) {
+    background: #edf7da;
+    border-color: #b7d97e;
+}
+
+#question-2 {
+    background: #eef8fc;
+    border-color: #b8dced;
+}
+#question-2 .quiz-number {
+    background: #d7eef8;
+    color: #16607d;
+}
+#question-2 .answer-option:hover,
+#question-2 .answer-option:has(input:checked) {
+    background: #e4f3fa;
+    border-color: #8dc9e2;
+}
+
+#question-3 {
+    background: #f7f1fd;
+    border-color: #d7c5f2;
+}
+#question-3 .quiz-number {
+    background: #e8dafb;
+    color: #68429c;
+}
+#question-3 .order-item {
+    background: #fcf9ff;
+    border-color: #d8c9ef;
+}
+#question-3 .order-controls button {
+    background: #efe6fb;
+    border-color: #ccb8eb;
+    color: #5c3f8f;
+}
+#question-3 .order-controls button:hover:not(:disabled) {
+    background: #e1d3f7;
+}
+
+#question-4 {
+    background: #fff6e8;
+    border-color: #f0d29b;
+}
+#question-4 .quiz-number {
+    background: #ffe8bf;
+    color: #8b5d13;
+}
+#question-4 .quiz-select {
+    background: #fffdf8;
+    border-color: #d6a95a;
+}
+#question-4 .quiz-select:focus {
+    border-color: #b97d19;
+}
+
+/* mobile / smaller desktop balance | התאמות למובייל ולמחשב קטן */
+@media (max-width: 1199px) {
+    .quiz-layout {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+    .quiz-side {
+        top: auto;
+    }
+    .quiz-art {
+        max-width: 520px;
+        margin: 0 auto;
+    }
+}
+@media (max-width: 767.98px) {
+    .quiz-art img {
+        left: -3%;
+    }
+    .quiz-floating-note {
+        font-size: 15px;
+    }
+}
+
+/* Smaller screens | התאמות למסכים קטנים */
+@media (max-width: 950px) {
+
+    .intro-copy { width: min(465px, calc(100% - 310px)); margin-right: 3%; }
+    .intro-path { left: -240px; }
+    .intro-roni { left: 12px; height: 290px; }
+    .intro-island { width: 420px; left: -90px; }
+    .intro-tree { height: 330px; right: -110px; }
+    .overview-art { height: 230px; }
+    .quiz-layout { grid-template-columns: 1fr; }
+    .quiz-side { position: static; max-width: 500px; width: 100%; margin: 25px auto 0; }
+
+}
+
+@media (min-width: 651px) and (max-width: 950px) {
+
+    .game-invite-copy p { font-size: 16px; }
+
+}
+
+@media (max-width: 650px) {
+    .game-invite-copy p { font-size: 16px; }
+    .game-invite-checks { margin: 15px 0 18px; }
+    .game-invite-checks span { font-size: 12px; padding: 6px 10px; }
+    .game-invite-picture { padding: 8px 8px 12px; }
+    .game-invite-picture img { max-width: 330px; }
+
+    
+    /* On phones, place the greeting under the navigation instead of overlapping it. | מיקום הברכה מתחת לניווט בטלפון */
+    .nav-learner {
+        right: 12px;
+    }
+
+    
+
+    
+    .start-button, .primary-button { padding: 10px 26px; font-size: 15px; }
+    .story-intro { min-height: 695px; padding: 110px 14px 230px; }
+    .intro-copy { width: 100%; margin: 0 auto; font-size: 16px; }
+    .intro-copy h2 { font-size: 25px; }
+    .intro-path { top: auto; bottom: -60px; height: 420px; left: -115px; }
+    .intro-island { width: 330px; left: -85px; bottom: -18px; }
+    .intro-roni { height: 235px; left: 0; bottom: 0; }
+    .intro-tree { height: 230px; right: -94px; bottom: -18px; }
+    .intro-down { bottom: 13px; right: 43%; }
+    .overview-heading { margin-bottom: 22px; }
+    .overview-grid { max-width: 310px; }
+    .overview-art { height: 230px; }
+    .overview-step h3 { margin-top: 2px; }
+    .detail-copy h3 { font-size: 20px; }
+    .detail-visual { width: 100%; max-width: 400px; }
+    .detail-visual .art-number { font-size: 75px; }
+    .sticky-note { margin-top: 22px; padding: 18px 20px 22px; }
+    .golden-tip { font-size: 15px; }
+    /* Preserve the existing quiz design and controls. | שמירה על עיצוב השאלון */
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .start-button, .primary-button, .main-nav, .nav-learner { transition: none; }
+    .intro-down svg, .art-image, .art-shape, .art-orbit, .art-star,
+    .quiz-art img, .quiz-art-shape, .quiz-deco, .quiz-floating-note, .success-medal, .game-invite-picture img { animation: none; }
+    .answer-option, .quiz-button, .quiz-progress-fill { transition: none; }
+
+}
+
+/* Roni game uses the same viewport height and width as its standalone version. | התאמת מסגרת המשחק לגודל התצוגה */
+#game.roni-section {
+    background: transparent;
+}
+
+#game .roni-frame {
+    display: block;
+    width: 100%;
+    height: max(calc(100dvh - 90px), 550px);
+    border: 0;
+    background: transparent;
+}
+
+/* On small phones, keep the entire game visible without inner scrolling. | הצגת כל המשחק בטלפון ללא גלילה פנימית */
+@media (max-width: 650px) {
+
+    #game .roni-frame {
+        height: max(calc(100dvh - 90px), 800px);
+    }
+
+}
+
+/* A short visual cue below the game, not a link or a button. | רמז חזותי מתחת למשחק */
+#game .after-game-hint {
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+    color: #204f3f;
+}
+#game .after-game-hint strong {
+    font-size: 19px;
+    font-weight: 700;
+}
+#game .after-game-hint p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.35;
+}
+#game .after-game-hint svg {
+    width: 27px;
+    height: 27px;
+    color: #159b83;
+    animation: hint-down 2s ease-in-out 2;
+}
+@keyframes hint-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+
+    #game .after-game-hint svg { animation: none; }
+
+}
+
+/* Keep the greeting and keyboard focus readable on tablets and phones. | קריאות וסימון מיקוד במכשירים קטנים */
+@media (max-width: 950px) {
+
+    .nav-learner { right: 12px; }
+
+}
+@media (max-width: 650px) {
+
+    .answer-option span { min-width: 0; overflow-wrap: anywhere; }
+    .order-controls { flex-shrink: 0; }
+
+}
+
+/* Keyboard shortcut and compact product wordmark. | קיצור מקלדת וכותרת קומפקטית */
+.skip-link { position: fixed; top: 8px; right: 8px; z-index: 1100; padding: 10px 16px; background: #fff; color: #204f3f; border-radius: 8px; transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+.site-brand { display: inline-block; padding: 3px 12px; margin-bottom: 6px; border-radius: 20px; background: #fff9e9; color: #204f3f; font-size: 15px; font-weight: 700; }
+.site-credits { display: block; margin-top: 5px; }
+.site-credits a { color: inherit; text-decoration: underline; }
+
+/* Compact progress follows the actual completion of the three game tasks. | מד התקדמות לפי משימות שהושלמו */
+.overview-mission {
+    color: var(--green);
+    font-size: clamp(15px, 1.5vw, 18px);
+    font-weight: 500;
+    margin: 0 auto 14px;
+    max-width: 560px;
+}
+/* Small, consistent top-left progress indicator. | מד התקדמות קטן בפינת המסך */
+
+/* Video in the three-step overview | סרטון סקירת שלושת הצעדים */
+.lesson-video { width: min(850px, 100%); margin: 0 auto 32px; }
+.lesson-video h3 { color: var(--green); font-weight: 700; font-size: clamp(19px, 2vw, 25px); margin: 0 0 12px; }
+.lesson-video video { background: #172b23;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: none;
+    border: 0;
+    border-radius: 24px;
+    box-shadow: none; }
+.lesson-video video:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+.lesson-video video::cue { color: #fff; background: rgba(15, 25, 22, .72); font-size: 0.88em; font-weight: normal; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+
+/* Opening background and content | רקע ותוכן הפתיחה */
+
+/* Opening background animation; no native playback controls. | אנימציית רקע ללא כפתורי נגן רגילים */
+
+.hero-motion-button {
+    position: absolute;
+    bottom: 18px;
+    right: 18px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 24px;
+    background: rgba(255,255,255,.94);
+    color: #204f3f;
+    padding: 8px 13px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 2;
+}
+.hero-motion-button:focus-visible { outline: 3px solid #204f3f; outline-offset: 3px; }
+
+/* Independent transparent character animation. | אנימציה נפרדת של הדמות */
+
+.hero-background-video { opacity: 0; }
+.hero-background-video.is-visible { opacity: 1; }
+.hero-character-poster.is-hidden { visibility: hidden; }
+
+/* Targeted opening and accessibility updates | התאמות בפתיחה ובנגישות */
+.game-gate { width:min(560px,100%); display:flex; flex-direction:column; align-items:center; gap:10px; }
+.gate-illustration { width:min(320px,85%); height:auto; display:block; }
+.gate-locked-label { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:1px solid #a5a9a7; background:#e3e5e3; color:#3f4943; padding:11px 25px; font-weight:700; border-radius:26px; font-size:18px; }
+#a11y-tools { position:fixed; bottom:14px; left:14px; z-index:10001; direction:rtl; font-family:inherit; }
+#a11y-tools button:focus-visible, #game-gate-open a:focus-visible { outline:3px solid #0c7283; outline-offset:3px; }
+@media (max-width:650px) {
+ #a11y-tools { bottom:8px; left:8px; } 
+}
+
+/* Mobile-first quiz refinements: larger touch targets, clearer question flow and less scrolling. | כפתורים גדולים ופריסת שאלון במובייל */
+@media (min-width: 651px) and (max-width: 950px) {
+
+    .quiz-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .quiz-main { order: 1; width: 100%; }
+    .quiz-side {
+        order: 0;
+        position: static;
+        width: 100%;
+        max-width: 250px;
+        margin: 0 auto 8px;
+    }
+    .quiz-reminder { display: none; }
+
+}
+
+@media (max-width: 650px) {
+
+    .quiz-section { padding: 58px 12px 68px; }
+    .quiz-container { width: 100%; max-width: 540px; }
+    .quiz-heading { margin-bottom: 20px; }
+    .quiz-heading p { max-width: 340px; margin: 0 auto; font-size: 15px; line-height: 1.5; }
+
+    .quiz-layout { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-main { order: 1; width: 100%; }
+    .quiz-side {
+        order: 0;
+        position: static;
+        width: 100%;
+        max-width: 160px;
+        margin: 0 auto 5px;
+    }
+    .quiz-art-shape { top: 7%; left: 5%; width: 90%; height: 86%; }
+    .quiz-deco { font-size: 22px; }
+    .quiz-floating-note, .quiz-reminder { display: none; }
+    .quiz-welcome h3, .question-panel h3 {
+        margin: 12px 0;
+        font-size: 22px;
+        line-height: 1.3;
+    }
+    .quiz-welcome > p, .question-panel > p {
+        margin-bottom: 10px;
+        line-height: 1.55;
+    }
+    .student-fields { gap: 10px; margin: 17px 0 14px; }
+    .form-field label { margin-bottom: 7px; font-size: 15px; }
+    .form-field input { min-height: 48px; }
+
+    .question-fieldset { margin-top: 14px; }
+    .question-prompt { margin-bottom: 12px; font-size: 16px; line-height: 1.5; }
+    .quiz-hint { margin-bottom: 12px; line-height: 1.45;font-size: 16px !important; }
+    .answer-option {
+        min-height: 56px;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 11px 12px;
+        line-height: 1.45;
+    }
+    .answer-option input { width: 22px; height: 22px; margin-top: 2px; }
+
+    .question-actions { flex-direction: column; gap: 9px; margin-top: 16px; }
+    .quiz-button {
+        width: 100%;
+    }
+
+    .order-list { margin: 16px 0; padding-right: 22px; }
+    .order-item { padding: 10px 9px; margin-bottom: 9px; font-size: 14px; line-height: 1.45; }
+    .order-item > span {
+        min-width: 0;
+        max-width: calc(100% - 100px);
+        overflow-wrap: anywhere;
+    }
+    .order-controls { gap: 5px; margin-right: 4px; }
+    .order-controls button { width: 42px; height: 44px; font-size: 21px; }
+
+    .quiz-select { max-width: 100%; min-height: 54px; padding: 12px; }
+    .question-feedback { padding: 12px 13px; font-size: 14px; line-height: 1.55; }
+    .quiz-success p { font-size: 15px; }
+    .success-steps span { padding: 9px 11px; font-size: 13px; }
+
+}
+
+@media (max-width: 390px) {
+
+    .quiz-section { padding-right: 9px; padding-left: 9px; }
+    .quiz-card { padding: 15px 12px; }
+    .quiz-welcome h3, .question-panel h3 { font-size: 21px; }
+    .answer-option { padding: 10px; font-size: 14px; }
+    .order-item > span { max-width: calc(100% - 94px); }
+    .order-controls button { width: 40px; height: 44px; }
+
+}
+
+/* accessibility-controls-style | עיצוב כפתורי הנגישות */
+
+#a11y-toggle { display:flex; align-items:center; gap:7px; font:inherit; font-weight:700; min-height:44px; color: #204f3f; padding: 10px 16px;border-radius:25px 32px 19px 28px / 22px 25px 18px 24px;background:linear-gradient(145deg,#fff9e5,#f4f6df);border:1.5px solid #36734b;box-shadow:0 4px 0 #28604430,0 7px 14px #28604418; }
+#a11y-toggle:hover, #a11y-toggle[aria-expanded="true"] { background: #e4efcb; }
+#a11y-panel button:not(:disabled):hover { background: #e4efcb;filter:brightness(.96); }
+#a11y-panel button[aria-pressed="true"] { background: #286044; color: white; border-color: #286044; }
+#a11y-panel button[aria-pressed="true"]:hover { background: #387456; }
+#a11y-tools button:focus-visible, #a11y-voice:focus-visible { outline: 3px solid #087479; outline-offset: 3px; }
+
+/* quiz-visual-style | עיצוב חזותי של השאלון */
+
+.quiz-card, .quiz-success { border-radius: 28px 22px 32px 22px; }
+.quiz-number { border: 0; border-radius: 9px 17px 10px 17px; }
+.answer-option { transition: background .2s, border-color .2s; }
+.answer-option:has(input:checked) { box-shadow: none; }
+.quiz-reminder { border-radius: 18px 24px 20px 24px; box-shadow: 0 4px 12px #204f3f0d; }
+.success-steps span { border: 1px solid #c8d9ba; background: #e4efcb; box-shadow: none; }
+
+/* redesign-handoff | התאמות לעיצוב האתר */
+
+:root {
+    --green: #286044;
+    --ink: #173d3e;
+    --note: #ffe4ad;
+    --page-background: #faf9ee;
+    --warm-cream: #fff4d9;
+    --sky: #d5eff9;
+    --apple: #a6d66d;
+    --soft-shadow: 0 6px 16px rgba(23, 61, 62, .10);
+    --wave-height: clamp(64px, 9.73vw, 140px);
+}
+
+body, main.container-fluid {
+    color: var(--ink);
+    background: var(--page-background);
+}
+
+/* Opening and navigation | פתיחה וניווט */
+.hero {
+    position: relative; isolation: isolate;
+    height: min(780px, 100svh); min-height: 560px;
+    overflow: hidden;
+    background: linear-gradient(var(--sky), var(--warm-cream) 56%, var(--page-background));
+}
+.hero-logo {
+    position: absolute;
+    top: 24px;
+    right: max(24px, calc((100% - 1296px) / 2));
+    width: 176px;
+    height: auto;
+    z-index: 3;
+}
+.main-nav {
+    top: 24px;
+    left: calc(50% - 46px);
+    gap: clamp(4px, 1.5vw, 24px);
+    width: max-content;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+.main-nav a,
+.main-nav .nav-locked-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 7px clamp(8px, 1.25vw, 18px);
+    font-size: 18px;
+    color: var(--ink);
+    white-space: nowrap;
+}
+.main-nav .nav-locked-label { opacity: .75; }
+#quiz-nav-link:not([hidden]) + .nav-locked-label { display: none; }
+.main-nav a.active, .main-nav a:hover {
+    color: var(--ink);
+    background: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+.main-nav a.active { font-weight: 700; }
+.nav-learner {
+    top: 24px;
+    left: auto;
+    right: max(207px, calc((100% - 1296px) / 2 + 190px));
+    max-width: 160px;
+    min-height: 44px;
+    padding: 4px 0;
+    border: 0;
+    color: var(--ink);
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    font-size: 18px;
+}
+.nav-learner span { display: none; }
+body:not(:has(.main-nav a[href="#start"].active)) .main-nav:not(.is-hidden),
+body:not(:has(.main-nav a[href="#start"].active)) .nav-learner {
+    background: var(--page-background);
+    box-shadow: var(--soft-shadow);
+    border-radius: 24px;
+}
+body:not(:has(.main-nav a[href="#start"].active)) .nav-learner { padding-inline: 10px; }
+.learning-progress { top: 28px; left: max(16px, calc((100% - 1344px) / 2)); color: #204f3f; }
+.hero-content {
+    position: relative; inset: auto;
+    width: min(840px, calc(100% - 44px));
+    margin: 0 auto; padding: clamp(96px, 13vh, 125px) 0 0;
+    color: var(--ink); z-index: 2; text-align: center;
+}
+.hero-content h1 {
+    font-size: 30px; font-weight: 700; line-height: 1.35; margin: 0 0 12px;
+}
+.hero-content p {
+    max-width: none; margin: 0; font-size: 18px; line-height: 1.5;
+}
+.hero-content h1, .hero-content p { text-shadow: none; }
+.hero-content .start-button, .steps-overview .primary-button,
+.game-invite-button, #game-gate-open .start-button, .quiz-button,
+.retry-button, .back-home-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 24px;
+    background: var(--green);
+    color: #fff;
+    border: 0;
+    border-radius: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    transform: none;
+    transition: background .2s;
+}
+.hero-content .start-button { margin-top: 16px; }
+.hero-content .start-button:hover, .steps-overview .primary-button:hover,
+.game-invite-button:hover, #game-gate-open .start-button:hover,
+.quiz-button:hover, .retry-button:hover, .back-home-button:hover {
+    background: #387456;
+    color: #fff;
+    transform: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+}
+.hero-content .start-button:active, .steps-overview .primary-button:active, .game-invite-button:active, #game-gate-open .start-button:active, .quiz-button:active, .retry-button:active, .back-home-button:active { transform:none; box-shadow:0 4px 10px rgba(0,0,0,.15); }
+.hero-decoration { position: absolute; pointer-events: none; }
+.hero-clouds { top: 120px; width: min(17%, 225px); z-index: -1; }
+.hero-clouds-left { left: max(3%, calc((100% - 1296px) / 2)); }
+.hero-clouds-right { right: max(3%, calc((100% - 1296px) / 2)); }
+.hero-landscape {
+    position: absolute;
+    inset: auto 0 0;
+    height: auto; width: 100%;
+    background: url("../images/site-hero-landscape.png") center bottom / 100% auto no-repeat;
+    pointer-events: none;
+}
+.hero-butterfly { width: 28px; left: 12.5%; bottom: 237px; z-index: -1; }
+.hero-school { width: 112px; bottom: 105px; }
+.hero-foreground { width: 47px; left: 21%; bottom: 76px; transform: rotate(14.89deg); }
+.hero-background-video, .hero-character-poster {
+    position:absolute; inset: auto auto 22px 50%;
+    width: min(640px, 76%, calc((min(780px, 100svh) - 315px) * 16 / 9)); height:auto; aspect-ratio:16/9;
+    transform: translateX(-50%); object-fit: contain; object-position: center bottom; z-index: 0; pointer-events:none;
+}
+.hero-motion-button { right: max(24px, calc((100% - 1368px) / 2)); min-height: 44px; }
+
+/* Video and step overview | הסרטון וסקירת הצעדים */
+.steps-overview {
+    position: relative;
+    padding: 0 24px 22px;
+    background: var(--page-background);
+}
+.lesson-intro { position: relative; min-height: 0; padding: 42px 0 38px; }
+.overview-heading { margin: 0 auto 32px; }
+.overview-heading h2, .roadmap-heading h2, .game-invite-copy h2, .quiz-heading h2 {
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 14px;
+}
+.overview-heading p, .roadmap-heading p {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    margin: 0;
+}
+.steps-overview .lesson-video { width: min(800px, 100%); max-width: none; margin: 0 auto; }
+.lesson-video details { border: 1px solid #d3e3d8;
+    width: 100%;
+    margin: 20px auto 0;
+    padding: 0;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    box-shadow: none;
+    color: var(--ink);
+    text-align: start; border-color: #d7dfc7; background: #fffdf5;
+}
+.lesson-video summary { color: var(--green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 50px;
+    padding: 10px 14px;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.lesson-video summary::-webkit-details-marker { display: none; }
+.lesson-video summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin-inline: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.lesson-video details[open] summary::after { transform: rotate(225deg); }
+.lesson-video summary:focus-visible { outline: 3px solid var(--green); outline: 3px solid var(--ink); outline-offset: 3px; }
+.lesson-video details p { line-height: 1.65; margin: 0; padding: 4px 14px 10px; font-size: 18px; }
+.lesson-decoration, .roadmap-leaves { position: absolute; pointer-events: none; }
+.lesson-sandwich { top: 350px; left: 3%; width: min(7%, 85px); }
+.lesson-leaves { top: 465px; right: 4%; width: min(8%, 112px); }
+.roadmap { position: relative; min-height: 0; padding-bottom: 30px; }
+.roadmap-heading { margin: 0 auto 26px; }
+.overview-grid {
+    position: relative;
+    isolation: isolate;
+    width: min(1020px, 100%);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: 26px;
+}
+.overview-grid::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 19px;
+    left: 12.7%;
+    width: 74.6%;
+    height: 126px;
+    background: url("../images/site-overview-grid-before.png") center / 100% 100% no-repeat;
+}
+.roadmap-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 43% 57% 52% 48% / 53% 44% 56% 47%;
+    background: #d8ebb7;
+}
+.overview-two .roadmap-icon { background: var(--note); }
+.overview-three .roadmap-icon { background: #d5eff9; }
+.roadmap-icon img { width: 94px; height: auto; }
+.roadmap-icon span {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    background: #fff4d9;
+    color: var(--green);
+    font-weight: 700; right: -8px; top: -8px; box-shadow: 0 2px 4px #204f3f15;
+}
+.overview-step h3 { color: var(--ink); font-size: 20px; margin: 15px 0 0; }
+.roadmap .primary-button { min-width: 220px; min-height: 56px; }
+.roadmap-leaves { bottom: 64px; left: 4%; width: 100px; }
+
+/* Transitions, illustrations and notes | מעברים, איורים והערות למידה */
+.learning-step, .game-invite {
+    position: relative;
+    isolation: isolate;
+    padding: 0 0 40px;
+    color: var(--ink);
+    background: var(--section-color);
+    overflow: visible;
+}
+.first-step { --section-color: var(--apple); --previous-color: var(--page-background); }
+.second-step { --section-color: var(--warm-cream); --previous-color: var(--apple); }
+.third-step { --section-color: var(--sky); --previous-color: var(--warm-cream); }
+.section-wave {
+    display: block;
+    width: 100%; height: var(--wave-height);
+    margin-bottom: -1px;
+    background: var(--previous-color) center / 100% 100% no-repeat;
+}
+.first-step .section-wave { background-image: url("../images/site-first-step-section-wave.svg"); }
+.second-step .section-wave { background-image: url("../images/site-second-step-section-wave.svg"); }
+.third-step .section-wave { background-image: url("../images/site-third-step-section-wave.svg"); }
+.game-invite .section-wave { background-image: url("../images/site-game-invite-section-wave.svg"); }
+.step-arrow {
+    position: absolute;
+    left: calc(50% - 112px);
+    top: -85px;
+    width: 224px;
+    z-index: 1;
+    pointer-events: none;
+}
+.third-step .step-arrow { left: calc(50% - 119px); top: -93px; width: 203px; }
+.detail-layout {
+    display:grid; width:min(1000px, calc(100% - 56px)); margin:0 auto; padding:24px 0 0;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"progress picture" "copy picture";
+    grid-template-rows:auto 1fr; gap:14px clamp(24px,5vw,72px); align-items:center;
+}
+.detail-layout::before, .detail-layout::after { content: none; }
+.step-topline {
+    grid-area: progress;
+    display: grid;
+    justify-content: center;
+    width: auto;
+    text-align: center;
+    gap: 8px;
+    margin: 0;
+}
+.step-topline .chapter-position {
+    padding: 0;
+    min-height: auto;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+.step-dots { display: flex; justify-content: center; }
+.step-dots span {
+    display: grid;
+    place-items: center;
+    border: 0;
+    color: var(--ink);
+    background: rgba(250,249,238,.82);
+    font-weight: 700;
+}
+.detail-copy {
+    grid-area: copy;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    color: var(--ink);
+    transform: none;
+}
+.detail-copy h2 {
+    font-size: 30px;
+    color: var(--ink);
+    font-weight: 700;
+    text-shadow: none;
+}
+.detail-copy > p { font-size: 18px; line-height: 1.45; }
+.detail-visual {
+    grid-area: picture;
+    width: min(400px, 100%);
+    height: auto;
+    aspect-ratio: 500 / 425;
+    margin: 0 auto;
+    transform: none;
+}
+.detail-visual .art-image { width: 100%; height: 100%; bottom: 0; }
+.detail-copy .sticky-note {
+    width: 100%;
+    min-height: 0;
+    display: grid;
+    align-content: center;
+    margin: 22px auto 0;
+    padding: 16px 24px;
+    color: var(--ink);
+    border: 0;
+    border-radius: 20px;
+    background: var(--note);
+    box-shadow: var(--soft-shadow);
+    transform: none;
+}
+.sticky-note::before, .sticky-note::after { content: none; }
+.sticky-note h3 { color: var(--ink); margin: 0 0 8px; font-size: 20px; }
+.sticky-note p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--ink); }
+
+/* Game frame and quiz layout | מסגרת המשחק ופריסת השאלון */
+.game-invite { --section-color: var(--warm-cream); --previous-color: var(--sky); display:block; min-height: 0; padding: 0 0 12px; text-align:center; }
+
+.game-invite-inner { display:block; width:100%; max-width:none; min-height:0; margin:0; padding:20px 16px 0; }
+.game-invite-copy { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.game-invite-copy h2 { margin-bottom: 12px; }
+.game-invite-copy .game-invite-button { min-height: 44px; }
+#game.roni-section { background: var(--warm-cream); padding: 0 16px 18px; }
+#game .roni-frame { width:min(960px,100%); margin:auto; }
+#game .after-game-hint { padding: 6px 0 18px; background: transparent; color: var(--ink); }
+#game .game-gate {
+    width: min(330px, 100%);
+    gap: 8px;
+    padding: 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--page-background);
+    box-shadow: var(--soft-shadow);
+}
+.gate-illustration { width: min(205px, 100%); filter: none; }
+#game .game-gate strong { font-size: 18px; }
+#game .game-gate p { line-height:1.5; font-size: 17px; }
+#game .gate-locked-label { font-size: 15px; padding: 8px 14px; box-shadow: none; }
+.quiz-section { color: var(--ink); }
+.quiz-card, .quiz-success, .quiz-reminder, .answer-option, .order-item {
+    color: var(--ink);
+    border-color: rgba(40, 96, 68, .32);
+    box-shadow: var(--soft-shadow);
+}
+.quiz-label, .quiz-number, .quiz-floating-note { box-shadow: none; }
+.quiz-art-shape { background: var(--sky); }
+.site-footer { background: var(--page-background); color: var(--ink); }
+
+@media (max-width: 1199px) {
+    .nav-learner { font-size: 15px; max-width: 132px; right: 186px; }
+    .hero-logo { width: 151px; }
+    .lesson-sandwich { left: 0; }
+    .lesson-leaves { right: 0; }
+}
+@media (max-width: 1090px) {
+    .lesson-decoration { display: none; }
+}
+@media (max-width: 991.98px) {
+    .hero { min-height: 560px; }
+    .main-nav { left: 50%; top: 65px; }
+    .learning-progress { left: 16px; top: 16px; }
+    .hero-content { padding-top: 105px; }
+    .lesson-intro { padding-bottom: 38px; }
+}
+@media (max-width: 767.98px) {
+    :root { --wave-height: 64px; }
+    .hero { height: auto; min-height: 620px; padding-bottom: 260px; }
+    .hero-logo { width: 90px; }
+    .main-nav {
+        top: 65px;
+        width: calc(100% - 32px);
+        max-width: 480px;
+        gap: 0;
+        justify-content: space-around;
+    }
+    body:not(:has(.main-nav a[href="#start"].active)) .main-nav:not(.is-hidden) { top: 58px; }
+    .main-nav a, .main-nav .nav-locked-label { flex: 1; font-size: 16px; padding-inline: 8px; }
+    .learning-progress { width: 151px; }
+    .hero-content { width: min(338px, calc(100% - 36px)); padding-top: 102px; }
+    .hero-content h1 { font-size: 28px; margin-bottom: 12px; }
+    .hero-content p { font-size: 18px; }
+    .hero-content br { display: none; }
+    .hero-content .start-button { margin-top: 12px; }
+    .hero-clouds { top: 128px; width: min(29%, 115px); }
+    .hero-clouds-left { left: 2px; }
+    .hero-clouds-right { right: 2px; }
+    .hero-landscape {
+        height: auto; width: 100%;
+        background: url("../images/site-hero-landscape.png") center bottom / 100% auto no-repeat;
+    }
+    .hero-butterfly { width: 24px; left: 9%; bottom: 188px; }
+    .hero-foreground { width: 22px; left: 3px; transform: rotate(-9.84deg); }
+    .hero-background-video, .hero-character-poster { width: min(366px, calc(100% - 24px)); }
+    .hero-motion-button { right: 12px; bottom: 8px; }
+    .steps-overview { padding: 0 20px 22px; }
+    .overview-heading { margin-bottom: 24px; }
+    .overview-heading h2 { font-size: 26px; margin-bottom: 12px; }
+    .overview-heading p, .roadmap-heading p { font-size: 18px; }
+    .lesson-video details { margin-top: 20px; }
+    .roadmap { min-height: 0; padding-top: 18px; }
+    .roadmap-heading h2 { font-size: 30px; }
+    .roadmap-heading { margin-bottom: 30px; }
+    .overview-grid { grid-template-columns: 1fr; gap: 22px; margin-bottom: 42px; }
+    .overview-grid::before, .roadmap-leaves { display: none; }
+    .overview-step { position: relative; }
+    .overview-step:not(:last-child)::after {
+        position: absolute;
+        content: "";
+        height: 12px;
+        left: 50%;
+        top: calc(100% + 5px);
+        border-inline-start: 2px dashed var(--green);
+    }
+    .roadmap-icon { width: 102px; height: 102px; }
+    .roadmap-icon img { width: 82px; }
+    .overview-step h3 { font-size: 17px; margin-top: 5px; }
+    .roadmap .primary-button { min-width: 170px; min-height: 52px; }
+    .step-arrow, .section-wave { display: none; }
+    .learning-step { padding-bottom: 34px; }
+    .detail-layout {
+        width: min(440px, calc(100% - 48px));
+        min-height: 0;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        grid-template-areas: "progress" "picture" "copy";
+        gap: 18px;
+        padding: 17px 0 0;
+    }
+    .step-topline .chapter-position { font-size: 16px; }
+    .detail-visual { width: min(280px, 100%); aspect-ratio: 280 / 258; margin: 0 auto; }
+    .detail-copy { margin-top: 0; }
+    .detail-copy h2 { font-size: 28px; }
+    .detail-copy > p, .sticky-note p { font-size: 18px; }
+    .detail-copy .sticky-note { min-height: 126px; margin-top: 22px; padding-inline: 16px; }
+    .sticky-note h3 { font-size: 20px; }
+    .game-invite-copy h2, .quiz-heading h2 { font-size: 28px; }
+    #game.roni-section { padding-inline: 12px; }
+
+}
+
+/* journey-progress-style | עיצוב מד ההתקדמות במסע */
+
+/* Progress navigation states | מצבי הניווט לפי התקדמות */
+.main-nav.journey-nav { --disc: 34px; position: fixed; z-index:1000; align-items:center; justify-content:center; top: 12px; left: 12px; transform: none; width: 350px; max-width: calc(100% - 20px); display:flex; gap:0; padding:6px 8px 4px; border:0; border-radius:0; background:transparent; box-shadow:none; }
+body:not(:has(.main-nav a[href="#start"].active)) .main-nav.journey-nav:not(.is-hidden) {top:12px; background:transparent; box-shadow:none;}
+.main-nav.journey-nav a.journey-link {position:relative; isolation:isolate; flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; padding:0 2px; border-radius:12px; font-size:13px; line-height:1.25; color:#204f3f; text-decoration:none; background:none; box-shadow:none; transform:none;}
+.journey-link:not(:last-child)::after {content:""; position:absolute; z-index:-1; top:calc(var(--disc) / 2); right:50%; width:100%; border-top:3px dotted #b9c1ae;}
+.journey-link.journey-past:not(:last-child)::after {border-top:3px solid #70a34b;}
+.journey-disc {display:grid; place-items:center; width:var(--disc); height:var(--disc); padding:3px; border:2px solid #b9c0ae; border-radius:50%; background:linear-gradient(145deg,#fffdf5,#e2dfcd); box-shadow:0 4px 0 #b2b7a9,0 6px 6px #173d3e22,inset 0 2px 1px #fff; transition:transform .18s ease,box-shadow .18s ease;}
+.journey-disc img {width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
+.journey-link.journey-past .journey-disc {border-color:#6b9f48;background:#d1eaaa;box-shadow:0 4px 0 #6b9f48,0 6px 6px #173d3e22;}
+.journey-link.active .journey-disc {border-color:#087f83;background:#a9eeee;box-shadow:0 4px 0 #087f83,0 0 0 3px #b2e8e4,0 7px 9px #173d3e22;transform:translateY(-2px) scale(1.07);}
+.journey-name {margin-top:3px;font-weight:700;white-space:nowrap;}
+.journey-here {visibility:hidden; font-size:10px; font-weight:700; line-height:14px; color:#fff; background:#087479; padding:0 8px; border-radius:10px;}
+.journey-link.active .journey-here {visibility:visible;}
+.main-nav.journey-nav a:hover .journey-disc {transform:translateY(-2px);}
+.main-nav.journey-nav a:focus-visible {outline:3px solid #173d3e;outline-offset:3px;}
+
+section, #game.roni-section, .learning-step, #game-invite, #quiz, .question-panel, .quiz-success, .quiz-welcome {scroll-margin-top:95px;}
+
+@media(max-width:767.98px){
+ .journey-here {line-height:12px;}
+ .hero-logo {right:10px;top:15px;}
+}
+@media (min-width:768px) and (max-height:559px) {
+ .hero {height:auto;min-height:560px;padding-bottom:270px;}
+ .hero-content {padding-top:100px;}
+ .hero-background-video,.hero-character-poster {width:min(430px,70%);}
+}
+@media(prefers-reduced-motion:reduce){.journey-disc,.hero-content .start-button {transition:none;}}
+
+/* Gentle illustration motion | תנועה עדינה של איורים */
+@keyframes gentleFloat {0%,100% {translate:0 0;} 50% {translate:0 -6px;}}
+.detail-visual .art-image,.quiz-art img,.roadmap-icon img,.lesson-decoration,.roadmap-leaves,.hero-butterfly {animation:gentleFloat 5.8s ease-in-out infinite;}
+.detail-visual .art-image,.quiz-art img {object-fit:contain; filter:drop-shadow(0 5px 5px rgba(32,79,63,.10));}
+#step-two .art-image,.roadmap-icon img {animation-delay:-1.7s;}
+#step-three .art-image,.lesson-leaves,.roadmap-leaves {animation-delay:-3.4s;}
+body.motion-paused .detail-visual .art-image,body.motion-paused .quiz-art img,body.motion-paused .roadmap-icon img,body.motion-paused .lesson-decoration,body.motion-paused .roadmap-leaves,body.motion-paused .hero-butterfly {animation-play-state:paused;}
+.main-nav.journey-nav .journey-name {text-shadow:0 1px 3px #fff,0 0 4px #fff;}
+#a11y-panel label { color: #204f3f; font-size: 15px;display:block;font-weight:600;margin-top:10px;}
+@media(max-width:767.98px){.main-nav.journey-nav {--disc:29px;width:250px;left:8px;top:8px;padding:5px 6px 3px;width: min(250px,calc(100% - 102px));} .main-nav.journey-nav a.journey-link{font-size:12px;padding:0;}}
+@media(prefers-reduced-motion:reduce){.detail-visual .art-image,.quiz-art img,.roadmap-icon img,.lesson-decoration,.roadmap-leaves,.hero-butterfly {animation:none;}}
+/* Video frame, step numbers and quiz colors | מסגרת סרטון, מספרי צעדים וצבעי שאלות */
+.lesson-player-shell { padding: 8px; border-radius: 32px 27px 30px 27px; background: linear-gradient(145deg,#e3edce,#fff4d9 65%,#d5eff9); box-shadow: 0 7px 22px rgba(40,96,68,.10); }
+.lesson-player-shell video { border-radius: 24px; }
+.overview-two .roadmap-icon { border-radius: 54% 46% 43% 57% / 45% 57% 43% 55%; }
+.overview-three .roadmap-icon { border-radius: 49% 51% 60% 40% / 59% 44% 56% 41%; }
+.step-dots { gap: 8px; }
+.step-dots .current { background: var(--green); color: white; }
+.quiz-section { background: #fff4d9; }
+.quiz-card, .quiz-success { background: #faf9ee; border: 1px solid #e1dfc9; box-shadow: 0 6px 18px #204f3f0d; }
+.quiz-label, .quiz-number { background: #e4efcb; color: #204f3f; }
+.quiz-heading h2, .quiz-welcome h3, .question-panel h3, .question-prompt, .quiz-reminder h3, #success-greeting { color: var(--ink); }
+.quiz-art { height: auto; padding: 10px 0; }
+.quiz-art img { position: relative; display: block; width: 100%; height: auto; max-height: 365px; object-fit: contain; }
+.quiz-art-shape { border-radius: 43% 57% 48% 52% / 52% 43% 57% 48%; }
+.quiz-floating-note { position: static; display: block; width: fit-content; max-width: 100%; margin: 8px auto 14px; padding: 9px 16px; border-radius: 12px 20px 14px 18px; text-align: center; background: #ffe4ad; color: var(--ink); animation: none; box-shadow: none; }
+.quiz-reminder { background: #e4efcb; border: 0; padding: 18px; margin-top: 10px; }
+.quiz-reminder p { color: var(--ink); }
+.learner-greeting, .form-field input, .quiz-select { background: #fffdf5; border-color: #becfb3; color: var(--ink); }
+.quiz-progress-track { background: #e4ead7; }
+.quiz-progress-fill { background: linear-gradient(90deg,#286044,#a6d66d); }
+.answer-option, .order-item { background: #fffdf5; border: 1px solid #d5dfc5; box-shadow: none; }
+.answer-option:hover, .answer-option:has(input:checked) { background: #e4efcb; border-color: #68944f; }
+.answer-option.answer-correct, .quiz-select.answer-correct { background: #def6e8; border-color: #29956b; }
+.answer-option.answer-wrong, .quiz-select.answer-wrong { background: #fff0df; border-color: #d88754; }
+.question-actions [id^="next-"] { background: #286044; box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+.question-actions [id^="next-"]:hover { background: #387456; }
+#a11y-voice {width:100%; min-height:44px; border:1px solid #204f3f; color:#204f3f; font:inherit; padding:6px; background: #fffdf5; border-color: #bfcfb4; border-radius: 13px; }
+body.motion-paused .hero-decoration,body.motion-paused .quiz-deco,body.motion-paused .quiz-art-shape,body.motion-paused .success-medal,body.motion-paused .game-invite-picture img { animation-play-state: paused; }
+@media(max-width:767.98px){
+ .hero-foreground { bottom: 20px; }
+ .lesson-player-shell { padding: 5px; border-radius: 21px; }
+ .lesson-player-shell video { border-radius: 16px; }
+}
+@media(max-width:950px){ .quiz-art { padding: 5px 0; } .quiz-floating-note { font-size: 14px; padding: 7px 10px; margin: 4px auto 8px; } }
+@media(max-width:650px){ .quiz-side { max-width: min(230px,100%); } .quiz-art img { max-height: 170px; } .quiz-card { padding: 19px 15px; } .student-fields { grid-template-columns: 1fr; } .quiz-welcome > p,.question-panel > p,.answer-option,.quiz-select {font-size: 18px;} }
+
+/* Rounded action button shapes | צורות כפתורים מעוגלות */
+/* School position on the hill | מיקום בית הספר על הגבעה */
+.hero-school { right: 22%; bottom: clamp(46px, 7.8vw, 155px); z-index: -2;display:none!important; }
+/* Video poster before playback | תמונת הסרטון לפני הניגון */
+.lesson-video [hidden] { display: none !important; }
+.lesson-play-trigger { display: flex; flex-direction: column; align-items: center; margin: 0 auto; padding: 12px 22px 18px; width: min(340px,100%); background: transparent; border: 0; color: var(--green); font: inherit; font-weight: 700; cursor: pointer; }
+ .lesson-play-trigger .lesson-box-art { position: relative; display: block; width: 100%; filter: drop-shadow(0 7px 7px rgba(40,96,68,.12)); text-decoration: none; }
+.lesson-play-trigger .lesson-box-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lesson-box-open { opacity: 0; }
+.lesson-play-trigger.box-opening .lesson-box-art { animation-play-state: paused; }
+.lesson-play-trigger.box-opening .lesson-box-closed { opacity: 0; }
+.lesson-play-trigger.box-opening .lesson-box-open { opacity: 1; }
+
+.lesson-play-trigger.box-opening { pointer-events: none; }
+body.motion-paused .lesson-play-trigger .lesson-box-art { animation-play-state: paused; }
+body.motion-paused .lesson-play-trigger, body.motion-paused .lesson-play-trigger .lesson-box-art img { transition: none; }
+.lesson-play-trigger > span:last-child { font-size: 18px; text-decoration: underline; text-underline-offset: 5px; }
+.lesson-play-trigger:hover > span:last-child { color: #173f2c; }
+.lesson-play-trigger:focus-visible { outline: 3px solid var(--green); outline-offset: 5px; border-radius: 24px; }
+/* One-time step entrance animation | אנימציית כניסה חד פעמית לצעד */
+@keyframes arriveLeft { 0% { transform: translate(-75px,20px); opacity: 0; } 64% { transform: translate(7px,-4px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes arriveRight { 0% { transform: translate(75px,20px); opacity: 0; } 64% { transform: translate(-7px,-4px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+.learning-step.wave-enter .step-topline, .learning-step.wave-enter .detail-copy, .learning-step.wave-enter .detail-visual { animation: arriveLeft .95s cubic-bezier(.2,.75,.25,1) both; }
+#step-two.wave-enter .step-topline, #step-two.wave-enter .detail-copy, #step-two.wave-enter .detail-visual { animation-name: arriveRight; animation-duration: 1.05s; }
+#step-three.wave-enter .step-topline, #step-three.wave-enter .detail-copy, #step-three.wave-enter .detail-visual { animation-duration: .85s; }
+/* Success screen design | עיצוב מסך סיום */
+.quiz-success { border-radius: 32px 24px 36px 25px; }
+.success-medal { display: grid; place-items: center; margin: 4px auto 17px; border-radius: 46% 54% 55% 45% / 52% 44% 56% 48%; }
+#success-greeting:empty { display: none; }
+.success-steps .success-badge { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px 9px; gap: 8px; color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.35; }
+.success-steps .success-badge span { padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; font-size: inherit; }
+.success-badge:nth-child(1) { border-radius: 38% 24% 34% 25% / 26% 35% 22% 39%; }
+.success-badge:nth-child(2) { border-radius: 28% 39% 24% 38% / 35% 25% 38% 24%; }
+.success-badge:nth-child(3) { border-radius: 32% 23% 36% 26% / 29% 39% 25% 35%; }
+.quiz-success .success-promise { background: #fff0bd; border-radius: 19px 29px 23px 26px; padding: 14px 20px; }
+@media(max-width:767.98px) {
+ .hero-school { width: 32px; right: 15%; bottom: 29px; }
+}
+
+body.motion-paused .learning-step.wave-enter .step-topline, body.motion-paused .learning-step.wave-enter .detail-copy, body.motion-paused .learning-step.wave-enter .detail-visual { animation: none; }
+@media(prefers-reduced-motion:reduce) {
+ .lesson-play-trigger .lesson-box-art, .learning-step.wave-enter .step-topline, .learning-step.wave-enter .detail-copy, .learning-step.wave-enter .detail-visual { animation: none !important; }
+}
+
+/* Action button gradients and shapes | צבעים וצורות של כפתורי פעולה */
+.hero-content .start-button, .roadmap .primary-button, .game-invite-button,
+#game-gate-open .start-button, .quiz-button, .retry-button, .back-home-button {
+ color:#fff;
+}
+.hero-content .start-button:hover, .roadmap .primary-button:hover, .game-invite-button:hover,
+#game-gate-open .start-button:hover, .quiz-button:hover, .retry-button:hover, .back-home-button:hover {
+ background:linear-gradient(155deg,#397b57,#2d684a 60%,#245b42); filter:brightness(1.04);
+}
+/* Celebration effects behind the content | אפקטים חגיגיים מאחורי התוכן */
+.quiz-success { isolation:isolate; background:radial-gradient(ellipse at 50% 8%,#ffe49b 0%,#fff7d8 27%,transparent 55%),linear-gradient(145deg,#f2f8df,#faf9ee 55%,#e7f5f0); border:2px solid #d6e5b3; padding:36px 24px 30px; }
+.celebration-effects {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;}
+.success-stars {font-size:34px;letter-spacing:12px;color:#ae760c;}
+.success-medal {position:relative;width:132px;height:132px;font-size:86px;background:radial-gradient(circle,#fff6bc,#ffd66b 60%,#ffedac 75%);box-shadow:0 8px 22px #b5822330;}
+.success-medal::before {content:"";position:absolute;inset:-13px;border:2px dashed #d2a039;border-radius:45% 55% 48% 52%;pointer-events:none;}
+.quiz-success h3 { margin: 0 0 14px;font-size:32px;line-height:1.35;color:#245b42;}
+.success-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 25px auto;gap:14px;max-width:580px;}
+.success-steps .success-badge {min-height:150px;border:2px solid #ffffffb0;box-shadow:0 6px 0 #245b4216,0 9px 18px #204f3f15;}
+.success-steps .success-badge img { display:block; object-fit: contain;width:82px;height:82px;filter:drop-shadow(0 3px 3px #204f3f22);}
+.success-badge:nth-child(1) {background:linear-gradient(145deg,#e7f4c8,#bde188);}
+.success-badge:nth-child(2) {background:linear-gradient(145deg,#fff2c3,#ffd67a);}
+.success-badge:nth-child(3) {background:linear-gradient(145deg,#e3f7fc,#a8dce9);}
+.celebrating .success-medal {animation: medalCelebrate 1.1s cubic-bezier(.22,.72,.28,1) both;}
+.celebrating .success-stars {animation: medalCelebrate .8s .12s both;}
+.celebrating .success-badge {animation: badgeCelebrate .65s .28s both;}
+.celebrating .success-badge:nth-child(2){animation-delay:.43s;}
+.celebrating .success-badge:nth-child(3){animation-delay:.58s;}
+@keyframes medalCelebrate {0%{opacity:.2;transform:translateY(24px) scale(.65) rotate(-8deg)}65%{opacity:1;transform:translateY(-7px) scale(1.08) rotate(3deg)}100%{opacity:1;transform:none}}
+@keyframes badgeCelebrate {0%{opacity:.1;transform:translateY(24px) scale(.92)}100%{opacity:1;transform:none}}
+.confetti-piece {position:absolute;top:-18px;width:9px;height:15px;border-radius:3px;opacity:0;animation:confettiFall 2.4s ease-in both;}
+@keyframes confettiFall {0%{opacity:0;transform:translate(0,0) rotate(0deg)}12%{opacity:.85}75%{opacity:.8}100%{opacity:0;transform:translate(var(--drift),var(--fall)) rotate(300deg)}}
+.firework-ray {position:absolute;width:7px;height:18px;border-radius:5px;opacity:0;transform-origin:center;animation:fireworkBurst 1.05s ease-out both;}
+@keyframes fireworkBurst {0%{opacity:0;transform:rotate(var(--angle)) translateY(0) scale(.4)}23%{opacity:.85}100%{opacity:0;transform:rotate(var(--angle)) translateY(-65px) scale(.65)}}
+@media(max-width:767.98px){.quiz-success{padding:25px 13px}.quiz-success h3{font-size:26px}.success-medal{width:108px;height:108px;font-size:69px}.success-steps{gap:6px}.success-steps .success-badge{ font-size: 14px;min-height:115px;padding:10px 4px}.success-steps .success-badge img{width:54px;height:54px}}
+body.motion-paused .celebration-effects {display:none;}
+body.motion-paused .celebrating .success-medal,body.motion-paused .celebrating .success-stars,body.motion-paused .celebrating .success-badge {animation:none!important;}
+@media(prefers-reduced-motion:reduce){.celebration-effects{display:none}.celebrating .success-medal,.celebrating .success-stars,.celebrating .success-badge{animation:none!important}}
+
+/* latest-motion-layout | פריסה ואנימציות */
+
+/* Independent full-screen learning area; the next section starts below it. | אזור למידה בגובה המסך */
+.lesson-intro {min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(40px,6vh,68px) 0 40px;}
+.lesson-intro .overview-heading {margin-bottom:clamp(12px,3vh,28px);}
+.lesson-intro .lesson-video {width:min(100%, 1000px, calc((100svh - 210px) * 16 / 9));}
+.lesson-play-trigger .lesson-box-art {margin-top:0;}
+#lesson-media {width:100%;}
+@keyframes lessonAppear {from{opacity:0}to{opacity:1}}
+.roadmap {padding-top:clamp(44px,7vh,85px);}
+/* Slow, staggered entrance from alternating directions. | כניסה הדרגתית של רכיבים משני צדדים */
+@keyframes slowWaveLeft {0%{transform:translate(-105px,25px);opacity:0} 44%{transform:translate(-22px,-9px);opacity:.85} 76%{transform:translate(5px,3px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes slowWaveRight {0%{transform:translate(105px,25px);opacity:0} 44%{transform:translate(22px,-9px);opacity:.85} 76%{transform:translate(-5px,3px);opacity:1}100%{transform:none;opacity:1}}
+.learning-step.wave-ready:not(.wave-enter) :is(.step-topline,.detail-copy,.detail-visual){opacity:0;}
+#step-home.wave-enter .step-topline{animation-delay:.10s}#step-home.wave-enter .detail-copy{animation-delay:.38s}#step-home.wave-enter .detail-visual{animation-delay:.65s}
+#step-two.wave-enter .step-topline{animation-delay:.12s}#step-two.wave-enter .detail-copy{animation-delay:.42s}#step-two.wave-enter .detail-visual{animation-delay:.75s}
+#step-three.wave-enter .step-topline{animation-delay:.12s}#step-three.wave-enter .detail-copy{animation-delay:.34s}#step-three.wave-enter .detail-visual{animation-delay:.62s}
+.learning-step:focus-within :is(.step-topline,.detail-copy,.detail-visual){opacity:1!important;animation:none!important;}
+body.motion-paused .learning-step :is(.step-topline,.detail-copy,.detail-visual){opacity:1!important;animation:none!important;}
+/* Fit the completed card as a whole, without changing its content or design. | התאמת כרטיס הסיום כולו למסך */
+#quiz-success {scroll-margin-top:12px;padding:clamp(12px,2.1vh,25px) clamp(12px,2vw,26px);background:#faf9ee;border:1.5px solid #d5dfb7;border-radius:36px 24px 42px 28px;box-shadow:0 6px 0 #dce8bc,0 14px 28px #34654213;text-align:center;padding:clamp(13px,2vh,23px) clamp(13px,3vw,32px);}
+#quiz-success .success-stars{font-size:clamp(20px,3.4vh,30px);}
+#quiz-success .success-medal{width:clamp(68px,11vh,110px);height:clamp(68px,11vh,110px);font-size:clamp(44px,7vh,72px);}
+#quiz-success .success-badge{min-height:clamp(82px,16vh,126px);padding:7px 4px;gap:4px;font-size:clamp(12px,1.9vh,16px);}
+#quiz-success .retry-button,#quiz-success .back-home-button{padding:9px 17px;font-size:16px;}
+#quiz:has(#quiz-success:not([hidden])) .quiz-art img{max-height:clamp(170px,38vh,350px);}
+#quiz:has(#quiz-success:not([hidden])) .quiz-reminder{padding:12px;}
+#quiz:has(#quiz-success:not([hidden])) .quiz-heading{margin-bottom:16px;}
+#victory-overlay[hidden]{display:none!important;}
+
+.victory-particle{left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:var(--color);border-radius:var(--r);animation:fullConfetti var(--duration) var(--delay) cubic-bezier(.3,.1,.7,1) both;}
+@keyframes fullConfetti{0%{transform:translate(0,-3vh) rotate(0deg);opacity:1}72%{opacity:1}100%{transform:translate(var(--drift),145vh) rotate(var(--rot));opacity:0}}
+@media(max-width:767.98px){.lesson-intro{min-height:calc(100svh - 78px);padding:30px 0 32px}.lesson-intro .lesson-video{width:100%}.lesson-play-trigger{width:min(235px,100%)}#quiz-success{scroll-margin-top:78px}}
+@media(prefers-reduced-motion:reduce){#victory-overlay .victory-particle{animation:none!important}}
+
+/* final-polish | התאמות עיצוב אחרונות */
+
+/* Local polish: the existing site palette and layout are retained. */
+.hero-landscape{background-image:url("../images/site-hero-landscape.webp");aspect-ratio:1672/616;z-index:-1;background-size:100% auto;}
+.hero-foreground{bottom:clamp(27px,4vw,76px);}
+@keyframes finalWaveLeft{from{opacity:0;transform:translate(-78px,15px)}to{opacity:1;transform:none}}
+@keyframes finalWaveRight{from{opacity:0;transform:translate(78px,15px)}to{opacity:1;transform:none}}
+.learning-step.wave-enter :is(.step-topline,.detail-copy,.detail-visual){animation:slowWaveLeft 2.45s cubic-bezier(.23,.62,.26,1) both;animation-name:finalWaveLeft;animation-duration:2.9s;animation-timing-function:cubic-bezier(.18,.68,.25,1);}
+#step-two.wave-enter :is(.step-topline,.detail-copy,.detail-visual){animation-name:finalWaveRight;animation-duration:3.1s;}
+#step-three.wave-enter :is(.step-topline,.detail-copy,.detail-visual){animation-name:finalWaveLeft;animation-duration:3s;}
+/* Accessible controls: tactile organic menu, icons are decorative. | כפתורי נגישות ואייקונים דקורטיביים */
+#a11y-panel{ color:#204f3f; width:min(265px,calc(100vw - 28px)); margin-bottom:8px; width: min(292px, calc(100vw - 28px));max-height:calc(100dvh - 94px);overflow:auto;background:#fffaf0;border:1px solid #c6d8ae;border-radius:30px 22px 32px 23px;padding:14px 15px 12px;box-shadow:0 12px 35px #204f3f26;}
+#a11y-panel .access-title{color:#245b42;font-size:19px;margin:4px 0 11px;text-align:center;font-weight:800;}
+#a11y-panel button{ font:inherit; box-shadow: none; padding: 10px 12px; font-size: 16px;display:flex;align-items:center;justify-content:flex-start;gap:11px;text-align:right;width:100%;min-height:48px;margin:7px 0;border:0;background:#e5efce;color:#204f3f;border-radius:16px 21px 13px 18px;font-weight:700;}
+#a11y-panel button::before{display:grid;place-items:center;width:34px;height:32px;border-radius:12px 9px 12px 9px;flex:none;background:#fffaf0;color:#286044;font-size:17px;box-shadow:0 2px 3px #204f3f12;}
+#a11y-nikud::before{content:"אָ";}#a11y-read::before{content:"▶";}#a11y-stop::before{content:"■";}#a11y-motion::before{content:"Ⅱ";}
+#a11y-panel #a11y-read{background:#d7eef1;}#a11y-panel #a11y-stop{background:#fae8bb;}#a11y-panel #a11y-motion{background:#e9e2f3;}
+#a11y-panel button[aria-pressed=true]{background:#286044!important;color:#fff;}#a11y-panel button:disabled{opacity:.55;cursor:default;}
+#a11y-status{ line-height:1.4;font-size:13px;min-height:0;margin:5px 2px;}
+/* Unique rounded silhouettes and muted gradient, no harsh warped outline. */
+.hero-content .start-button,.roadmap .primary-button,.game-invite-button,#game-gate-open .start-button,.quiz-button,.retry-button,.back-home-button{background:linear-gradient(165deg,#397b55,#286044 58%,#1d5239);box-shadow:0 3px 0 #1d52391c,0 5px 12px #204f3f1c;transition:filter .25s ease,box-shadow .25s ease;}#game-gate-open .start-button{border-radius:21% 40% 33% 23% / 40% 65% 51% 43%; --button-art-width: 205px;}.retry-button{border-radius:39% 23% 27% 36% / 60% 43% 45% 56%;}.back-home-button{border-radius:22% 39% 30% 26% / 45% 60% 58% 41%;}
+/* Success is a focused, compact celebration panel, not a cut-off side column. | כרטיס סיום קומפקטי וממוקד */
+#quiz:has(#quiz-success:not([hidden])) .quiz-heading,#quiz:has(#quiz-success:not([hidden])) .quiz-side{display:none;}
+#quiz:has(#quiz-success:not([hidden])) .quiz-layout{align-items:center;display:block;}
+#quiz-success .success-stars{font-size:clamp(15px,2.5vh,23px);}
+#quiz-success .success-medal{background:#ffe6a0;border-radius:44% 56% 45% 55%;width:clamp(66px,11vh,100px);height:clamp(66px,11vh,100px);font-size:clamp(38px,6.5vh,62px);margin:4px auto 10px;box-shadow:0 4px 0 #eacb77;}
+#quiz-success .success-medal::before{inset:-7px;display:none;}
+#quiz-success .success-badge{min-height:clamp(84px,14vh,118px);border:0;box-shadow:0 4px 0 #204f3f15;font-size:clamp(13px,1.8vh,16px);}
+#quiz-success .success-promise{font-weight:700;}
+@media(max-width:767.98px){.hero-landscape{aspect-ratio:1672/616;background-image:url("../images/site-hero-landscape.webp");}.hero-background-video,.hero-character-poster{bottom:6px;}#quiz-success .success-badge{font-size:12px;}}
+@media(prefers-reduced-motion:reduce){.learning-step :is(.step-topline,.detail-copy,.detail-visual){opacity:1!important;animation:none!important;}}
+
+/* Learning section scroll positions | מיקומי גלילה בין אזורי הלמידה */
+.steps-overview { display: contents !important; }
+#steps { display: contents !important; scroll-margin-top: 0 !important; }
+#lesson-intro, #roadmap, #step-home, #step-two, #step-three {
+    min-height: 100svh !important;
+    box-sizing: border-box;
+    scroll-margin-top: 0 !important;
+}
+#lesson-intro, #roadmap { background: var(--page-background); }
+#lesson-intro { min-height: 100svh !important; }
+#roadmap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(48px, 7vh, 78px) 24px clamp(34px, 5vh, 60px);
+}
+#roadmap .roadmap-heading { margin-bottom: clamp(18px, 3.5vh, 30px); }
+#roadmap .overview-grid { margin-bottom: clamp(18px, 3.5vh, 40px); }
+#step-home, #step-two, #step-three { min-height: 100svh !important; }
+#game-invite { min-height: 0; scroll-margin-top: 0 !important; }
+@media (max-width: 767.98px) {
+    #lesson-intro { min-height: 100svh !important; }
+    #roadmap {
+        min-height: 100svh !important;
+        padding: 72px 16px 34px;
+    }
+    #roadmap .overview-grid { gap: 14px; margin-bottom: 22px; }
+    #step-home, #step-two, #step-three { min-height: 100svh !important; }
+}
+
+/* Victory video and success transition | סרטון הניצחון והמעבר לסיום */
+#victory-overlay.victory-video-mode { background: transparent !important; }
+#victory-video {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0; background: transparent !important; transition: none !important; }
+#victory-overlay.victory-video-mode #victory-skip { display: none !important; }
+#victory-confetti {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    transition: opacity .9s ease;
+}
+#victory-overlay.victory-video-mode #victory-confetti { opacity: 0; }
+.victory-particle {
+    position: absolute;
+    background: linear-gradient(135deg, var(--c1), var(--c2) 48%, var(--c3));
+    border: 1px solid rgba(255,255,255,.5);
+    box-shadow: inset 1px 1px 3px rgba(255,255,255,.78), inset -2px -2px 4px rgba(0,0,0,.2), 0 4px 9px rgba(0,0,0,.17);
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    transform-origin: center;
+    will-change: transform, opacity;
+    animation: confetti3DFall var(--duration) var(--delay) cubic-bezier(.16,.62,.25,1) both;
+}
+.victory-particle::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255,255,255,.42), transparent 58%, rgba(0,0,0,.16));
+    transform: translateZ(1px);
+    pointer-events: none;
+}
+@keyframes confetti3DFall {
+    0% { opacity: 0; transform: translate3d(0,-12vh,0) rotateX(0) rotateY(0) rotateZ(0); }
+    8% { opacity: 1; }
+    48% { opacity: 1; transform: translate3d(var(--mid-drift),55vh,var(--depth)) rotateX(var(--mid-x)) rotateY(var(--mid-y)) rotateZ(var(--mid-z)); }
+    100% { opacity: 0; transform: translate3d(var(--drift),132vh,var(--depth)) rotateX(var(--spin-x)) rotateY(var(--spin-y)) rotateZ(var(--spin-z)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .victory-particle { animation: none !important; }
+}
+
+/* selected-option-12-and-cream-video | עיצוב תשובה נבחרת וסרטון */
+
+/* Opening button shape and color | צורת כפתור הפתיחה וצבעו */
+.hero-content .start-button {
+    min-width: 190px;
+    min-height: 60px;
+    padding: 14px 38px;
+    font-size: 17px;
+    letter-spacing: .1px;
+    text-decoration: none;
+}
+
+/* Victory video background and edges | רקע וקצוות סרטון הסיום */
+#victory-overlay #victory-video {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    opacity: 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+#victory-overlay.victory-video-mode #victory-backdrop {
+    opacity: 1;
+}
+#victory-overlay.victory-video-mode #victory-video {
+    opacity: 1;
+}
+
+#victory-overlay #victory-skip {
+    z-index: 3;
+}
+#victory-confetti,
+.victory-particle {
+    display: none !important;
+}
+@media (max-width: 650px) {
+    .hero-content .start-button {
+        min-width: 164px;
+        min-height: 54px;
+        padding: 12px 29px;
+        font-size: 16px;
+    }
+}
+
+/* bis-hacham-3d-buttons-video-transition | כפתורי תלת ממד ומעבר וידאו */
+
+/* Button highlights and shadows | הצללות והברקות של כפתורים */
+.hero-content .start-button, #game-gate-open .start-button, .roadmap .primary-button, .primary-button, .game-invite-button, #start-quiz, .question-actions .quiz-button, #quiz-success .retry-button, #quiz-success .back-home-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    border: 1px solid rgba(4, 78, 70, .48);
+    color: #fff !important;
+    background:
+        linear-gradient(160deg, rgba(255,255,255,.48) 0%, rgba(255,255,255,.18) 17%, rgba(255,255,255,0) 43%),
+        linear-gradient(145deg, #54c8b4 0%, #25a693 37%, #108574 72%, #07675e 100%);
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.72),
+        inset 0 8px 12px rgba(255,255,255,.12),
+        inset 0 -7px 10px rgba(0,48,44,.36),
+        0 5px 0 #075b52,
+        0 9px 0 rgba(5,75,67,.20),
+        0 14px 22px rgba(20,73,61,.22);
+    text-shadow: 0 1px 2px rgba(0,54,48,.32);
+    font-weight: 800;
+    transform: translateY(0) perspective(650px) rotateX(2deg);
+    transform-style: preserve-3d;
+    transition: transform .22s cubic-bezier(.2,.72,.25,1), box-shadow .22s ease, filter .22s ease;
+    will-change: transform;
+}
+.hero-content .start-button::before, #game-gate-open .start-button::before, .roadmap .primary-button::before, .primary-button::before, .game-invite-button::before, #start-quiz::before, .question-actions .quiz-button::before, #quiz-success .retry-button::before, #quiz-success .back-home-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5px;
+    left: 13%;
+    width: 34%;
+    height: 9px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255,255,255,.62), rgba(255,255,255,.08));
+    filter: blur(.7px);
+    pointer-events: none;
+}
+.hero-content .start-button:hover, #game-gate-open .start-button:hover, .roadmap .primary-button:hover, .primary-button:hover, .game-invite-button:hover, #start-quiz:hover, .question-actions .quiz-button:hover, #quiz-success .retry-button:hover, #quiz-success .back-home-button:hover {
+    color: #fff !important;
+    filter: brightness(1.06) saturate(1.08);
+    transform: translateY(-3px) perspective(650px) rotateX(0) scale(1.025);
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.78),
+        inset 0 8px 12px rgba(255,255,255,.15),
+        inset 0 -7px 10px rgba(0,48,44,.30),
+        0 7px 0 #075b52,
+        0 12px 0 rgba(5,75,67,.16),
+        0 18px 25px rgba(20,73,61,.25);
+}
+.hero-content .start-button:active, #game-gate-open .start-button:active, .roadmap .primary-button:active, .primary-button:active, .game-invite-button:active, #start-quiz:active, .question-actions .quiz-button:active, #quiz-success .retry-button:active, #quiz-success .back-home-button:active {
+    transform: translateY(4px) perspective(650px) rotateX(0) scale(.985);
+    box-shadow:
+        inset 0 3px 7px rgba(0,48,44,.28),
+        inset 0 1px 2px rgba(255,255,255,.25),
+        0 1px 0 #075b52,
+        0 3px 7px rgba(20,73,61,.16);
+}
+.hero-content .start-button:focus-visible, #game-gate-open .start-button:focus-visible, .roadmap .primary-button:focus-visible, .primary-button:focus-visible, .game-invite-button:focus-visible, #start-quiz:focus-visible, .question-actions .quiz-button:focus-visible, #quiz-success .retry-button:focus-visible, #quiz-success .back-home-button:focus-visible {
+    outline: 3px solid #174f42;
+    outline-offset: 5px;
+}
+#start-quiz, .question-actions .quiz-button { min-height: 50px; }
+
+/* Individual button shapes | צורות של כפתורים בודדים */
+.hero-content .start-button { border-radius: 46% 54% 43% 57% / 52% 44% 56% 48%; --button-art-width: 220px; }
+
+#quiz-success .retry-button { border-radius: 39px 26px 34px 24px / 31px 23px 27px 21px; }
+#quiz-success .back-home-button { border-radius: 23px 36px 28px 43px / 21px 28px 24px 34px; }
+
+/* Compact order buttons | כפתורי סידור קטנים */
+.order-controls button:hover:not(:disabled) { background: linear-gradient(155deg,#68d2bf 0%,#209b8b 65%,#0b7469 100%); transform: translateY(-2px); }
+.order-controls button:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,48,44,.25), 0 1px 0 #075b52; }
+.order-controls button:disabled { cursor: not-allowed; opacity: .38; filter: grayscale(.2); box-shadow: none; }
+
+/* Video fade-in transition | כניסה הדרגתית של הסרטון */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content .start-button, #game-gate-open .start-button, .roadmap .primary-button, .primary-button, .game-invite-button, #start-quiz, .question-actions .quiz-button, #quiz-success .retry-button, #quiz-success .back-home-button, .order-controls button, #victory-backdrop, #victory-overlay #victory-video {
+        transition: none !important;
+    }
+}
+
+/* glossy-buttons-and-smooth-motion | כפתורים מבריקים ותנועה חלקה */
+
+/* Image-based action buttons | כפתורי פעולה מבוססי איורים */
+.glossy-image-button[hidden] { display: none !important; }
+.glossy-image-button::before, .glossy-image-button::after { content: none !important; display: none !important; }
+.glossy-image-button .glossy-button-art {
+    display: block;
+    width: min(var(--button-art-width, 230px), 74vw);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 6px rgba(9, 74, 63, .16));
+    transform: translateY(0) scale(1);
+    transform-origin: center;
+    transition: transform .22s cubic-bezier(.2,.72,.25,1), filter .22s ease;
+    pointer-events: none;
+}
+.glossy-image-button:hover .glossy-button-art {
+    transform: translateY(-2px) scale(1.025);
+    filter: brightness(1.045) saturate(1.06) drop-shadow(0 8px 9px rgba(9,74,63,.2));
+}
+.glossy-image-button:active .glossy-button-art {
+    transform: translateY(1px) scale(.98);
+    filter: brightness(.98) drop-shadow(0 2px 3px rgba(9,74,63,.15));
+}
+.glossy-image-button:focus-visible {
+    outline: 3px solid #175d50 !important;
+    outline-offset: 5px !important;
+    border-radius: 24px !important;
+}
+.roadmap .primary-button { border-radius: 38px 24px 42px 28px / 30px 24px 32px 23px; --button-art-width: 245px; }
+.game-invite-button { border-radius: 24px 41px 27px 36px / 22px 32px 24px 30px; --button-art-width: 245px; }
+#start-quiz { border-radius: 28px 43px 24px 34px / 24px 34px 21px 29px; --button-art-width: 245px; }
+#quiz-success .retry-button, #quiz-success .back-home-button { --button-art-width: 215px; }
+.lesson-play-trigger .glossy-button-art {
+    display: block;
+    width: min(245px, 76vw);
+    height: auto;
+    margin: -2px auto 0;
+    filter: drop-shadow(0 4px 6px rgba(9,74,63,.14));
+    transition: transform .22s ease, filter .22s ease;
+}
+.lesson-play-trigger:hover .glossy-button-art { transform: translateY(-2px) scale(1.02); }
+
+/* Check and next button styles | כפתורי בדיקה והמשך */
+.question-actions .quiz-button:not(.glossy-image-button), .roni-section button:not(.move-up):not(.move-down) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 50px;
+    padding: 11px 25px;
+    border: 1px solid rgba(4,78,70,.42);
+    color: #fff !important;
+    background: linear-gradient(155deg,#56c8b5 0%,#1c9a88 52%,#087064 100%) !important;
+    border-radius: 34px 24px 39px 27px / 27px 21px 31px 23px;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.66), inset 0 -5px 8px rgba(0,48,44,.28), 0 4px 0 #075b52, 0 8px 14px rgba(20,73,61,.17) !important;
+    text-shadow: 0 1px 2px rgba(0,54,48,.28);
+    font-weight: 800;
+    transition: transform .22s cubic-bezier(.2,.72,.25,1), filter .22s ease, box-shadow .22s ease;
+}
+.question-actions .quiz-button:not(.glossy-image-button)::before, .roni-section button:not(.move-up):not(.move-down)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5px;
+    left: 15%;
+    width: 32%;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,rgba(255,255,255,.68),rgba(255,255,255,.04));
+    filter: blur(.5px);
+    pointer-events: none;
+}
+.question-actions .quiz-button:not(.glossy-image-button):hover, .roni-section button:not(.move-up):not(.move-down):hover {
+    filter: brightness(1.06) saturate(1.06);
+    transform: translateY(-2px);
+}
+.question-actions .quiz-button:not(.glossy-image-button):active, .roni-section button:not(.move-up):not(.move-down):active {
+    transform: translateY(2px) scale(.99);
+    box-shadow: inset 0 3px 6px rgba(0,48,44,.25), 0 1px 0 #075b52 !important;
+}
+#check-1 { border-radius: 34px 22px 39px 28px / 27px 21px 31px 23px; }
+#check-2 { border-radius: 25px 37px 30px 44px / 21px 29px 24px 33px; }
+#check-3 { border-radius: 40px 29px 24px 35px / 32px 24px 22px 29px; }
+#check-4 { border-radius: 29px 40px 35px 23px / 23px 33px 28px 21px; }
+#next-1 { border-radius: 35px 25px 43px 30px / 29px 22px 34px 25px; }
+#next-2 { border-radius: 24px 39px 32px 28px / 21px 31px 26px 24px; }
+#next-3 { border-radius: 43px 30px 25px 38px / 34px 25px 21px 30px; }
+#next-4 { border-radius: 31px 23px 38px 42px / 25px 21px 30px 33px; }
+
+/* Video opening transition | מעבר פתיחת סרטון */
+@keyframes lessonAppearQuick {
+    from { opacity: 0; transform: translateY(8px) scale(.995); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Victory video entrance and soft edges | כניסת סרטון ניצחון וקצוות רכים */
+
+@media (max-width: 650px) {
+    .glossy-image-button .glossy-button-art { width: min(var(--button-art-width,220px), 72vw); }
+    #quiz-success .retry-button, #quiz-success .back-home-button { --button-art-width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .glossy-image-button .glossy-button-art, .lesson-play-trigger, .lesson-play-trigger .lesson-box-art img, #lesson-media.media-appearing, #victory-backdrop, #victory-overlay #victory-video, .question-actions .quiz-button:not(.glossy-image-button) { transition: none !important; animation: none !important; }
+}
+
+/* natural-video-and-section-motion | תנועה בין הסרטון לאזורי התוכן */
+
+/* Lunchbox-to-video transition | מעבר מקופסת האוכל לסרטון */
+.lesson-play-trigger .lesson-box-art img {
+    transition: opacity .34s cubic-bezier(.22,.61,.36,1) !important;
+}
+.lesson-play-trigger.box-fading { opacity: 0 !important; }
+@keyframes lessonRevealNatural {
+    from { opacity: 0; transform: translateY(5px) scale(.997); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Final video fade and background | רקע ומעבר שקיפות של סרטון הסיום */
+#victory-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: #fff4d9 !important;
+    transition: opacity .24s cubic-bezier(.22,.61,.36,1) !important;
+    will-change: opacity;
+}
+#victory-overlay #victory-video,
+#victory-overlay.victory-video-mode #victory-video {
+    transition: opacity .36s cubic-bezier(.22,.61,.36,1) !important;
+    will-change: opacity;
+}
+
+/* Small quiz button styles | כפתורי שאלון קטנים */
+.order-controls button {
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0 9px !important;
+    border: 1px solid rgba(4,78,70,.38) !important;
+    color: #fff !important;
+    background: linear-gradient(150deg,#62d0bd 0%,#1c9a88 55%,#087064 100%) !important;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.62), inset 0 -3px 5px rgba(0,48,44,.24), 0 3px 0 #075b52, 0 5px 8px rgba(20,73,61,.14) !important;
+    font-weight: 800;
+    transition: transform .2s ease, filter .2s ease !important;
+}
+.order-controls .move-up {
+    border-radius: 48% 52% 42% 58% / 56% 43% 57% 44% !important;
+}
+.order-controls .move-down {
+    border-radius: 54% 46% 59% 41% / 43% 58% 42% 57% !important;
+}
+.order-controls button:hover { filter: brightness(1.06); transform: translateY(-2px); }
+.order-controls button:active { transform: translateY(1px) scale(.97); }
+#victory-skip {position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:18px;z-index:4;min-height:44px;
+    border: 1px solid rgba(4,78,70,.35) !important;
+    border-radius: 48% 52% 43% 57% / 52% 44% 56% 48% !important;
+    padding: 10px 22px !important;
+    color: #fff !important;
+    background: linear-gradient(150deg,#42b9a7,#087064) !important;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.55), 0 4px 10px rgba(20,73,61,.18) !important;
+    font-weight: 800;
+}
+
+/* Disable native scroll snapping | ביטול גלילה שנצמדת אוטומטית לאזורים */
+@media (prefers-reduced-motion: reduce) {
+    .lesson-play-trigger,
+    .lesson-play-trigger .lesson-box-art img,
+    #lesson-media.media-appearing,
+    #victory-backdrop,
+    #victory-overlay #victory-video,
+    .order-controls button,
+    #victory-skip { transition: none !important; animation: none !important; }
+}
+
+/* final-navigation-and-arrow-fixes | התאמות ניווט וחצים */
+
+html { scroll-behavior: auto !important; scroll-snap-type: none !important; scrollbar-gutter: stable; }
+body.victory-active {overflow:hidden!important; overflow-anchor: none; }
+#victory-overlay {position:fixed;inset:0;z-index:100000;isolation:isolate;display:grid;place-items:center;overflow:hidden; will-change: opacity; }
+#quiz-success .success-medal, #quiz-success .success-stars, #quiz-success .success-badge { animation: none !important; }
+@media (min-width: 768px) {
+  .learning-step .step-arrow, .third-step .step-arrow {
+    left: 50%; transform: translateX(-50%);
+    top: clamp(-220px, -25vh, -145px);
+    width: clamp(72px, 8vw, 105px);
+    height: clamp(235px, 34vh, 330px);
+    overflow: visible;
+  }
+}
+
+/* split-success-and-step-labels | הפרדת כותרות הצעדים והסיום */
+
+#quiz-success:not([hidden]) {direction:rtl;align-items:stretch;gap:0;}
+#quiz-success .success-artwork {grid-column:2;grid-row:1;position:relative;display:block;overflow:hidden;}
+#quiz-success .success-artwork img {position:absolute;width:100%;height:100%;inset:0;display:block;object-fit:contain;object-position:center bottom;}
+#quiz-success .success-content {grid-column:1;grid-row:1;min-width:0;}
+#quiz-success .success-stars {font-size:clamp(20px,3.5vh,30px);color:#d4a13f;}
+#quiz-success .lms-notice {border:1px solid #e4d3a6;border-radius:19px;color:#5b5039;}
+#quiz-success .success-steps .success-badge {font-size:clamp(13px,2vh,18px);color:#214d42;justify-content:center;}
+#quiz-success .success-badge:nth-child(1) {background:linear-gradient(145deg,#e2efcc,#cce2a9);border-radius:25px 30px 28px 22px;}
+#quiz-success .success-badge:nth-child(2) {background:linear-gradient(145deg,#fff1c7,#f7dda0);border-radius:30px 24px 22px 28px;}
+#quiz-success .success-badge:nth-child(3) {background:linear-gradient(145deg,#deeff1,#c2e0e8);border-radius:24px 30px 27px 25px;}
+#quiz-success .success-promise {width:100%;border-radius:23px 20px 24px 18px;}
+#quiz-success .retry-button,#quiz-success .back-home-button {margin:5px 0;min-height:46px;}
+#quiz-success .celebration-effects {pointer-events:none;opacity:.7;}
+@media(max-width:650px){
+ #quiz-success .success-steps .success-badge {font-size:12px;}
+ #quiz-success .success-promise {margin-bottom:6px;}
+}
+@media(prefers-reduced-motion:reduce){:is(.start-button,.primary-button,.game-invite-button,.quiz-button,.retry-button,.back-home-button,#preview-success,#victory-skip,.order-controls button){transition:none!important;}}
+body.motion-paused :is(.start-button,.primary-button,.game-invite-button,.quiz-button,.retry-button,.back-home-button,#preview-success,#victory-skip,.order-controls button){transition:none!important;}
+
+.roadmap-icon span {width:auto;min-width:64px;height:32px;padding:3px 9px;font-size:15px;line-height:1.25;white-space:nowrap;border-radius:12px 14px 11px 13px;}
+.step-dots span {width:auto;min-width:64px;height:31px;padding:3px 10px;font-size:15px;line-height:1.25;white-space:nowrap;border-radius:10px 12px 11px 13px;}
+@media(max-width:767.98px){.roadmap-icon span{min-width:53px;height:27px;font-size:12px;padding:2px 6px;right:-6px;}.step-dots span{min-width:58px;height:29px;font-size:13px;padding:3px 7px;}}
+
+/* restored-button-live-labels | תוויות טקסט חי בכפתורים */
+
+.glossy-image-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 5px 8px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    text-shadow: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    line-height: 1 !important;
+    vertical-align: middle;position:relative;}
+.glossy-image-button .glossy-live-label {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;font-weight:800;font-size:clamp(17px, 3.5vw, 23px);line-height:1.15;text-shadow:0 2px 3px #064b45;white-space:nowrap;transition:transform .22s ease;}
+.glossy-image-button:hover .glossy-live-label {transform:translateY(-2px) scale(1.025);}
+.glossy-image-button:active .glossy-live-label {transform:translateY(1px) scale(.98);}
+@media(prefers-reduced-motion:reduce){.glossy-live-label{transition:none!important;}}
+body.motion-paused .glossy-live-label{transition:none!important;}
+
+/* deep-teal-action-design | עיצוב כפתורי פעולה בטורקיז כהה */
+
+/* Unified deep-teal action buttons, with static art and live labels. | איור כפתור קבוע עם טקסט חי */
+[data-teal-shape="a"]{--teal-art:url("../images/site-data-teal-shape-a.webp");}
+[data-teal-shape="b"]{--teal-art:url("../images/site-data-teal-shape-b.webp");}
+[data-teal-shape="c"]{--teal-art:url("../images/site-data-teal-shape-c.webp");}
+[data-teal-shape="d"]{--teal-art:url("../images/site-data-teal-shape-d.webp");}
+[data-teal-shape="e"]{--teal-art:url("../images/site-data-teal-shape-e.webp");}
+[data-teal-shape="f"]{--teal-art:url("../images/site-data-teal-shape-f.webp");}
+[data-teal-shape="g"]{--teal-art:url("../images/site-data-teal-shape-g.webp");}
+[data-teal-shape="h"]{--teal-art:url("../images/site-data-teal-shape-h.webp");}
+
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action) {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:min(var(--teal-width,220px),100%) !important;
+    min-width:0 !important;
+    min-height:54px !important;
+    height:auto !important;
+    aspect-ratio: 3.0;
+    padding: 8px 19px !important;
+    border:0 !important;
+    border-radius:24px !important;
+    background:var(--teal-art) center / 100% 100% no-repeat !important;
+    box-shadow:none !important;
+    color:#fff !important;
+    font-family:inherit;
+    font-size:clamp(17px,2.4vw,20px) !important;
+    font-weight:800 !important;
+    text-align:center;
+    text-decoration:none !important;
+    text-shadow:0 1px 3px #00483f,0 0 2px #00483f !important;
+    line-height:1.15 !important;
+    cursor:pointer;
+    white-space:normal;
+    overflow:visible !important;
+    vertical-align:middle;
+    filter:drop-shadow(0 3px 4px rgba(9,74,63,.15));
+    transform:none !important;
+    transition:transform .2s ease,filter .2s ease !important;
+}
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action)::before, body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action)::after {content:none !important;display:none !important;}
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action)[hidden] {display:none !important;}
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action):hover:not(:disabled), body .lesson-play-trigger:hover .teal-video-caption {
+    filter:brightness(1.04) drop-shadow(0 5px 5px rgba(9,74,63,.18));
+    transform:translateY(-2px) !important;
+}
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action):active:not(:disabled) {transform:translateY(1px) scale(.985) !important;}
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action):focus-visible, body .order-controls button:focus-visible {outline:3px solid #175d50 !important;outline-offset:4px !important;}
+body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action):disabled {opacity:.55;cursor:not-allowed;}
+body .roadmap .teal-action, body .game-invite-button.teal-action, body #start-quiz.teal-action { --teal-width:225px; }
+body #quiz-success .teal-action { --teal-width:205px; }
+body .question-actions .teal-action { --teal-width:200px; }
+body .teal-video-caption { --teal-width:220px; flex-shrink:0; margin:0 auto; }
+body #victory-skip.teal-action { --teal-width:200px; }
+body .hero-content .glossy-button-art { filter:none; }
+body .hero-content .glossy-image-button:hover .glossy-button-art {filter:brightness(1.04);}
+body .hero-content .glossy-image-button:active .glossy-button-art {filter:brightness(.98);}
+/* Compact reordering controls use the same teal material without altering their arrows. | כפתורי סידור קומפקטיים בטורקיז */
+body .order-controls button {
+    background:linear-gradient(155deg,#239d91 0%,#087b73 42%,#05635b 100%) !important;
+    color:#fff !important;
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -2px 4px rgba(0,48,44,.24),0 2px 3px rgba(9,74,63,.16) !important;
+    border-color:#05635b !important;
+}
+body .order-controls button:disabled {opacity:.35;cursor:not-allowed;}
+@media(max-width:650px) {
+    body .question-actions .teal-action {align-self:center;max-width:100%;}
+    body #quiz-success .teal-action { --teal-width:190px; }
+}
+@media(prefers-reduced-motion:reduce) { body :is(.teal-action,#preview-success.teal-action,#victory-skip.teal-action,#quiz-success .teal-action,#game-gate-open .teal-action), body .hero-content .glossy-button-art {transition:none !important;transform:none !important;} }
+body.motion-paused .teal-action, body.motion-paused .glossy-button-art {transition:none !important;transform:none !important;}
+
+/* lesson-lunchbox-player-update | נגן סרטון בתוך קופסת אוכל */
+
+/* Aligned lunchbox frames and an activity-driven video toolbar. | יישור מסגרות הקופסה וסרגל הנגן */
+.lesson-intro:has(#lesson-media[hidden]) .lesson-video {flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.lesson-play-trigger .lesson-box-art {aspect-ratio:840 / 800;animation:none!important;transition:transform .2s ease;}
+.lesson-play-trigger .lesson-box-art .lesson-frame {opacity:0; transition: opacity .36s ease-in-out !important;}
+.lesson-play-trigger:not(.box-half):not(.box-full) .lesson-frame-0,
+.lesson-play-trigger.box-half .lesson-frame-1,
+.lesson-play-trigger.box-full .lesson-frame-2 {opacity:1;}
+.lesson-play-trigger:hover:not(.box-opening) .lesson-box-art {transform:scale(1.035);}
+.lesson-play-trigger .lesson-box-caption {font-size:16px!important;text-decoration:none!important;line-height:1.5;}
+#lesson-player-shell video {cursor:pointer;}
+#lesson-controls {position:absolute;bottom:8px;left:8px;right:8px;z-index:2;direction:ltr;color:#fff;opacity:0;pointer-events:none;
+    background: linear-gradient(to bottom, transparent 0%, rgba(12,25,23,.72) 32%, rgba(12,25,23,.88) 100%);
+    padding: 12px 12px 3px;
+    border-radius: 0 0 20px 20px;
+    transition: opacity .3s ease;}
+#lesson-player-shell.controls-visible #lesson-controls {opacity:1;pointer-events:auto;}
+#lesson-controls .lesson-controls-row {display:flex;align-items:center; min-height: 36px; gap: 5px;}
+#lesson-controls button[aria-pressed="true"] {text-decoration:underline;text-underline-offset:4px;}
+#lesson-controls button:hover,#lesson-controls select:hover {background:rgba(255,255,255,.15);}
+#lesson-controls select {max-width:65px;}
+#lesson-controls select option {background:#173b34;color:#fff;}
+#lesson-controls input {accent-color:#55d5bd;cursor:pointer;min-height:22px;}
+#lesson-seek {display:block;width:100%;margin:0;}
+#lesson-volume {width:60px;}
+#lesson-player-shell:fullscreen {display:flex;align-items:center;justify-content:center;background:#000;border-radius:0;padding:0;}
+#lesson-player-shell:fullscreen video {width:100%;height:100%;object-fit:contain;max-height:100vh;border-radius:0;}
+#lesson-player-shell:fullscreen #lesson-controls {left:0;right:0;bottom:0;border-radius:0;}
+@media(max-width:767.98px){#lesson-volume{width:42px;}#lesson-controls select{max-width:56px;}}
+@media(prefers-reduced-motion:reduce){#lesson-controls,.lesson-play-trigger .lesson-box-art{transition:none!important;}.lesson-play-trigger:hover .lesson-box-art{transform:none!important;}}
+body.motion-paused #lesson-controls,body.motion-paused .lesson-play-trigger .lesson-box-art{transition:none!important;}
+body.motion-paused .lesson-play-trigger:hover .lesson-box-art{transform:none!important;}
+
+/* Compact one-row player with a soft fade behind readable controls. | סרגל נגן בשורה אחת עם רקע קריא */
+#lesson-controls .lesson-controls-spacer {flex:1; display: none; }
+#lesson-controls button, #lesson-controls select {color:#fff;background:transparent;border:0;border-radius:5px;font-family:inherit;line-height:1.2;cursor:pointer; min-width: 32px; min-height: 36px; padding: 3px 5px; font-size: 13px; font-weight: 600; }
+#lesson-controls select { font-size: 12px; }
+#lesson-time {white-space:nowrap; font-size: 12px; font-weight: 500; }
+#lesson-controls input[type="range"] { appearance: none; -webkit-appearance: none; background: transparent; height: 26px; min-height: 26px; margin: 0; }
+#lesson-controls input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, #a1e8db var(--range-progress, 0%), #9eada8 var(--range-progress, 0%)); border-radius: 3px; }
+#lesson-controls input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 10px; border-radius: 50%; background: #c5f5eb; border: 1px solid #19483f; margin-top: -4px; }
+#lesson-controls input[type="range"]::-moz-range-track { height: 2px; background: #9eada8; border-radius: 3px; }
+#lesson-controls input[type="range"]::-moz-range-progress { height: 2px; background: #a1e8db; border-radius: 3px; }
+#lesson-controls input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #c5f5eb; border: 1px solid #19483f; }
+#lesson-controls #lesson-seek { flex: 1 1 80px; width: auto; min-width: 0; height: 26px; margin: 0 6px; }
+#lesson-controls #lesson-volume { width: 44px; flex: 0 0 44px; }
+#lesson-controls button svg { width: 14px; height: 14px; display: block; margin: auto; }
+#lesson-controls :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+/* Slow opening and a gentle return to the closed lunchbox. | פתיחה וסגירה הדרגתיות של הקופסה */
+#lesson-media.media-disappearing { animation: lessonVideoFadeOut .75s ease-in-out both !important; pointer-events: none; }
+@keyframes lessonVideoFadeOut { from { opacity: 1; } to { opacity: 0; } }
+.lesson-play-trigger.box-returning { animation: lessonBoxFadeIn 1.7s ease-in-out both !important; }
+@keyframes lessonBoxFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.lesson-play-trigger {gap:6px; transition: opacity .65s ease-in-out !important; }
+#lesson-media.media-appearing { animation: lessonRevealNatural .6s ease-out both !important; }
+/* The temporary testing control is intentionally plain, not a themed CTA. | עיצוב בסיסי של רכיב הבדיקה הישן */
+/* Inactive stations remain links, not disabled controls. | תחנות לא פעילות נשארות קישורים */
+.main-nav.journey-nav a.journey-link:not(.active) .journey-disc { background: #f3f4ed; border: 2px dashed #79877e; box-shadow: 0 2px 0 #c7cdc2; }
+.main-nav.journey-nav a.journey-link:not(.active) .journey-disc img { filter: grayscale(.88) saturate(.4); opacity: .70; }
+.main-nav.journey-nav a.journey-link.journey-past:not(.active) .journey-disc { border-style: solid; }
+.main-nav.journey-nav a.journey-link:not(.active) .journey-name { color: #485d53; font-weight: 600; }
+.main-nav.journey-nav a.journey-link.active .journey-name { color: #204f3f; font-weight: 800; }
+.main-nav.journey-nav a.journey-link.active .journey-disc { border: 2px solid #08756e; box-shadow: 0 3px 0 #08756e, 0 0 0 3px #b2e8e4; }
+.main-nav.journey-nav a.journey-link:not(.active):hover .journey-disc img, .main-nav.journey-nav a.journey-link:not(.active):focus-visible .journey-disc img { filter: grayscale(.25); opacity: 1; }
+.main-nav.journey-nav a.journey-link:focus-visible { outline: 3px solid #204f3f; outline-offset: 3px; }
+@media(max-width:767.98px) {
+    #lesson-controls {left:5px;right:5px;bottom:5px; padding: 8px 6px 2px; border-radius: 0 0 12px 12px; }
+    #lesson-controls .lesson-controls-row { gap: 2px; flex-wrap: wrap; }
+    #lesson-controls #lesson-seek { order: -1; flex: 1 0 100%; width: 100%; margin: 0; }
+    #lesson-controls .lesson-controls-spacer { display: block; flex: 1; }
+    #lesson-controls button, #lesson-controls select { min-height: 44px; min-width: 32px; }
+    #lesson-controls #lesson-volume { width: 38px; flex-basis: 38px; }
+    #lesson-time { font-size: 11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    #lesson-controls, .lesson-play-trigger, .lesson-play-trigger .lesson-box-art .lesson-frame { transition: none !important; }
+    #lesson-media.media-disappearing, #lesson-media.media-appearing, .lesson-play-trigger.box-returning { animation: none !important; }
+}
+body.motion-paused #lesson-controls, body.motion-paused .lesson-play-trigger, body.motion-paused .lesson-play-trigger .lesson-box-art .lesson-frame { transition: none !important; }
+body.motion-paused #lesson-media.media-disappearing, body.motion-paused #lesson-media.media-appearing, body.motion-paused .lesson-play-trigger.box-returning { animation: none !important; }
+
+/* success-light-and-quiz-audio | אור בסיום וצלילי שאלון */
+
+/* A floating celebration with gentle light behind the panel. | אפקט תאורה עדין מאחורי מסך הסיום */
+
+#quiz:has(#quiz-success.success-floating:not([hidden])) .quiz-container::after { animation:successLightDrift 4.8s ease-in-out 1; }
+@keyframes successFloat {0%,100%{transform:translateY(0)}25%,75%{transform:translateY(-5px)}50%{transform:translateY(-10px)}}
+@keyframes successLightDrift {0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-7px);opacity:1}}
+body.motion-paused #quiz-success,body.motion-paused #quiz .quiz-container::after {animation:none!important;}
+@media(prefers-reduced-motion:reduce){#quiz-success,#quiz .quiz-container::after{animation:none!important;}}
+/* Keep the fixed greeting outside the hero's isolated stacking context. | מיקום הברכה מחוץ לשכבת הפתיחה */
+
+@media(max-width:991.98px){body > .nav-learner{display:flex;top:12px;right:12px;left:auto;max-width:calc(100% - 140px);min-height:34px;padding:5px 10px;font-size:13px;background:var(--page-background);border-radius:24px;}}
+
+/* sandwich-celebration-upgrade | שדרוג חגיגת הסיום */
+
+/* The approved success artwork, with live HTML titles and controls. | איור סיום עם כותרות וכפתורי HTML */
+#quiz-success h3 {font-size:clamp(21px,3.4vh,31px);font-size:clamp(23px,3.8vh,35px);font-size:clamp(27px,3.2vw,44px);}
+#quiz-success .success-summary {font-size:clamp(15px,1.7vw,19px);}
+#quiz-success .success-badge img {height:auto;aspect-ratio:1.8;}
+#quiz:has(#quiz-success:not([hidden])) .quiz-container::after {
+ content:""; position:absolute; z-index:-1; pointer-events:none;inset:-58px -55px;background:radial-gradient(circle at 4% 12%,#fff 0 4px,#ffd34d 5px 9px,transparent 13px),radial-gradient(circle at 96% 14%,#fff 0 4px,#ffdc55 5px 8px,transparent 12px),radial-gradient(circle at 2% 62%,#fff 0 3px,#ffdc55 4px 7px,transparent 12px),radial-gradient(circle at 97% 78%,#fff 0 5px,#ffdc55 6px 10px,transparent 15px),radial-gradient(circle at 28% 3%,#fff 0 4px,#ffd34d 5px 8px,transparent 12px),radial-gradient(circle at 75% 96%,#fff 0 4px,#ffd34d 5px 8px,transparent 12px),radial-gradient(circle at 55% 2%,#fff 0 3px,#ffd34d 4px 7px,transparent 12px);opacity:.65;filter:drop-shadow(0 0 7px #ffe5a2);}
+body > .nav-learner {z-index:1100;}
+@media(max-width:650px){#quiz-success .success-artwork{grid-column:1;grid-row:1;height:155px;}#quiz-success .success-content{grid-column:1;grid-row:2;}#quiz-success .success-badge img{height:auto;}#quiz-success h3{font-size:25px;}#quiz:has(#quiz-success:not([hidden])) .quiz-container::after{inset:-24px -6px;}}
+/* Cursor confetti is short, local, decorative, and never intercepts input. | אפקט חגיגה קצר שאינו חוסם לחיצות */
+.quiz-click-confetti{position:fixed;z-index:12000;pointer-events:none;width:7px;height:10px;border-radius:2px;animation:quizClickBurst .75s ease-out forwards;}
+@keyframes quizClickBurst{0%{transform:translate(-50%,-50%) scale(.65);opacity:1;}70%{opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--spin));opacity:0;}}
+body.motion-paused .quiz-click-confetti{display:none;animation:none;}
+@media(prefers-reduced-motion:reduce){.quiz-click-confetti{display:none;animation:none;}#quiz-success.success-floating:not([hidden]){animation:none!important;}}
+@media (hover:hover) and (pointer:fine){
+body:not(.standard-cursor){--sandwich-normal:url("../images/site-body-not-standard-cursor.png") 11 4;
+--sandwich-hover:url("../images/site-background.png") 11 10;
+--sandwich-pointer:url("../images/site-background-2.png") 10 4;
+--sandwich-pressed:url("../images/site-background-3.png") 14 5;
+--sandwich-disabled:url("../images/site-background-4.png") 9 4;
+--sandwich-wait:url("../images/site-background-5.png") 11 9;
+--sandwich-correct:url("../images/site-background-6.png") 10 8;
+--sandwich-wrong:url("../images/site-background-7.png") 11 7;
+--sandwich-move:url("../images/site-background-8.png") 21 9; cursor:var(--sandwich-normal),auto;}
+body:not(.standard-cursor) :is(a[href],button:not(:disabled),input[type=radio],input[type=checkbox],label[for],.answer-option,select,summary,video){cursor:var(--sandwich-hover),pointer!important;}
+body:not(.standard-cursor) :is(.teal-action,#lesson-play-button):hover{cursor:var(--sandwich-pointer),pointer!important;}
+body:not(.standard-cursor) :is(a[href],button:not(:disabled),input[type=radio],input[type=checkbox],label[for],.answer-option,select,summary,video):active{cursor:var(--sandwich-pressed),pointer!important;}
+body:not(.standard-cursor) :is(button:disabled,input:disabled,[aria-disabled=true]){cursor:var(--sandwich-disabled),not-allowed!important;}
+body:not(.standard-cursor) :is([aria-busy=true],.cursor-wait){cursor:var(--sandwich-wait),wait!important;}
+body:not(.standard-cursor) :is(.order-controls button:not(:disabled),[draggable=true]){cursor:var(--sandwich-move),move!important;}
+body:not(.standard-cursor) :is(input:not([type]),input[type=text],input[type=number],input[type=email],textarea,[contenteditable=true]){cursor:text!important;}
+body:not(.standard-cursor).quiz-cursor-correct,body:not(.standard-cursor).quiz-cursor-correct #quiz *{cursor:var(--sandwich-correct),auto!important;}
+body:not(.standard-cursor).quiz-cursor-wrong,body:not(.standard-cursor).quiz-cursor-wrong #quiz *{cursor:var(--sandwich-wrong),auto!important;}
+}
+
+/* game-lock-design | עיצוב נעילת השאלון עד לסיום המשחק */
+
+#game #game-slot {display:grid;place-items:center;width:min(1140px,100%);height:auto;min-height:0;color:#204f3f;border:1px solid #e9e5da;border-radius:16px;margin:0 auto 34px;font-size:clamp(22px,3vw,36px);font-weight:700;position:relative;overflow:hidden;isolation:isolate;aspect-ratio: 1586 / 992; background:#173f40;}
+#game #game-unlock-notice {max-width:1100px;margin:0 auto;padding:10px 10px 55px;scroll-margin-top:110px;gap:18px;}
+#game .game-gate.gate-new {width:100%;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(16px,4vw,54px);padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;}
+#game .gate-copy {display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;grid-column:1;grid-row:1;}
+#game .gate-art {grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;aspect-ratio:1.15;}
+#game .gate-illustration {display:block;width:100%;max-width:440px;height:auto;object-fit:contain;filter:none;animation:gate-float 4s ease-in-out infinite;}
+#game .gate-state {background:#fff5dc;color:#204f3f;border:1px solid #d4c59d;padding:7px 20px;border-radius:30px;font-weight:700;font-size:17px;}
+#game .gate-state-open {background:#dcf2be;border-color:#90b46b;}
+#game .gate-copy h2 {font-size:clamp(26px,3.2vw,44px);line-height:1.25;margin:0;color:#fff;paint-order:stroke fill;-webkit-text-stroke:5px #075e55;text-shadow:0 3px 1px #064d46;font-weight:800;}
+#game .gate-copy p {font-size:clamp(17px,1.8vw,22px);line-height:1.55;color:#204f3f;margin:0;font-weight:500;}
+body #game .gate-locked-label {display:inline-flex;gap:10px;justify-content:center;align-items:center;width:auto;min-height:50px;padding:10px 24px!important;border:1px solid #777f7a!important;background:linear-gradient(#efefef,#d0d3d1)!important;border-radius:26px!important;color:#3c4741!important;font:700 18px/1.3 Rubik,Arial,sans-serif!important;box-shadow:none!important;opacity:1!important;transform:none!important;filter:none!important;}
+body #game .gate-locked-label::before, body #game .gate-locked-label::after {content:none!important;display:none!important;}
+#game .gate-locked-label svg {width:21px;height:21px;animation:none;flex-shrink:0;color:inherit;}
+body #game-gate-open .teal-action {--teal-width:265px;}
+#game .gate-new.gate-reveal {animation:gate-appear .7s ease-out both;}
+#quiz-nav-link .journey-disc {position:relative;}
+body.game-locked #quiz-nav-link .journey-disc::after {content:"";position:absolute;bottom:-3px;left:-4px;width:17px;height:17px;border-radius:50%;background:#43574d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/13px no-repeat;}
+@keyframes gate-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes gate-appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:650px){#game #game-slot{min-height:220px;margin-bottom:25px;}#game .game-gate.gate-new{grid-template-columns:1fr;gap:10px;}#game .gate-art{grid-column:1;grid-row:1;aspect-ratio:auto;}#game .gate-copy{grid-column:1;grid-row:2;gap:13px;}#game .gate-illustration{width:min(78%,290px);}#game #game-unlock-notice{padding-bottom:30px;}}
+body.motion-paused #game .gate-illustration,body.motion-paused #game .gate-new.gate-reveal{animation:none!important;}
+@media(prefers-reduced-motion:reduce){#game .gate-illustration,#game .gate-new.gate-reveal{animation:none!important;}}
+
+/* quiz-micro-motion | אנימציות קצרות בשאלון */
+
+/* Short, user-triggered micro-interactions. No new continuous motion. | תנועה קצרה בעקבות פעולת משתמש */
+@keyframes micro-choice-pop { 0%,100% { transform:scale(1); } 45% { transform:scale(1.018); } }
+@keyframes micro-feedback-in { from {opacity:.25;translate:0 5px;} to {opacity:1;translate:0 0;} }
+@keyframes micro-try-again { 0%,100% {translate:0 0;} 30% {translate:3px 0;} 65% {translate:-3px 0;} }
+@keyframes micro-question-in { from {opacity:.2;translate:0 7px;} to {opacity:1;translate:0 0;} }
+@keyframes micro-order-move { from {translate:0 var(--micro-order-y,0px);} to {translate:0 0;} }
+@keyframes micro-check-in { from {scale:.65;opacity:0;} to {scale:1;opacity:1;} }
+@keyframes micro-unlock-in { 0% {filter:brightness(1);scale:.97;} 45% {filter:brightness(1.16);scale:1.035;} 100% {filter:brightness(1);scale:1;} }
+#quiz .micro-choice {animation:micro-choice-pop .25s ease-out;}
+#quiz .micro-feedback {animation:micro-feedback-in .29s ease-out;}
+#quiz .micro-try-again {animation:micro-try-again .26s ease-in-out;}
+#quiz .micro-feedback.micro-try-again {animation:micro-feedback-in .29s ease-out,micro-try-again .26s ease-in-out;}
+#quiz .micro-question {animation:micro-question-in .32s ease-out;}
+#quiz .micro-reorder {animation:micro-order-move .29s ease-out;}
+#game .micro-unlock {animation:micro-unlock-in .75s ease-out;}
+.journey-disc {position:relative;}
+.micro-complete-mark {position:absolute;bottom:-3px;right:-4px;display:grid;place-items:center;background:#087B53;color:#fff;border:1px solid #fff;border-radius:50%;width:18px;height:18px;font:bold 12px/1 Arial,sans-serif;z-index:1;}
+.micro-check-in {animation:micro-check-in .28s ease-out;}
+body.motion-paused :is(.micro-choice,.micro-feedback,.micro-try-again,.micro-question,.micro-reorder,.micro-unlock,.micro-check-in) {animation:none!important;translate:none!important;scale:none!important;}
+@media(prefers-reduced-motion:reduce){ :is(.micro-choice,.micro-feedback,.micro-try-again,.micro-question,.micro-reorder,.micro-unlock,.micro-check-in) {animation:none!important;translate:none!important;scale:none!important;} }
+
+/* quiz-viewport-and-victory-fix | התאמת השאלון והסיום למסך */
+
+/* Keep the final screen opaque from the first frame, then fade it as a whole. | מעבר הדרגתי למסך הסיום */
+
+#quiz {scroll-margin-top:0;overflow-anchor:none;box-sizing:border-box;min-height:100svh;padding:clamp(90px,13vh,120px) 22px 28px;}
+#quiz .quiz-heading {margin:0 0 12px;}
+#quiz .quiz-heading h2 {font-size:clamp(32px,4.8vh,42px);line-height:1.15;margin:4px 0;}
+#quiz .quiz-heading p {font-size:18px;line-height:1.4;}
+#quiz .quiz-label {padding:3px 12px;font-size:15px;}
+#quiz .quiz-container {width:100%;}
+#quiz .quiz-card {padding:16px 24px;}
+#quiz .quiz-number {height:32px;min-width:34px;}
+#quiz .quiz-card h3 {font-size:clamp(26px,3.8vh,32px);line-height:1.25;margin:4px 0 8px;}
+#quiz .quiz-card > p {margin:4px 0 8px;line-height:1.4;font-size:19px;}
+#quiz .question-fieldset {margin-top:9px;}
+#quiz .question-prompt {margin-bottom:8px;line-height:1.35;font-size:20px;}
+#quiz .quiz-hint {margin-bottom:7px;}
+#quiz .answer-option {min-height:52px;padding:9px 13px;margin-bottom:6px;line-height:1.35;font-size:19px;}
+#quiz .order-list {margin:9px 0;}
+#quiz .order-item {padding:7px 10px;margin-bottom:6px;font-size:19px;}
+#quiz .question-feedback:not(:empty) {padding:7px 12px;margin:8px 0;line-height:1.4;font-size:18px;}
+#quiz .question-actions {margin-top:9px;gap:8px;}
+#quiz .student-fields {margin:12px 0 9px;}
+#quiz .quiz-card .lms-notice {margin:8px 0;padding:8px 12px;line-height:1.45;}
+body #quiz .quiz-card .teal-action {--teal-width:210px;font-size:18px!important;min-height:48px!important;}
+
+#quiz-success .success-content {gap:0;}
+#quiz-success .success-stars {font-size:clamp(19px,3vh,25px);}
+#quiz-success h3 {font-size:clamp(25px,4.1vh,36px);}
+#quiz-success #success-greeting:empty {display:none;}
+#quiz-success .lms-notice {font-size:13px;}
+#quiz-success .success-steps {gap:9px;}
+#quiz-success .success-badge img {height:clamp(55px,12vh,100px);}
+#quiz-success .success-promise {font-size:15px;}
+#quiz-success .success-actions {flex-wrap:wrap;}
+@media(min-width:768px){
+ #quiz:not(:has(#quiz-success:not([hidden]))) {display:flex;align-items:center;}
+ #quiz:not(:has(#quiz-success:not([hidden]))) .quiz-container {max-width:1320px;}
+ #quiz .quiz-layout {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(18px,3vw,42px);align-items:center;}
+ #quiz .quiz-side {position:static;width:100%;max-width:none;margin:0;order:0;}
+ #quiz .quiz-main {order:0;}
+ #quiz .quiz-art {height:auto;}
+ #quiz .quiz-art img {max-height:clamp(235px,43vh,410px);}
+ #quiz .quiz-reminder {padding:12px;margin-top:5px;}
+ #quiz .quiz-floating-note {margin:4px auto;padding:5px 10px;}
+ #quiz:has(#quiz-success:not([hidden])) .quiz-layout {display:block;}
+}
+@media(min-width:768px) and (max-height:760px){
+ #quiz,#quiz:has(#quiz-success:not([hidden])) {padding-top:90px;padding-bottom:16px;}
+ #quiz .quiz-heading h2 {margin:3px 0;font-size:34px;}
+ #quiz .quiz-card {padding:12px 20px;}
+ #quiz .quiz-card h3 {margin:4px 0;font-size:27px;}
+ #quiz .quiz-art img {max-height:clamp(235px,42vh,320px);}
+ #quiz .quiz-reminder {padding:8px;}
+ #quiz .quiz-side .quiz-floating-note {display:none;}
+ /* Five choices stay readable while using the wider desktop area. | חמש אפשרויות קריאות ברוחב המחשב */
+ #quiz #question-2 .question-fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:0;}
+ #quiz #question-2 .question-fieldset .quiz-hint {grid-column:1/-1;}
+ #quiz #question-2 .answer-option {font-size:18px;}
+ #quiz-success .success-badge img {height:clamp(50px,11vh,75px);}
+}
+@media(max-width:767.98px){
+ #quiz,#quiz:has(#quiz-success:not([hidden])) {padding:90px 12px 22px;}
+ #quiz .quiz-card {padding:15px 12px;}
+ #quiz .quiz-side {position:static;order:0;max-width:230px;margin:0 auto;}
+ #quiz .quiz-art {height:clamp(120px,18svh,165px);padding:0;}
+ #quiz .quiz-art img {height:100%;max-height:100%;}
+ #quiz .quiz-side .quiz-floating-note,#quiz .quiz-side .quiz-reminder {display:none;}
+ #quiz .quiz-main {order:1;}
+ #quiz .quiz-heading h2 {font-size:32px;}
+ #quiz-success .success-artwork {height:clamp(92px,17svh,130px);}
+ #quiz-success .success-badge img {height:clamp(45px,9vh,65px);}
+ #quiz-success h3 {font-size:25px;}
+}
+
+/* Use the available width rather than reducing the reading size. | ניצול רוחב פנוי בלי להקטין טקסט */
+#quiz .question-panel .quiz-number {vertical-align:middle;margin-inline-end:9px;}
+#quiz .question-panel h3 {display:inline;vertical-align:middle;}
+#quiz .question-panel > p, #quiz .question-panel > .question-fieldset, #quiz .question-panel > .question-prompt {margin-top:12px;}
+#quiz .quiz-select {font-size:19px;padding:12px 14px;min-height:52px;}
+#quiz .order-controls button {min-width:44px;min-height:44px;}
+#quiz .question-actions {flex-wrap:wrap;}
+#quiz .quiz-reminder h3 {font-size:21px;margin-bottom:5px;}
+#quiz .quiz-reminder p {font-size:17px;line-height:1.45;}
+@media(min-width:1000px){
+ #quiz #question-2 .question-fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;}
+ #quiz #question-2 .question-fieldset .quiz-hint {grid-column:1/-1;}
+}
+@media(min-width:768px) and (max-width:1099px){
+ #quiz .quiz-layout {grid-template-columns:minmax(0,1.9fr) minmax(0,.85fr);gap:18px;}
+
+ #quiz .quiz-art img {max-height:320px;}
+}
+@media(min-width:768px) and (max-height:760px){
+ #quiz:not(:has(#quiz-success:not([hidden]))) {padding-top:84px;padding-bottom:12px;}
+ #quiz .quiz-heading {margin-bottom:9px;}
+ #quiz .question-panel > p,#quiz .question-panel > .question-fieldset,#quiz .question-panel > .question-prompt {margin-top:8px;}
+ #quiz .answer-option {min-height:48px;padding:7px 10px;}
+ #quiz .quiz-side .quiz-reminder {padding:9px 12px;}
+}
+@media(max-width:767.98px){
+ #quiz .quiz-card h3 {font-size:25px;}
+ #quiz .quiz-card > p,#quiz .answer-option,#quiz .quiz-select {font-size:18px;}
+ #quiz .question-prompt {font-size:19px;}
+ #quiz .order-item {font-size:17px;}
+ #quiz .question-feedback:not(:empty) {font-size:17px;}
+ #quiz .question-actions .teal-action {max-width:100%;}
+}
+
+@media(min-width:768px) and (max-width:999px){#quiz #question-2 .question-fieldset {display:block;}}
+@media(min-width:768px) and (max-height:760px){
+ #quiz .quiz-heading .quiz-label,#quiz .quiz-heading h2 {display:inline-block;vertical-align:middle;}
+ #quiz .quiz-heading .quiz-label {margin-inline-end:8px;}
+ #quiz .quiz-heading p {margin-top:4px;}
+}
+
+/* educational-feedback-art | איורי משוב לימודיים */
+
+/* Compact feedback with original, decorative artwork. | משוב קצר עם איור דקורטיבי */
+#quiz .question-panel .question-feedback:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 5px;
+    min-width: 0;
+}
+#quiz .feedback-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#quiz .feedback-illustration {
+    width: 94px; height: 84px; flex: 0 0 94px;
+    object-fit: contain; pointer-events: none;
+    animation: feedback-art-enter .3s ease-out both;
+}
+@keyframes feedback-art-enter {
+    from { opacity: 0; transform: translateY(5px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (min-width:768px) and (max-height:760px) {
+    #quiz .feedback-illustration { width: 76px; height: 68px; flex-basis: 76px; }
+    #quiz .question-panel .question-feedback:not(:empty) { gap: 8px; padding-block: 3px; }
+}
+@media (max-width: 767.98px) {
+    #quiz .feedback-illustration { width: 66px; height: 66px; flex-basis: 66px; }
+}
+body.motion-paused #quiz .feedback-illustration { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { #quiz .feedback-illustration { animation: none !important; } }
+
+/* victory-fullscreen-polish | סרטון ניצחון במסך מלא */
+
+/* Keep the celebration film isolated; never reveal the result under a playing film. | הפרדת סרטון החגיגה ממסך התוצאה */
+/* Large, responsive result screen: use the full available viewport instead of scaling down the content. | מסך תוצאה רספונסיבי בגודל המסך */
+#quiz-success:not([hidden]) {grid-template-columns:minmax(0,1fr) minmax(0,32%);}
+#quiz-success .success-artwork {min-height:0;background:transparent;}
+#quiz-success .success-content {gap:clamp(4px,1svh,12px);}
+#quiz-success .success-stars {font-size:clamp(25px,4svh,38px);letter-spacing:12px;margin:0;line-height:1.15;}
+#quiz-success h3 {font-size:clamp(32px,5.8svh,56px);}
+#quiz-success p {font-size:15px;font-size:clamp(16px,2.45svh,23px);margin:3px 0;line-height:1.35;}
+#quiz-success .lms-notice {font-size:clamp(14px,1.9svh,17px);}
+#quiz-success .success-steps {gap:clamp(9px,1.5vw,20px);}
+#quiz-success .success-steps .success-badge {border-radius:24px;border:0!important;background:none!important;box-shadow:none!important;}
+#quiz-success .success-badge img {height:clamp(88px,17svh,170px);}
+#quiz-success .success-badge span {font-size:clamp(13px,1.45vw,19px);font-size:clamp(13px,1.6vw,16px);font-size:clamp(16px,2.6svh,22px);}
+#quiz-success .success-promise {font-size:clamp(16px,2.25svh,20px);}
+#quiz-success .success-actions {margin-top:2px;}
+body #quiz-success .success-actions .teal-action {--teal-width:180px;margin:0;font-size:16px!important;--teal-width:clamp(180px,29svh,270px);font-size:clamp(17px,2.7svh,23px)!important;min-height:48px!important;}
+@media(min-width:768px) and (max-height:760px){
+ #quiz:has(#quiz-success:not([hidden])) {padding-top:76px;padding-bottom:12px;}
+ #quiz-success .success-content {gap:4px;}
+ #quiz-success .success-stars {font-size:25px;}
+ #quiz-success h3 {font-size:clamp(30px,5.8svh,43px);margin-bottom:9px;}
+ #quiz-success .success-badge img {height:clamp(76px,15svh,112px);}
+ #quiz-success .success-promise {font-size:16px;}
+ body #quiz-success .success-actions .teal-action {--teal-width:205px;font-size:18px!important;}
+}
+@media(max-width:767.98px){
+ #quiz-success:not([hidden]) {grid-template-columns:1fr;}
+ #quiz-success .success-artwork {grid-column:1;grid-row:1;height:clamp(145px,26svh,235px);}
+ #quiz-success .success-content {grid-column:1;grid-row:2;gap:6px;}
+ #quiz-success h3 {font-size:clamp(27px,6vw,35px);}
+ #quiz-success .success-steps {gap:6px;}
+ #quiz-success .success-steps .success-badge {border-radius:17px;}
+ #quiz-success .success-badge img {height:clamp(60px,11svh,95px);}
+ #quiz-success .success-badge span {font-size:14px;}
+ body #quiz-success .success-actions .teal-action {--teal-width:150px;font-size:16px!important;}
+}
+
+/* success-screen-cleanup-overrides | התאמות למסך הסיום */
+
+.nav-learner {display:none!important;}
+/* A single centered achievement composition; no artwork panels behind the icons. | אזור הישג ממורכז */
+#quiz:has(#quiz-success:not([hidden])) .quiz-container::before {
+ content:""; position:absolute; z-index:-1; pointer-events:none;inset:-38px -46px;filter:blur(18px);background:radial-gradient(ellipse at 50% 48%,#fffef6 20%,#ffeab48c 58%,#ffe9b03d 74%,transparent 90%);}
+#quiz-success:not([hidden]) {width:100%;}
+#quiz-success .success-content {gap:clamp(6px,1.25svh,14px);}
+#quiz-success .achievement-heading {justify-content:center;}
+#quiz-success .achievement-medal {width:clamp(105px,22svh,205px);position:relative;}
+#quiz-success .achievement-medal img {width:100%;height:auto;display:block;filter:drop-shadow(0 7px 9px #a4782420);}
+#quiz-success .achievement-copy {min-width:0;}
+#quiz-success .achievement-title {font-size:clamp(17px,2.5svh,24px);font-weight:800;color:#7b5b17;margin:0 0 5px;}
+#quiz-success h3 {font-size:clamp(29px,5.8svh,56px);}
+#quiz-success #success-greeting {color:#245b42;font-size:clamp(16px,2.6svh,24px);font-weight:700;margin:0;}
+#quiz-success .success-summary {font-size:clamp(16px,2.7svh,23px);}
+#quiz-success .lms-notice {font-size:clamp(13px,1.9svh,16px);}
+#quiz-success .success-steps {gap:clamp(12px,3vw,38px);align-items:center;}
+#quiz-success .success-badge img {height:clamp(94px,21svh,190px);filter:drop-shadow(0 4px 5px #204f3f13);}
+#quiz-success .success-promise {width:min(100%,950px);margin:0;border:none;background:none;font-size:clamp(16px,2.4svh,21px);color:#244b3e;}
+#quiz-success #retry-score-note {font-size:14px;}
+#quiz-success.success-floating .achievement-medal {animation:medalCelebrate .95s cubic-bezier(.22,.72,.28,1) both;}
+body.motion-paused #quiz-success .achievement-medal {animation:none!important;}
+@media(prefers-reduced-motion:reduce){#quiz-success .achievement-medal {animation:none!important;}}
+@media(max-width:650px){
+ #quiz-success .success-content {gap:12px;}
+ #quiz-success h3 {font-size:clamp(27px,7vw,38px);}
+ #quiz-success .success-steps {gap:7px;}
+ #quiz-success .success-badge img {height:clamp(65px,22vw,110px);}
+}
+@media(min-width:651px) and (max-height:700px){
+ #quiz-success .success-content {gap:5px;}
+ #quiz-success .achievement-medal {width:clamp(95px,19svh,145px);}
+ #quiz-success .success-badge img {height:clamp(80px,19svh,128px);}
+ #quiz-success .success-summary {font-size:17px;}
+}
+
+/* final-media-polish-overrides | התאמות מדיה אחרונות */
+#victory-overlay, #victory-overlay #victory-backdrop{background:#f9f2df!important;}
+#victory-overlay.victory-fadeout{
+  opacity:0!important;
+  transition:opacity 1.45s ease-in-out!important;
+}
+#victory-overlay.victory-fadeout #victory-backdrop,
+#victory-overlay.victory-fadeout #victory-video{
+  opacity:1!important;
+  transition:none!important;
+}
+#lesson-player-shell{position:relative;overflow:hidden;background:#f9f2df!important;}
+#smart-bite-video{display:block;background:#f9f2df!important;border:0!important;outline:0!important;box-shadow:none!important;transform:scale(1.003);}
+
+/* victory-landscape-layout | פריסת מסך ניצחון אופקי */
+
+/* Keep the scenery in its own left-side space, never behind the content. | מיקום הנוף בצד במסכים רחבים */
+#quiz:has(#quiz-success:not([hidden])) {--victory-scenery:url("../images/site-quiz-has-quiz-success-not-hidden.png") !important;
+ background-color:#fff4d9; position:relative;
+ --victory-scenery:url("../images/site-quiz-has-quiz-success-not-hidden.webp");
+ background-repeat:no-repeat; background-position:left bottom;
+ background-image:none; --victory-scenery-width:min(34vw, 570px);
+ background-color:var(--page-background,#fff4d9);
+}
+#quiz:has(#quiz-success:not([hidden])) .quiz-container::before,
+#quiz:has(#quiz-success:not([hidden])) .quiz-container::after {display:none;}
+#quiz-success:not([hidden]) {width: min(65%, 1100px); border-radius:0;}
+#quiz-success.success-floating:not([hidden]) {animation:none;}
+#quiz-success .success-content {padding:0;gap:clamp(10px,1.6svh,16px);}
+#quiz-success .achievement-medal {width:clamp(100px,19svh,175px);}
+#quiz-success .achievement-title {font-size:clamp(21px,3svh,29px);}
+#quiz-success h3 {font-size:clamp(34px,5.8svh,58px);}
+#quiz-success .success-summary {font-size:clamp(20px,3svh,28px);}
+#quiz-success .success-steps {width:100%;gap:clamp(10px,1.6vw,25px);}
+#quiz-success .success-badge img {height:clamp(95px,20svh,175px);}
+#quiz-success .success-badge span {font-size:clamp(17px,2.8svh,25px);font-size:clamp(19px,2.8svh,26px);}
+#quiz-success .success-promise {font-size:clamp(19px,2.7svh,25px);padding:3px 0;line-height:1.4;}
+#quiz-success .lms-notice {background:#fff8e8e8;border-color:#e6d5a5;font-size:clamp(14px,2svh,18px);}
+body #quiz-success .success-actions .teal-action {--teal-width:clamp(190px,29svh,270px);font-size:clamp(18px,2.7svh,24px)!important;}
+@media(min-width:951px) and (max-height:700px) {
+ #quiz-success .achievement-medal {width:112px;}
+ #quiz-success h3 {font-size:clamp(34px,5.7svh,46px);}
+ #quiz-success .success-badge img {height:clamp(85px,17svh,115px);}
+ #quiz-success .success-summary {font-size:20px;}
+}
+@media (max-width:950px), (max-aspect-ratio:5/4) {
+ #quiz:has(#quiz-success:not([hidden])) {--victory-scenery-width:min(65vw,400px);}
+ #quiz-success .success-content {padding:0;gap:12px;}
+ #quiz-success .achievement-heading {justify-content:center;}
+ #quiz-success .success-badge img {height:clamp(85px,19vw,150px);}
+}
+@media(max-width:650px){
+ #quiz-success .achievement-medal {width:110px;}
+ #quiz-success h3 {font-size:clamp(30px,8vw,40px);}
+ #quiz-success .achievement-title {font-size:21px;}
+ #quiz-success .success-summary {font-size:20px;}
+ #quiz-success .success-badge span {font-size:17px;}
+ #quiz-success .success-promise {font-size:19px;}
+ body #quiz-success .success-actions .teal-action {--teal-width:180px;font-size:18px!important;}
+}
+
+/* victory-full-width-scenery | רקע נוף ברוחב מלא */
+#quiz-success:not([hidden]) {width:min(56%,1120px);}
+@media(min-width:951px) and (max-height:700px) {
+ #quiz:has(#quiz-success:not([hidden])) {padding-top:70px;padding-bottom:76px;}
+ #quiz-success .success-content {gap:6px;}
+}
+@media(max-width:950px), (max-aspect-ratio:5/4) {
+ #quiz:has(#quiz-success:not([hidden]))::before {background-size:100% auto;}
+ #quiz-success:not([hidden]) {width:min(100%,740px);}
+}
+
+/* quiz-final-polish | התאמות סופיות לשאלון */
+
+/* Question colors and illustration transitions | צבעי שאלות ומעברי איורים */
+#quiz #question-1 {background:#FFF1CE;border-color:#D9B968;}
+#quiz #question-2 {background:#E8F2D8;border-color:#A4C47D;}
+#quiz #question-3 {background:#E0F1F5;border-color:#91C8D4;}
+#quiz #question-4 {background:#EEE2FA;border-color:#B59ACF;}
+#quiz #question-1 .quiz-number {background:#F2D481;color:#503A0A;}
+#quiz #question-2 .quiz-number {background:#C8E39B;color:#254719;}
+#quiz #question-3 .quiz-number {background:#BCE2EB;color:#164D5D;}
+#quiz #question-4 .quiz-number {background:#DDC7F3;color:#503471;}
+#quiz .question-panel .answer-option:not(.answer-correct):not(.answer-wrong),#quiz #question-3 .order-item {background:#FFFDF6;border-color:#8A9384;}
+#quiz .question-panel .answer-option:not(.answer-correct):not(.answer-wrong):has(input:checked) {background:#E4F5EF;border-color:#087B73;box-shadow:inset 0 0 0 1px #087B73;}
+#quiz .question-panel .answer-option.answer-correct {background:#DEF6E8;border-color:#29956B;}
+#quiz .question-panel .answer-option.answer-wrong {background:#FFF0DF;border-color:#B85C32;}
+#quiz #quiz-side-art-img {animation:none;}
+#quiz #quiz-side-art-img.quiz-art-enter {animation:quizSideEnter .32s ease-out both;}
+@keyframes quizSideEnter {from {opacity:.15;transform:translateY(7px);} to {opacity:1;transform:translateY(0);}}
+body.motion-paused #quiz #quiz-side-art-img.quiz-art-enter {animation:none!important;}
+@media(prefers-reduced-motion:reduce){#quiz #quiz-side-art-img.quiz-art-enter {animation:none!important;}}
+#quiz #question-4 .quiz-select-wrap {position:relative;margin:12px 0 0;}
+#quiz #question-4 .quiz-select-arrow {position:absolute;left:18px;right:auto;top:50%;width:12px;height:12px;border:solid #125E57;border-width:0 0 3px 3px;transform:translateY(-70%) rotate(-45deg);pointer-events:none;}
+#quiz #question-4 #q4:focus-visible {outline:3px solid #155F58;outline-offset:4px;}
+#quiz #question-4 #q4.answer-correct {background:#DEF6E8;border-color:#29956B;}
+#quiz #question-4 #q4.answer-wrong {background:#FFF0DF;border-color:#B85C32;}
+#quiz #question-4 #q4:disabled {opacity:1;cursor:not-allowed;}
+@media(forced-colors:active){#quiz #question-4 #q4 {appearance:auto!important;-webkit-appearance:auto!important;padding:12px!important;}#quiz #question-4 .quiz-select-arrow,#quiz #question-4 .quiz-select-icon{display:none!important;}}
+#quiz #question-4 #q4 {appearance:none;-webkit-appearance:none;display:block;width:100%;margin:0;min-height:58px;padding:12px 17px 12px 58px;font-family:inherit;font-size:19px;line-height:1.5;color:#103F42;border:2px solid #527C70;background:#FFFDF6;box-sizing:border-box;border-radius:18px 24px 19px 15px;padding-right:58px;box-shadow:0 4px 0 #D8E3D6;font-weight:700;}
+#quiz #question-4 .quiz-select-icon {position:absolute;display:block;right:13px;left:auto;top:50%;transform:translateY(-50%);width:34px;height:34px;pointer-events:none;}
+#quiz #question-4 .quiz-select-icon img {width:100%;height:100%;object-fit:contain;}
+
+/* learning-illustrations-expanded | הגדלת איורי הלמידה */
+
+/* Larger learning illustrations without stretching | הגדלת איורים ללא מתיחה */
+@media (min-width: 768px) {
+  .learning-step .detail-layout {width:min(1240px,calc(100% - 64px));grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:clamp(24px,4vw,52px);
+  grid-template-areas:". picture" "progress picture" "copy picture" ". picture";
+  grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);
+  row-gap:0;padding-top:0;}
+  .learning-step .detail-visual {width:min(570px,100%);max-width:none;height:auto;aspect-ratio:1/1;}
+}
+@media (max-width:767.98px) {
+  .learning-step .detail-visual {width:min(370px,100%);max-width:none;height:auto;aspect-ratio:1/1;}
+}
+/* Illustrations include their own background | לאיורים יש רקע מובנה */
+#quiz:has(.question-panel:not([hidden])) #quiz-art-shape {display:none;}
+#quiz:has(.question-panel:not([hidden])) .quiz-deco {display:none;}
+#quiz:has(.question-panel:not([hidden])) #quiz-side-art-img {width:100%;left:0;object-fit:contain;}
+
+/* approved-game-loader | עיצוב טעינת המשחק */
+#game-placeholder {display:flex;flex-direction:column;align-items:center;gap:14px;}
+#game-slot iframe {display:block;width:100%;height:100%;border:0;position:absolute;inset:0;}
+#game-loading:not([hidden]) {display:flex;position:absolute;inset:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.4vw,14px);background:#fffdf2;color:#205347;padding:12px;text-align:center;}
+#game-loading img {width:auto;height:clamp(80px,18vw,200px);max-height:45%;max-width:65%;object-fit:contain;}
+#game-loading strong {font-size:clamp(17px,2.6vw,26px);line-height:1.3;}
+.game-loading-track {width:min(300px,75%);height:15px;flex-shrink:0;border-radius:20px;background:#dce8cf;overflow:hidden;direction:ltr;}
+.game-loading-fill {width:42%;height:100%;background:repeating-linear-gradient(120deg,#438d42 0 9px,#70a952 9px 18px);border-radius:20px;animation:game-loading-motion 1.7s ease-in-out infinite alternate;}
+@keyframes game-loading-motion {from{transform:translateX(0);}to{transform:translateX(138%);}}
+body.motion-paused .game-loading-fill {animation:none;transform:none;width:100%;}
+@media(prefers-reduced-motion:reduce){.game-loading-fill{animation:none;transform:none;width:100%;}}
+@media(max-width:600px){#game-loading img{height:clamp(66px,21vw,110px);}#game-loading{gap:6px}.game-loading-track{height:11px}}
+
+/* approved-game-entry-and-fullscreen | כניסה למשחק ומסך מלא */
+
+#game #game-view {width:100%;max-width:1140px;margin:0 auto 34px;position:relative;}
+#game #game-view #game-slot {margin:0 auto;}
+.game-view-toolbar {display:flex;justify-content:flex-start;align-items:center;padding:0 0 8px;min-height:50px;}
+#game-expand {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid #087b73;border-radius:13px;background:#fffdf4;color:#075c54;font:inherit;font-size:16px;font-weight:700;}
+#game-expand:hover {background:#e1f5e9;}
+#game-expand:focus-visible {outline:3px solid #075c54;outline-offset:3px;}
+#game #game-view.game-expanded {position:fixed;inset:0;z-index:2147483000;width:100%;max-width:none;height:100%;height:100dvh;margin:0;background:#fff4d9;overflow:hidden;}
+#game #game-view.game-expanded:fullscreen {width:100%;height:100%;}
+#game-view.game-expanded .game-view-toolbar {position:absolute;top:0;left:0;right:0;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));z-index:3;min-height:60px;}
+#game #game-view.game-expanded #game-slot {position:absolute;top:calc(50% + 30px);left:50%;width:var(--game-base-w)!important;height:var(--game-base-h)!important;min-height:0;max-width:none;max-height:none;margin:0;aspect-ratio:auto;transform:translate(-50%,-50%) scale(var(--game-view-scale,1));transform-origin:center;}
+html.game-view-open,body.game-view-open {overflow:hidden!important;overscroll-behavior:none;}
+#game-entry-shade {position:fixed;inset:0;background:#123b32;opacity:0;z-index:2147483100;pointer-events:none;transition:opacity .26s ease;}
+#game-entry-shade.game-entry-active {opacity:.92;pointer-events:auto;}
+#next-4.finish-sparkle {animation:finish-button-pop .48s ease-out both!important;}
+@keyframes finish-button-pop {0%,100% {transform:scale(1);filter:brightness(1);}45% {transform:scale(1.075);filter:brightness(1.18);box-shadow:0 0 0 8px #e8ba4f55,0 0 24px #e8ba4f99;}}
+#quiz-success #achievement-heading-text {overflow-wrap:anywhere;}
+#quiz-success #success-greeting[hidden] {display:none!important;}
+body.motion-paused #game-entry-shade {transition:none;}
+body.motion-paused #next-4.finish-sparkle {animation:none!important;}
+@media(prefers-reduced-motion:reduce){#game-entry-shade{transition:none;}#next-4.finish-sparkle{animation:none!important;}}
+@media(max-width:650px){#game #game-view{margin-bottom:25px;}#game #game-view.game-expanded{margin:0;}#game-expand{font-size:15px;}}
+
+/* learning-detail-micro-motion | תנועות קטנות באיורי הלמידה */
+
+/* The original images never translate, rotate or stretch. Only decorative marks animate. | רק הקישוטים זזים, האיורים נשארים במקום */
+.learning-step .detail-visual .art-image {animation:none!important;transform:none!important;}
+.learning-step.wave-enter .detail-visual {animation:learning-art-fade .45s ease-out both!important;animation-delay:0s!important;transform:none!important;}
+@keyframes learning-art-fade {from{opacity:0;}to{opacity:1;}}
+.learning-step .detail-visual .detail-accent,.learning-step .detail-visual .thought-reveal {position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;}
+.learning-step .detail-visual.detail-motion-active .detail-accent {animation:detailAccent 1.05s ease-in-out 1 both;}
+@keyframes detailAccent {0%,100%{opacity:0;}35%,65%{opacity:1;}}
+#step-two .detail-visual.thought-pending .thought-reveal {opacity:1;}
+#step-two .detail-visual.thought-pending.detail-motion-active .thought-reveal {animation:detailThought .55s ease-out 1 both;}
+@keyframes detailThought {from{opacity:1;}to{opacity:0;}}
+#quiz-success .medal-light-sweep {
+    position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    background-image:linear-gradient(115deg,transparent 39%,rgba(255,255,234,.82) 49%,rgba(255,244,183,.28) 53%,transparent 61%);
+    background-repeat:no-repeat;background-size:250% 76%;
+}
+#quiz-success .achievement-medal.detail-motion-active .medal-light-sweep {
+    animation:detailMedalShine 1.1s ease-in-out 1 both;
+}
+@keyframes detailMedalShine {
+    0%{opacity:0;background-position:100% 0;}
+    15%{opacity:.9;}
+    80%{opacity:.9;}
+    100%{opacity:0;background-position:0 0;}
+}
+
+body.motion-paused .learning-step .detail-visual {animation:none!important;opacity:1!important;}
+body.motion-paused .detail-accent,body.motion-paused .thought-reveal,body.motion-paused .medal-light-sweep {animation:none!important;opacity:0!important;}
+@media(prefers-reduced-motion:reduce){.learning-step .detail-visual{animation:none!important;opacity:1!important;}.detail-accent,.thought-reveal,.medal-light-sweep{animation:none!important;opacity:0!important;}}
+
+/* clear-finish-celebration | עיצוב חגיגת הסיום */
+
+/* Only the final answer's finish button: preserve its original turquoise artwork. | שמירה על איור כפתור הסיום */
+body #quiz #next-4.teal-action:not([hidden]) {
+  position:relative; gap:8px; outline:2px solid #c08b20; outline-offset:4px;
+  filter:drop-shadow(0 3px 4px #094a3f35) drop-shadow(0 0 7px #e8b83f80);
+}
+body #quiz #next-4 .finish-check {display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;border:2px solid #fff5cd;border-radius:50%;background:#f9d875;color:#204f43;text-shadow:none;font-size:17px;line-height:1;}
+body #quiz #next-4 .finish-star {position:absolute;pointer-events:none;color:#bc7908;font-size:23px;line-height:1;text-shadow:0 1px 2px #fff7d9;opacity:0;}
+body #quiz #next-4 .finish-star-a {top:0;right:5%;}
+body #quiz #next-4 .finish-star-b {top:5%;left:7%;}
+body #quiz #next-4.finish-ready:not([hidden]) {animation:finish-ready-pop .72s ease-out both!important;}
+body #quiz #next-4.finish-sparkle:not([hidden]) {animation:finish-visible-pop .9s ease-out both!important;}
+body #quiz #next-4.finish-sparkle .finish-star {animation:finish-star-rise .9s ease-out both;}
+body #quiz #next-4.finish-sparkle .finish-star-b {animation-delay:.06s;}
+@keyframes finish-ready-pop {0%{scale: .95;}35%{scale:1.07;}65%{scale:.99;}100%{scale:1;}}
+@keyframes finish-visible-pop {0%{scale:1;}25%{scale:1.1;filter:brightness(1.16) drop-shadow(0 0 14px #dca017);}65%{scale:1.04;filter:brightness(1.08) drop-shadow(0 0 9px #dca017);}100%{scale:1;}}
+@keyframes finish-star-rise {0%{opacity:0;transform:translateY(0) scale(.5);}24%{opacity:1;transform:translateY(-13px) scale(1.15);}70%{opacity:1;transform:translateY(-25px) scale(1);}100%{opacity:0;transform:translateY(-32px) scale(.7);}}
+body #quiz #next-4.teal-action:focus-visible {outline:3px solid #175d50!important;outline-offset:5px!important;}
+body.motion-paused #quiz #next-4,body.motion-paused #quiz #next-4 .finish-star {animation:none!important;scale:1!important;}
+@media(prefers-reduced-motion:reduce){body #quiz #next-4,body #quiz #next-4 .finish-star {animation:none!important;scale:1!important;}}
+
+/* quiz-entry-transition | מעבר כניסה לשאלון */
+
+#quiz-entry-shade {position:fixed;inset:0;z-index:2147483101;display:flex;align-items:center;justify-content:center;background:#123b32;opacity:0;transition:opacity .28s ease;pointer-events:auto;text-align:center;}
+#quiz-entry-shade[hidden]{display:none!important;}
+#quiz-entry-shade.quiz-entry-active{opacity:1;}
+#quiz-entry-shade .quiz-entry-content{display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff4d9;opacity:0;transition:opacity .22s ease;}
+#quiz-entry-shade.quiz-entry-active .quiz-entry-content{opacity:1;}
+#quiz-entry-shade img{width:clamp(110px,22vw,230px);height:auto;max-height:40vh;object-fit:contain;}
+#quiz-entry-shade p{font-size:clamp(20px,3vw,30px);font-weight:700;margin:0;}
+#game-gate-open .start-button.quiz-entry-pressed{filter:brightness(1.13);}
+body.motion-paused #quiz-entry-shade,body.motion-paused #quiz-entry-shade .quiz-entry-content{transition:none;}
+@media(prefers-reduced-motion:reduce){#quiz-entry-shade,#quiz-entry-shade .quiz-entry-content{transition:none;}}
+
+/* learning-spacing-correction | ריווח באזורי הלמידה */
+
+/* Keep the progress indicator and copy together, centered beside the original artwork. | מיקום הטקסט ומד ההתקדמות ליד האיור */
+@media (min-width:768px){
+ .learning-step .step-topline {align-self:end;margin:0 0 clamp(18px,3vh,28px);}
+ .learning-step .detail-copy {align-self:start;margin:0 auto;}
+}
+@media (max-width:767.98px){
+ .learning-step .step-topline {margin:0;}
+ .learning-step .detail-copy {margin:0 auto;}
+}
+
+/* approved-organic-success-screen | מסך סיום בעל מסגרת אורגנית */
+
+/* Approved centered completion screen, responsive live controls. | סיום ממורכז וכפתורים רספונסיביים */
+#quiz:has(#quiz-success:not([hidden])) {display:flex;align-items:center;justify-content:center;padding:32px 16px 160px;isolation:isolate;background:#fff9e9 url("../images/site-quiz-has-quiz-success-not-hidden-2.webp") center bottom / cover no-repeat;min-height:100vh;min-height:100svh;box-sizing:border-box;}
+#quiz:has(#quiz-success:not([hidden]))::before {left:0;bottom:0;mask-composite:intersect; aspect-ratio:auto;content:"";position:absolute;inset:0;width:100%;height:100%;background:none;mask-image:none;-webkit-mask-image:none;z-index:-1;pointer-events:none;display:none!important;}
+#quiz:has(#quiz-success:not([hidden])) .quiz-container {isolation:isolate;width:100%;max-width:none;margin:0 auto;}
+#quiz-success:not([hidden]) {position:relative;isolation:isolate;width:min(59vw,860px);max-width:100%;margin:0 auto;min-height:0;display:block;background:none;border:0;box-shadow:none;padding:0;overflow:visible;}
+#quiz-success:not([hidden])::before {content:"";position:absolute;inset:clamp(65px,11svh,95px) -4% -12px;z-index:-1;background:url("../images/site-quiz-success-not-hidden-before.svg") center/100% 100% no-repeat;pointer-events:none;}
+#quiz-success .success-content {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding:0 clamp(18px,4vw,65px) 12px;gap:clamp(5px,1svh,11px);}
+#quiz-success .achievement-heading {display:flex;flex-direction:column;align-items:center;gap:0;width:100%;}
+#quiz-success .achievement-medal {width:clamp(90px,17svh,163px);flex:none;margin:0 auto;}
+#quiz-success .achievement-copy {width:100%;text-align:center;}
+#quiz-success h3 {font-size:clamp(36px,7.2svh,68px);font-weight:800;line-height:1.12;color:#075b50;margin:0 auto 7px;padding-bottom:12px;position:relative;display:table;max-width:100%;}
+#quiz-success h3::after {right:23%;transform:rotate(-1deg);content:"";display:block;position:absolute;bottom:3px;left:7%;width:86%;height:5px;border-radius:60% 35% 60% 30%;background:linear-gradient(90deg,#c1e6b4,#8ad3a2,#d8ead0);}
+#quiz-success .success-summary {font-size:clamp(19px,3.5svh,30px);font-weight:500;color:#075b50;line-height:1.35;margin:0;}
+#quiz-success .success-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,640px);max-width:none;gap:clamp(18px,3.5vw,58px);margin:4px auto 2px;direction:rtl;}
+#quiz-success .success-steps .success-badge {position:relative;display:flex;flex-direction:column;gap:3px;padding:0;min-height:0;overflow:visible;}
+#quiz-success .success-badge img {width:100%;height:clamp(76px,17svh,146px);max-height:none;object-fit:contain;}
+#quiz-success .success-badge span {background:#fff0c9!important;border-radius:999px;padding:3px 15px;min-width:min(100%,125px);color:#075b50;font-weight:800;font-size:clamp(16px,2.7svh,24px);line-height:1.3;box-shadow:0 2px 3px #8b6e2913;}
+#quiz-success .success-badge:not(:last-child)::after {content:"";position:absolute;left:calc(-1 * clamp(15px,2.3vw,38px));top:43%;width:12px;height:12px;border-left:4px solid #55bfb3;border-bottom:4px solid #55bfb3;transform:rotate(45deg);}
+#quiz-success .success-actions {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:6px 0 0;width:100%;}
+body #quiz-success .success-actions .back-home-button.teal-action {--teal-width:clamp(220px,34svh,360px);font-size:clamp(20px,3.2svh,30px)!important;margin:0!important;min-height:48px!important;}
+#quiz-success .success-exit {background:#fff6dd;border:1.5px solid #6cb7a7;border-radius:999px;min-height:44px;min-width:175px;padding:6px 22px;color:#086a60;line-height:1.3;font-family:inherit;font-weight:700;font-size:clamp(16px,2.3svh,20px);cursor:pointer;box-shadow:0 2px 4px #23584b12;}
+#quiz-success .success-exit:hover {background:#e4f4ea;}
+#quiz-success .success-exit:focus-visible,#quiz-success .success-retry-link:focus-visible {outline:3px solid #075b50;outline-offset:3px;}
+body #quiz-success .success-actions .success-retry-link {background:none!important;border:0!important;box-shadow:none!important;color:#075b50!important;text-decoration:underline;min-height:44px;padding:6px 12px;margin:0;font:inherit;cursor:pointer;width:auto;}
+#quiz-success .success-retry-link[hidden] {display:none!important;}
+#quiz-success .success-retry-link::before,#quiz-success .success-retry-link::after {display:none!important;}
+#quiz-success .lms-notice, #quiz-success #retry-score-note, #quiz-success #success-exit-status {font-size:clamp(12px,1.6svh,15px);line-height:1.35;margin:0;width:auto;max-width:100%;padding:3px 8px;}
+@media(max-width:900px),(max-aspect-ratio:5/4) {
+ #quiz:has(#quiz-success:not([hidden])) {padding:64px 12px 32px;}
+ #quiz:has(#quiz-success:not([hidden]))::before {background-size:auto 100%;opacity:.65;}
+ #quiz-success:not([hidden]) {width:min(100%,680px);}
+ #quiz-success:not([hidden])::before {inset:70px 0 -14px;}
+ #quiz-success .success-content {padding:0 20px 12px;gap:9px;}
+ #quiz-success .achievement-medal {width:clamp(100px,20vw,150px);}
+ #quiz-success h3 {font-size:clamp(33px,7.5vw,52px);}
+ #quiz-success .success-summary {font-size:clamp(18px,4.5vw,24px);}
+ #quiz-success .success-steps {gap:18px;}
+ #quiz-success .success-badge img {height:clamp(63px,20vw,125px);}
+ #quiz-success .success-badge span {font-size:clamp(15px,3.7vw,21px);padding:3px 8px;min-width:0;width:100%;}
+ #quiz-success .success-badge:not(:last-child)::after {left:-15px;width:9px;height:9px;border-width:3px;}
+}
+@media(max-height:700px) and (min-width:901px) {
+ #quiz:has(#quiz-success:not([hidden])) {padding-top:24px;padding-bottom:92px;}
+ #quiz-success .success-content {gap:4px;padding-bottom:5px;}
+ #quiz-success .achievement-medal {width:clamp(78px,15svh,112px);}
+ #quiz-success h3 {font-size:clamp(34px,6.8svh,50px);}
+ #quiz-success .success-badge img {height:clamp(65px,15svh,105px);}
+}
+
+/* final-success-media-exit-fixes | התאמות מדיה ויציאה במסך הסיום */
+
+/* The bottom of the illustration is always in view; only the upper sky may be cropped. | שמירה על החלק התחתון של האיור */
+body:has(#quiz-success:not([hidden])) .site-footer {display:none;}
+@media (max-aspect-ratio:16/9) {
+ #quiz:has(#quiz-success:not([hidden])) {background-size:100% auto;background-image:url("../images/site-quiz-has-quiz-success-not-hidden-2.webp"),linear-gradient(#e8f3f3 0%,#fff9e9 45%);}
+}
+@media (max-width:900px),(max-aspect-ratio:5/4) {
+ #quiz:has(#quiz-success:not([hidden])) {padding-bottom:clamp(84px,20vw,160px);}
+}
+/* Keep the secondary action inside the organic frame. | כפתור משני בתוך המסגרת */
+#quiz-success:not([hidden])::before {bottom:-26px;}
+/* Keep the film borderless, with a cream letterbox rather than dark player edges. | סרטון ללא מסגרת כהה */
+html:has(body.victory-active) {scrollbar-gutter:auto;overflow:hidden;}
+#victory-overlay:not([hidden]) {position:fixed;inset:0;width:100%;height:100%;padding:0;margin:0;border:0!important;outline:0!important;box-shadow:none!important;background:#f9f2df!important;opacity:1!important;transition:opacity .8s ease-in-out!important;}
+#victory-overlay #victory-backdrop {transition:none!important;opacity:1!important;inset:0;background:#f9f2df!important;border:0!important;box-shadow:none!important;}
+#victory-overlay #victory-video,#victory-overlay.victory-video-mode #victory-video {inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain!important;object-position:center!important;background:#f9f2df!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important;mask-image:none!important;-webkit-mask-image:none!important;}
+#victory-overlay.victory-fadeout:not([hidden]) {opacity:0!important;pointer-events:none;}
+body.motion-paused #victory-overlay {transition:none!important;}
+@media(prefers-reduced-motion:reduce){#victory-overlay {transition:none!important;}}
+
+/* Keyboard focus for native inputs, sorting options and the lesson video. | סימון מיקוד בשדות, בסידור ובנגן */
+#quiz .answer-option:focus-within { outline: 3px solid #175d50; outline-offset: 2px; }
+#quiz #student-grade:focus-visible, #a11y-tools button:focus-visible, #a11y-tools select:focus-visible { outline: 3px solid #175d50; outline-offset: 3px; }
+#lesson-player-shell:focus-within { outline: 3px solid #175d50; outline-offset: 3px; }
+
+/* Active learning gate and accessibility | נעילת שלבי למידה ונגישות */
+.site-credits {overflow-wrap:anywhere;}
+#game-expand[hidden] {display:none!important;}
+
+/* Match the game's portrait and landscape reference canvases without stretching. | שמירת יחס התצוגה של המשחק */
+#game #game-slot iframe[hidden] {display:none;}
+@media (max-width:819px) {
+    #game #game-view:not(.game-expanded) #game-slot {aspect-ratio:390 / 844; width:min(100%,460px); min-height:0;}
+}
+@media (orientation:portrait) and (min-width:820px) and (max-width:1024px) {
+    #game #game-view:not(.game-expanded) #game-slot {aspect-ratio:390 / 844; width:min(100%,460px); min-height:0;}
+}
+
+/* Leave room for the fixed site navigation and keep game controls within the viewport. | מרווח לניווט הקבוע ולכפתורי המשחק */
+#game #game-view:not(.game-expanded) {padding-top:0;}
+#game #game-view:not(.game-expanded) #game-slot {width:min(100%,1140px,calc((100svh - 148px) * 1.5988));}
+@media(max-width:819px), (orientation:portrait) and (max-width:1024px), (orientation:landscape) and (max-width:1000px) and (max-height:500px) {
+    #game #game-view:not(.game-expanded) {padding-top:0;}
+}
+
+/* Center the approved step content inside its own screen without changing the artwork. | מרכוז תוכן הצעד לצד האיור */
+@media (min-width:768px) {
+ .learning-step {display:flex; flex-direction:column; justify-content:center; padding:clamp(55px,8vh,82px) 0;}
+ .learning-step > .section-wave {position:absolute;top:0;left:0;right:0;}
+}
+#game-invite .game-invite-inner {padding-bottom:8px;}
+
+@media (max-width:767.98px) {
+ .learning-step {display:flex;flex-direction:column;justify-content:center;padding:64px 0;}
+ .learning-step .detail-layout {row-gap:14px;padding-top:0;}
+}
+
+/* Keep the portrait game readable: use available width instead of shrinking to the remaining viewport height. | שמירה על קריאות המשחק במצב אנכי */
+@media (max-width:819px), (orientation:portrait) and (max-width:1024px), (orientation:landscape) and (max-width:1000px) and (max-height:500px) {
+ #game #game-view:not(.game-expanded) #game-slot {width:min(100%,460px);height:auto; aspect-ratio:390 / 844; max-height:none;}
+ #game #game-view:not(.game-expanded) .game-view-toolbar {width:min(100%,460px);margin-inline:auto;}
+
+/* While the mobile game is in view, keep page-level controls outside the game canvas. | כפתורי האתר מחוץ למסגרת המשחק במובייל */
+ body.game-mobile-a11y-docked #a11y-tools {position:absolute;top:var(--game-a11y-top);left:var(--game-a11y-left);bottom:auto;}
+ body.game-mobile-a11y-docked #a11y-panel {position:absolute;top:100%;left:0;margin:8px 0 0;}
+ body.game-mobile-nav-clear .main-nav.journey-nav {visibility:hidden;pointer-events:none;opacity:0;}
+ body.game-mobile-nav-clear .main-nav.journey-nav * {visibility:hidden!important;}
+}
+
+/* Mobile completion screen: keep the existing scenery behind the entire section. | רקע מסך סיום על פני כל האזור במובייל */
+@media (max-width:767.98px) {
+ #quiz:has(#quiz-success:not([hidden])) {
+  background-size:cover, 100% 100%;
+  background-position:center center, center center;
+  background-repeat:no-repeat;
+ }
+ /* Preserve the corner details of the landscape at phone widths without stretching. | שמירה על פינות איור הנוף ללא מתיחה */
+ #quiz:has(#quiz-success:not([hidden]))::before,
+ #quiz:has(#quiz-success:not([hidden]))::after {
+  content:"";
+  display:block!important;
+  position:absolute;
+  left:0;
+  right:0;
+  width:100%;
+  height:min(50%, 56.28vw);
+  aspect-ratio:auto;
+  background-image:inherit;
+  background-size:100% auto, 100% 100%;
+  background-repeat:no-repeat;
+  pointer-events:none;
+  opacity:1;
+  z-index:-1;
+ }
+ #quiz:has(#quiz-success:not([hidden]))::before {
+  top:0;
+  bottom:auto;
+  background-position:center top;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 12%,transparent 43%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 12%,transparent 43%);
+  mask-composite:add;
+ }
+ #quiz:has(#quiz-success:not([hidden]))::after {
+  top:auto;
+  bottom:0;
+  background-position:center bottom;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,#000 30%,transparent 78%);
+  mask-image:linear-gradient(to top,#000 0%,#000 30%,transparent 78%);
+ }
+}
+

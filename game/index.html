@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="he" data-game-build="v40-final-qa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="עזרה לרוני בהכנת ארוחת עשר עם פחות בזבוז">
+    <!-- Page title and icon | כותרת ואייקון המשחק -->
+    <meta name="author" content="רותם דורי ואלסיד מורנו">
+    <title>אורזים חכם | משחק תכנון ארוחת עשר</title>
+    <link rel="icon" href="../images/site-favicon.png" type="image/png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="../css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Stages 1 and 2 share the kitchen and controls. | שלבים 1 ו-2 חולקים את המטבח ואת כפתורי השליטה -->
+<section id="stage1" class="container-fluid p-0" lang="he" dir="rtl" aria-label="אורזים חכם" hidden>
+    <div id="s1-world" class="s1-world">
+<!-- Stage 2: choose food amounts | שלב 2: בחירת כמויות אוכל -->
+<section id="stage2" aria-label="שלב 2 — בחירת כמות" hidden>
+    <div class="s2-shade" aria-hidden="true"></div>
+    <img id="s2-cloth" alt="">
+    <img id="s2-tray" alt="">
+    <div id="s2-tray-border" aria-hidden="true"></div>
+    <span id="s2-empty">מגש האוכל</span>
+    <div id="s2-stock" role="group" aria-label="אוכל זמין על השולחן"></div>
+    <div id="s2-on-tray" role="group" aria-label="אוכל במגש"></div>
+    <div id="s2-plan" class="s2-pill" role="group" aria-label="מה נכין? כריך אחד ובננה אחת">
+        <strong aria-hidden="true">מה נכין?</strong>
+        <div class="s2-plan-items" aria-hidden="true">
+            <span><img src="../images/game-illustration.webp" alt="">1</span>
+            <span><img src="../images/game-illustration-2.webp" alt="">1</span>
+        </div>
+    </div>
+    
+    <p id="s2-copy" class="s2-pill" hidden></p>
+    <button type="button" id="s2-check" class="btn s1-blue">בדיקה</button>
+    <button type="button" id="s2-next" class="s1-next" aria-label="מעבר לשלב 3" hidden><img src="../images/game-s2-next.webp" alt=""></button>
+    <button id="s2-back" class="game-back" type="button" aria-label="חזרה לשלב 1" title="חזרה לשלב 1"><img src="../images/game-s2-back.webp" alt=""></button>
+    <p id="s2-status" class="visually-hidden" role="status"></p>
+</section>
+
+        <!-- Opening screen | מסך פתיחת המשחק -->
+        <div id="s1-opening" class="s1-opening" hidden>
+            <h1 id="s1-title">אורזים<br>חכם!</h1>
+            <button id="s1-start" class="btn s1-green" type="button">להתחיל</button>
+        </div>
+        <!-- Stage 1: find food in the kitchen | שלב 1: איתור מזון במטבח -->
+        <div id="s1-kitchen" class="s1-kitchen" hidden>
+            <button id="s1-cabinet" class="s1-prop s1-cabinet" type="button" aria-label="ארון המטבח" aria-expanded="false"><img alt=""></button>
+            <button id="s1-fridge" class="s1-prop s1-fridge" type="button" aria-label="מקרר" aria-expanded="false"><img alt=""></button>
+            <img class="s1-island" id="s1-island" alt="">
+            <button id="s1-bowl" class="s1-prop s1-bowl" type="button" aria-label="בחירת פרי מקערת הפירות"><img src="../images/game-fruit-bowl.webp" alt=""></button>
+            <button id="s1-bread" class="s1-prop s1-bread" type="button" aria-label="איסוף לחם" hidden><img src="../images/game-bread.webp" alt=""></button>
+            <button id="s1-cheese" class="s1-prop s1-cheese" type="button" aria-label="בחירת גבינה" hidden><img src="../images/game-cheese.webp" alt=""></button>
+        </div>
+        <!-- Game controls | כפתורי שליטה במשחק -->
+        <div id="s1-hud" class="s1-hud d-flex" aria-label="כלי המשחק">
+            <button id="s1-info" class="s1-control" type="button" aria-label="הוראות המשחק" data-short="הוראות"><img src="../images/game-hud-info-clean.webp" alt=""></button>
+            <button id="s1-pause" class="s1-control" type="button" aria-label="השהיית המשחק" data-short="השהיה"><img src="../images/game-s1-pause.webp" alt=""></button>
+            <button id="s1-read" class="s1-control" type="button" aria-label="הפעלת הקראה" data-short="הקראה" aria-pressed="false"><img src="../images/game-hud-read-clean.webp" alt=""></button>
+            <button id="s1-sound" class="s1-control" type="button" aria-label="צלילים כבויים, אין אפקטים קוליים זמינים" data-short="צליל כבוי" aria-pressed="false" aria-disabled="true"><img src="../images/game-hud-sound-clean.webp" alt=""></button>
+        </div>
+        <div id="s1-meters" hidden>
+            
+            <div class="s1-collection" aria-hidden="true">
+                <span id="s1-slot-bread" class="s1-slot"></span><span id="s1-slot-cheese" class="s1-slot"></span><span id="s1-slot-banana" class="s1-slot"></span>
+            </div>
+            <div id="s1-count" class="s1-count" role="status" aria-live="polite">פריטי מזון שנמצאו: 0/3</div>
+        </div>
+        <p id="s1-instruction" class="s1-instruction" role="status" aria-live="polite" hidden></p>
+        <button id="s1-next" class="s1-next" type="button" aria-label="מעבר לשלב 2" hidden><img src="../images/game-s2-next.webp" alt=""></button>
+        
+        <button id="s1-back" class="game-back" type="button" aria-label="חזרה למסך הפתיחה" title="חזרה למסך הפתיחה"><img src="../images/game-s2-back.webp" alt=""></button>
+    </div>
+    <!-- Feedback and pause dialog | חלונית משוב והשהיה -->
+    <div id="s1-overlay" class="s1-overlay" hidden>
+        <div id="s1-dialog" class="s1-dialog" role="dialog" aria-modal="true" aria-labelledby="s1-dialog-title" aria-describedby="s1-dialog-detail">
+            <span class="s1-dialog-icon" aria-hidden="true"></span>
+            <button id="s1-close" class="s1-close" type="button" aria-label="סגירת החלונית וחזרה למשחק"><img src="../images/game-close-v2.webp" alt=""></button>
+            <h2 id="s1-dialog-title" tabindex="-1"></h2>
+            <div id="s1-dialog-content"></div>
+            <p id="s1-dialog-detail"></p>
+            <div id="s1-dialog-actions" class="s1-dialog-actions"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Stage 3: choose reusable packaging | שלב 3: בחירת אריזות רב פעמיות -->
+<section id="s3" dir="rtl" aria-label="שלב 3 במשחק אורזים חכם" hidden>
+    <div id="s3-world">
+        <button id="s3-back" class="game-back" type="button" aria-label="חזרה לשלב 2" title="חזרה לשלב 2"><img src="../images/game-s2-back.webp" alt=""></button>
+        <div class="s3-cloth" id="s3-cloth" aria-hidden="true"></div>
+        <div class="s3-hud" role="group" aria-label="כלי המשחק">
+            <div id="s3-controls" class="s1-hud d-flex" aria-label="כלי המשחק">
+            <button id="s3-info" class="s1-control" type="button" aria-label="הוראות המשחק" data-short="הוראות"><img src="../images/game-hud-info-clean.webp" alt=""></button>
+            <button id="s3-pause" class="s1-control" type="button" aria-label="השהיית המשחק" data-short="השהיה"><img src="../images/game-s1-pause.webp" alt=""></button>
+            <button id="s3-read" class="s1-control" type="button" aria-label="הפעלת הקראה" data-short="הקראה" aria-pressed="false"><img src="../images/game-hud-read-clean.webp" alt=""></button>
+            <button id="s3-sound" class="s1-control" type="button" aria-label="צלילים כבויים, אין אפקטים קוליים זמינים" data-short="צליל כבוי" aria-pressed="false" aria-disabled="true"><img src="../images/game-hud-sound-clean.webp" alt=""></button>
+        </div>
+
+        </div>
+        <h2 id="s3-task">בחרו אריזה ובקבוק</h2>
+        <div id="s3-choices"></div>
+        <div id="s3-food-slot" class="s3-slot" role="group" aria-label="אזור הנחה לאריזה, ריק"></div>
+        <div id="s3-water-slot" class="s3-slot" role="group" aria-label="אזור הנחה לבקבוק, ריק"></div>
+        <img id="s3-bag" data-art="bag" alt="תיק אוכל">
+        <img id="s3-bin" data-art="bin" alt="פח אריזות">
+        <button id="s3-check" type="button" class="btn s3-blue">בדיקה</button>
+        <p id="s3-hint" hidden></p>
+        <p id="s3-status" class="visually-hidden" role="status" aria-live="polite"></p>
+        <div id="s3-shade" hidden aria-hidden="true"></div>
+        <div id="s3-effects" aria-hidden="true"></div>
+        <img id="s3-repeat" data-art="repeat" alt="" aria-hidden="true" hidden>
+        <div id="s3-caption" hidden>
+            <p id="s3-message" aria-live="off"></p>
+            <div class="demo-actions"><button id="s3-continue" type="button" class="btn s3-blue">הבנתי</button></div>
+        </div>
+    </div>
+    <dialog id="s3-dialog" aria-labelledby="s3-dialog-title" aria-describedby="s3-dialog-text">
+        <button type="button" id="s3-close" aria-label="סגירת החלונית וחזרה למשחק"><img src="../images/game-close-v2.webp" alt=""></button>
+        <img id="s3-warning" data-art="warning" alt="">
+        <h2 id="s3-dialog-title" tabindex="-1"></h2>
+        <p id="s3-dialog-text"></p>
+        <div id="s3-dialog-actions"></div>
+    </dialog>
+    <dialog id="s3-finish" aria-modal="true" aria-labelledby="s3-finish-title" aria-describedby="victory-copy">
+        <div class="s3-prize">
+            <img class="s3-gold" data-art="gold" alt="">
+            <div class="victory-crest" aria-hidden="true">
+                <img class="victory-glow" alt="" src="../images/game-victory-glow.webp">
+                <img class="victory-trophy" alt="" aria-hidden="true" src="../images/game-victory-trophy.webp">
+            </div>
+            <h2 id="s3-finish-title" tabindex="-1">כל הכבוד! השלמתם את המשחק!</h2>
+            <p id="victory-copy">עכשיו אתם יודעים איך לארוז ארוחת עשר חכמה!</p>
+            <img class="s3-lunch" data-art="lunch" alt="">
+            <button type="button" id="s3-replay-button" aria-label="משחק חוזר"><img data-art="replay" alt=""><span>שחקו שוב</span></button>
+            <button type="button" id="s3-finish-button" aria-label="סגירת חלונית סיום המשחק"><img alt=""></button>
+        </div>
+    </dialog>
+</section>
+
+    <script src="js/game.js"></script>
+
+
+
+</body>
+</html>

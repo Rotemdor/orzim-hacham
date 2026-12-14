@@ -1,0 +1,5693 @@
+/* Tutorial positions on small screens | מיקום ההדרכה במסכים קטנים */
+#stage1.lesson-playing.s1-mobile #stage2 #s2-copy {
+    bottom: 12.5% !important;
+}
+#stage1.lesson-playing.s1-mobile #stage2 #s2-check {
+    bottom: 3.2% !important;
+}
+#stage1.lesson-playing.s1-mobile #stage2 #s2-plan {
+    top: 10px !important;
+}
+
+
+
+/* Base layout and accessibility | פריסת בסיס ונגישות */
+
+/* Game-specific rules, ordered to preserve the responsive cascade. | כללי עיצוב המשחק לפי סדר השפעתם */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --ink: #173f40;
+    --teal: #16766d;
+    --cream: #fff9e9;
+    --coral: #eb9d78;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    background: transparent;
+    font-family: Rubik,Arial,sans-serif;
+}
+
+h1 {
+    font-size: clamp(2.3rem,5vw,4.2rem);
+    line-height: 1.05;
+    font-weight: 900;
+    color: #135b57;
+    margin-bottom: 1rem;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    transition: transform .18s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 4px solid #302a92;
+    outline-offset: 3px;
+}
+
+.item img, .option img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.item:hover img {
+    filter: drop-shadow(0 0 6px white);
+}
+
+.zone {
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-auto-rows: 1fr;
+    align-items: center;
+    justify-items: center;
+}
+
+.item {
+    border: 0;
+    background: transparent;
+    padding: 2px;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.item img {
+    max-height: 76px;
+}
+
+dialog {
+    background: var(--cream);
+    border: 4px solid #81cbc0;
+    box-shadow: 0 5px 0 #4f9587,0 9px 19px #66513c30;
+    border-radius: 25px;
+    color: var(--ink);
+    width: min(500px,94vw);
+    text-align: center;
+    padding: 1.5rem;
+    max-height: 90dvh;
+}
+
+dialog::backdrop {
+    background: #203e3d88;
+}
+
+dialog h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.option {
+    flex: 1;
+    background: #f9efdc;
+    border: 2px solid #d5b88e;
+    border-radius: 16px;
+    padding: .5em;
+    color: var(--ink);
+}
+
+.option img {
+    height: auto;
+    display: block;
+}
+
+.option:disabled {
+    opacity: .75;
+}
+
+@keyframes glide {
+
+    from {
+        transform: translate(var(--dx),var(--dy));
+    }
+
+    to {
+        transform: translate(0,0);
+    }
+}
+
+.moving {
+    animation: glide .42s ease-out;
+}
+
+@media (max-width:650px) {
+
+    .item {
+        min-height: 30px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *, *::after {
+        animation-duration: .01ms !important;
+        transition: none !important;
+    }
+}
+
+#scene:not(.work) {
+    aspect-ratio: 16/9;
+    background-position: center;
+    background-size: 100% 100%;
+}
+
+@media (max-width:650px) {
+
+    #scene:not(.work) #objects {
+        position: relative;
+        inset: auto;
+        aspect-ratio: 16/9;
+    }
+
+    #scene:not(.work) #roni {
+        bottom: auto;
+        top: 12%;
+        height: auto;
+        width: 17%;
+        max-height: 56%;
+    }
+
+/* Fixed HUD tracks keep the kitchen anchored during text updates. | מיקום קבוע של סרגל המשחק בעת שינוי טקסט */
+
+/* Anchor the body of the open artwork to the closed refrigerator body. | יישור תמונת המקרר הפתוח והסגור */
+
+/* Sketch-matched toolbar with fixed regions and a compact discovery strip. | סרגל משחק עם אזורים קבועים */
+
+/* Focused spacing adjustments retain the approved toolbar and scene artwork. | ריווח בסרגל ובסצנה */
+
+/* Fit the whole desktop scene using viewport-aware width, preserving artwork ratios. | התאמת סצנת המשחק לרוחב המסך */
+
+/* Content-sized speech remains independent of scene layout. | גודל טקסט לפי התוכן */
+
+    #scene:not(.work) {
+        aspect-ratio: auto;
+        height: auto;
+        background-size: 100% auto;
+        background-repeat: no-repeat;
+        background-position: center top;
+        background-color: var(--cream);
+        overflow: hidden;
+        padding-bottom: 112px;
+    }
+
+    #scene:not(.work) aside {
+        min-height: 0;
+        border: 0;
+        border-top: 1px solid #ddbfa6;
+        border-radius: 0;
+        box-shadow: none;
+        height: auto;
+        overflow-y: auto;
+        position: absolute;
+        top: auto;
+        bottom: 0;
+        max-height: 112px;
+    }
+
+/* Keep both cabinet states aligned; use the scene backsplash instead of overlapping its window and tile grid. | יישור מצבי הארון ושמירה על רקע המטבח */
+
+/* Focus follows the visible cabinet rather than the transparent image margins. | סימון מיקוד על גוף הארון הנראה */
+
+/* November game improvements: keep scene size and all website styles unchanged. | התאמות ממוקדות לסצנת המשחק */
+
+/* Cabinet asset has transparent margins. Align its countertop with the kitchen row. | יישור משטח הארון לשאר המטבח */
+
+/* A gentle, temporary moving light marks the instruction or a helpful control. | רמז תאורה זמני להנחיה או לכפתור */
+
+/* The scene objects still need their original absolute positioning. | שמירה על מיקום חפצי המטבח */
+
+/* Distinguish unsuccessful and successful answers at both food questions. | הבדל חזותי בין משוב נכון ושגוי */
+
+/* Keep the emphasis legible, but preserve screen reader text. | הדגשה קריאה ושמירה על טקסט נגיש */
+
+/* No blue text selection or dragged ghost images after rapid double clicks. | מניעת סימון טקסט וגרירת תמונה בלחיצות מהירות */
+
+/* The transparent margins of the cabinet must not block fridge clicks. | מניעת חסימת לחיצה על המקרר */
+
+/* Shorter instruction text stays readable on small screens. | הנחיות קצרות במסכים קטנים */
+
+/* Final focused fixes: no internal scrollbar or decorative animation in the instruction box. | הנחיה ללא גלילה פנימית ותנועה מיותרת */
+
+/* Aligned cabinet artwork is cropped to the real cabinet body.
+   The hit area and both states share one stable position next to the countertop. */
+
+/* Image area remains clickable, without covering the refrigerator. | אזור לחיצה שאינו מכסה את המקרר */
+
+/* The fruit bowl is on the foreground table and stays clickable when the cabinet opens. | קערת הפירות נשארת לחיצה כשהארון פתוח */
+
+/* Allow long instructions to wrap rather than being clipped at small widths. | גלישת טקסט ארוך לשורות נוספות */
+
+    dialog {
+        padding: 12px;
+        overflow-y: auto;
+    }
+
+    .option {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* One compact meter replaces the three full-size stage labels. | מד התקדמות קומפקטי אחד */
+
+/* Embedded game uses the site's single top-left progress indicator. | שימוש במד ההתקדמות של האתר במשחק המוטמע */
+
+html:not(.s1-ready) body > main {
+    visibility: hidden;
+}
+
+/* Stage 1 kitchen and feedback | שלב 1: המטבח והמשובים */
+
+/* Stage 1 only: reference coordinates are scaled together on every screen. | שינוי קנה מידה אחיד של סצנת המטבח */
+
+body.stage-one-active {
+    background: #173f40;
+}
+
+#stage1 {
+    --u: 1px;
+    --cream: #fff3da;
+    --ink: #49265b;
+    --brown: #a86a31;
+    --green: #208504;
+    --blue: #0065e8;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: 0 auto;
+    color: var(--ink);
+    font-family: Assistant,Rubik,Arial,sans-serif;
+    background: #135d60;
+    border-radius: calc(24 * var(--u));
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+#stage1 *, #stage1 *::before, #stage1 *::after {
+    box-sizing: border-box;
+}
+
+#stage1 .s1-world, #stage1 .s1-opening, #stage1 .s1-kitchen, #stage1 .s1-overlay {
+    position: absolute;
+    inset: 0;
+}
+
+#stage1 .s1-opening {
+    background: center/cover no-repeat url("../../images/game-stage1-s1-opening.webp");
+}
+
+#stage1 .s1-kitchen {
+    background: center/cover no-repeat url("../../images/game-stage1-s1-kitchen.webp");
+}
+
+#stage1.s1-mobile .s1-opening {
+    background-image: url("../../images/game-stage1-s1-mobile-s1-opening.webp");
+}
+
+#stage1.s1-mobile .s1-kitchen {
+    background-image: url("../../images/game-stage1-s1-mobile-s1-kitchen.webp");
+}
+
+#stage1 button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#stage1 button:hover, #stage1 button:active {
+    transform: none;
+}
+
+#stage1 button:focus-visible {
+    outline: 3px solid #0064e0;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+    z-index: 12;
+}
+
+#stage1 button:disabled {
+    cursor: default;
+}
+
+#stage1 img {
+    display: block;
+    max-width: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+#stage1 .s1-prop, #stage1 .s1-next, #stage1 .s1-close {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+#stage1 .s1-prop img, #stage1 .s1-island, #stage1 .s1-next img, #stage1 .s1-close img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#stage1 .s1-cabinet img, #stage1 .s1-fridge img, #stage1 .s1-bread img, #stage1 .s1-cheese img {
+    position: absolute;
+}
+
+#stage1 .s1-island {
+    position: absolute;
+    pointer-events: none;
+}
+
+#stage1 .s1-bread, #stage1 .s1-cheese {
+    z-index: 3;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+#stage1 .s1-green, #stage1 .s1-blue, #stage1 .s1-outline {
+    font-family: Rubik,Arial,sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    border-radius: 999px;
+}
+
+#stage1 .s1-green {
+    background: var(--green);
+    border: calc(6 * var(--u)) solid #fff4d9;
+    color: white;
+}
+
+#stage1 .s1-blue {
+    background: var(--blue);
+    border: 2px solid #fff;
+    color: white;
+}
+
+#stage1 .s1-outline {
+    background: #fff4d9;
+    border: 2px solid #155b2b;
+    color: #155b2b;
+}
+
+#stage1 .s1-opening h1 {
+    position: absolute;
+    margin: 0;
+    left: 51.16%;
+    top: 37.7%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+    font-family: "Rubik One",Rubik,Arial,sans-serif;
+    font-weight: 900;
+    font-size: calc(75 * var(--u));
+    line-height: .95;
+    color: #851687;
+}
+
+#stage1 #s1-start {
+    position: absolute;
+    left: 39.53%;
+    top: 63.71%;
+    width: 20.05%;
+    height: 8.06%;
+    font-size: calc(50 * var(--u));
+    min-height: 44px;
+}
+
+#stage1.s1-mobile .s1-opening h1 {
+    left: 50%;
+    top: 30.57%;
+    font-size: calc(40 * var(--u));
+}
+
+#stage1.s1-mobile #s1-start {
+    left: 23.59%;
+    top: 71.08%;
+    width: 53.08%;
+    height: 7.23%;
+    font-size: calc(30 * var(--u));
+}
+
+#stage1 .s1-hud {
+    position: absolute;
+    direction: ltr;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    z-index: 6;
+    right: 1.5%;
+    top: 1.61%;
+}
+
+#stage1 .s1-control {
+    position: relative;
+    width: calc(68 * var(--u));
+    height: calc(68 * var(--u));
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+}
+
+#stage1 .s1-control img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    border: calc(3.5 * var(--u)) solid #fff3da;
+}
+
+#stage1 .s1-control[aria-disabled="true"] {
+    opacity: .8;
+    cursor: default;
+}
+
+#stage1 .s1-control[aria-disabled="true"]::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 65%;
+    background: #49265b;
+    border: 1px solid white;
+    top: 49%;
+    left: 18%;
+    transform: rotate(-45deg);
+}
+
+#stage1 .s1-control::before {
+    content: attr(aria-label) / "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    max-width: 180px;
+    direction: rtl;
+    background: #fff3da;
+    color: #49265b;
+    padding: 3px 7px;
+    border: 1px solid #a86a31;
+    border-radius: 8px;
+    font: 700 14px/1.2 Assistant,Arial,sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#stage1 .s1-control:focus-visible::before {
+    opacity: 1;
+}
+
+@media (hover:hover) {
+
+    #stage1 .s1-control:hover::before {
+        opacity: 1;
+    }
+}
+
+#stage1.s1-mobile .s1-hud {
+    left: auto;
+    right: 3%;
+    top: 1.07%;
+    gap: calc(5 * var(--u));
+}
+
+#stage1.s1-mobile .s1-control {
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+}
+
+#stage1 .s1-progress {
+    position: absolute;
+    left: 26.48%;
+    top: 2.82%;
+    width: 45.2%;
+    height: 4.33%;
+    z-index: 5;
+    direction: ltr;
+}
+
+#stage1 .s1-track {
+    position: absolute;
+    inset: 0;
+    background: center/100% 100% no-repeat url("../../images/game-stage1-s1-track.webp");
+}
+
+#stage1 .s1-channel {
+    position: absolute;
+    inset: 20% 1.2% 21% 1.2%;
+    overflow: hidden;
+    border-radius: 999px;
+}
+
+#stage1 #s1-fill {
+    position: absolute;
+    right: 0;
+    inset-block: 0;
+    width: 0;
+    border-radius: 999px 0 0 999px;
+    background: #208504;
+}
+
+#stage1 .s1-progress-bag {
+    position: absolute;
+    left: -2%;
+    top: -42%;
+    width: 12%;
+    height: 177%;
+    object-fit: contain;
+}
+
+#stage1 #s1-step-count {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    height: 100%;
+    min-width: 8%;
+    padding: 0 .35em;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    border: 1px solid var(--brown);
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: calc(25 * var(--u));
+    direction: ltr;
+}
+
+#stage1 .s1-collection {
+    position: absolute;
+    z-index: 5;
+    left: 3.03%;
+    top: 1.81%;
+    width: 15%;
+    height: 7.15%;
+    display: flex;
+    direction: rtl;
+    align-items: center;
+    justify-content: flex-start;
+    gap: calc(5 * var(--u));
+    padding: calc(5 * var(--u)) calc(8 * var(--u));
+    border: 1px solid var(--brown);
+    border-radius: calc(28 * var(--u));
+    background: var(--cream);
+}
+
+#stage1 .s1-slot {
+    flex: 1 1 0;
+    height: 100%;
+    min-width: 0;
+    position: relative;
+    border: 1.5px dashed #98734d;
+    background: #fff9ed;
+    border-radius: calc(7 * var(--u));
+}
+
+#stage1 .s1-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#stage1 .s1-slot .s1-check {
+    position: absolute;
+    right: -6%;
+    top: -10%;
+    width: 40%;
+    height: 35%;
+    object-fit: contain;
+}
+
+#stage1 .s1-count, #stage1 .s1-instruction {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--cream);
+    border: 1px solid var(--brown);
+    color: var(--ink);
+    border-radius: 999px;
+    font-weight: 700;
+    margin: 0;
+    padding: 0 .5em;
+    z-index: 5;
+}
+
+#stage1 .s1-count {
+    left: 3.03%;
+    top: 9.45%;
+    width: 16.39%;
+    height: 3.23%;
+    font-size: calc(20 * var(--u));
+}
+
+#stage1 .s1-instruction {
+    left: 21.63%;
+    top: 89.42%;
+    width: 56.75%;
+    height: 7.66%;
+    font-size: calc(32 * var(--u));
+}
+
+#stage1 .s1-next {
+    left: 1%;
+    top: 84%;
+    width: 9%;
+    height: 15%;
+    border-radius: 50%;
+    background: transparent;
+}
+
+#stage1 .s1-next img {
+    object-fit: contain;
+}
+
+#stage1.s1-mobile .s1-progress {
+    left: 3.84%;
+    top: 2.13%;
+    width: min(41.54%,calc(96% - 198px));
+    height: 2.61%;
+}
+
+#stage1.s1-mobile #s1-step-count {
+    font-size: calc(15 * var(--u));
+}
+
+#stage1.s1-mobile .s1-progress-bag {
+    width: 25%;
+    left: -4.5%;
+}
+
+#stage1.s1-mobile .s1-collection {
+    left: 3.59%;
+    top: 8.29%;
+    width: 44%;
+    height: 6.55%;
+    gap: calc(5 * var(--u));
+    padding: calc(4 * var(--u)) calc(6 * var(--u));
+}
+
+#stage1.s1-mobile .s1-count {
+    left: 3.59%;
+    top: 15.35%;
+    height: 2.84%;
+    font-size: calc(14 * var(--u));
+}
+
+#stage1.s1-mobile .s1-instruction {
+    font-size: calc(19 * var(--u));
+}
+
+#stage1.s1-mobile.s1-complete .s1-instruction {
+    top: 81.16%;
+}
+
+#stage1.s1-mobile .s1-next {
+    left: 3.33%;
+    top: 89.33%;
+    width: 20.51%;
+    height: 9.65%;
+}
+
+#stage1 .s1-hint {
+    outline: 3px solid #fff4d9;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #764a26;
+    border-radius: 12px;
+}
+
+#stage1 .s1-overlay {
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,.69);
+    container-type: size;
+}
+
+#stage1 .s1-dialog {
+    position: relative;
+    width: 52.33%;
+    height: auto;
+    aspect-ratio: 4/3;
+    background: center/contain no-repeat url("../../images/game-stage1-s1-dialog.webp");
+    text-align: center;
+    color: var(--ink);
+}
+
+#stage1 .s1-dialog-icon {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 9%;
+    height: 11%;
+    object-fit: contain;
+}
+
+#stage1 .s1-close {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+#stage1 .s1-close img {
+    object-fit: contain;
+}
+
+#stage1 #s1-dialog-content {
+    position: absolute;
+    top: 41.5%;
+    left: 17%;
+    width: 66%;
+    height: 38%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: calc(42 * var(--u));
+    direction: ltr;
+}
+
+#stage1 .s1-choice {
+    flex: 1 1 0;
+    height: 100%;
+    min-width: 0;
+    border: calc(3.5 * var(--u)) solid #85603c;
+    border-radius: calc(18 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fffbf1;
+    color: var(--ink);
+    box-shadow: 0 5px 7px #3d211247;
+    padding: calc(6 * var(--u));
+    direction: rtl;
+}
+
+#stage1 .s1-choice img {
+    width: 70%;
+    height: 45%;
+    object-fit: contain;
+}
+
+#stage1 .s1-choice b {
+    font-size: calc(26 * var(--u));
+    line-height: 1.2;
+}
+
+#stage1 .s1-choice span {
+    font-size: calc(22 * var(--u));
+}
+
+#stage1 .s1-choice small {
+    color: #fff;
+    background: #208504;
+    border: 1px solid #fff4d9;
+    border-radius: 999px;
+    padding: 0 .8em;
+    font-size: calc(16 * var(--u));
+    font-weight: 700;
+}
+
+#stage1 .s1-feedback-food {
+    width: 42%;
+    height: 68%;
+    object-fit: contain;
+}
+
+#stage1 .s1-feedback-name {
+    font-weight: 700;
+    font-size: calc(25 * var(--u));
+}
+
+#stage1 #s1-dialog-detail {
+    position: absolute;
+    top: 59%;
+    left: 12%;
+    width: 76%;
+    font-size: calc(24 * var(--u));
+    line-height: 1.25;
+    margin: 0;
+}
+
+#stage1 .s1-dialog-actions {
+    position: absolute;
+    top: 76%;
+    left: 10%;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(12 * var(--u));
+}
+
+#stage1 .s1-dialog-actions button {
+    min-height: 44px;
+    min-width: calc(187 * var(--u));
+    font-size: calc(23 * var(--u));
+    padding: .3em .8em;
+}
+
+#stage1 .s1-dialog.s1-pause-dialog {
+    width: 51.07%;
+    height: auto;
+    aspect-ratio: 4/3;
+    background-image: url("../../images/game-stage1-s1-dialog-s1-pause-dialog.webp");
+}
+
+#stage1.s1-mobile .s1-dialog {
+    width: 94%;
+    height: auto;
+    aspect-ratio: 4/3;
+}
+
+#stage1.s1-mobile .s1-choice small {
+    font-size: calc(11 * var(--u));
+}
+
+#stage1.s1-mobile .s1-feedback-name {
+    font-size: calc(15 * var(--u));
+}
+
+#stage1.s1-mobile #s1-dialog-detail {
+    top: 64%;
+    font-size: calc(15 * var(--u));
+}
+
+#stage1.s1-mobile .s1-dialog-actions {
+    top: 78%;
+}
+
+#stage1.s1-mobile .s1-dialog-actions button {
+    min-width: calc(160 * var(--u));
+    font-size: calc(17 * var(--u));
+}
+
+#stage1.s1-mobile .s1-dialog.s1-pause-dialog {
+    width: 96%;
+    height: auto;
+    aspect-ratio: 4/3;
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-dialog-actions button {
+    min-width: 36%;
+}
+
+#stage1 .s1-feedback[data-result="correct-flat"] {
+    background-image: url("../../images/game-stage1-s1-feedback-data-result-correct-flat.webp");
+}
+
+#stage1 .s1-feedback[data-result="incorrect-flat"] {
+    background-image: url("../../images/game-stage1-s1-feedback-data-result-incorrect-flat.webp");
+}
+
+#stage1 .s1-dialog-icon {
+    top: 8%;
+}
+
+#stage1 .s1-pause-dialog .s1-dialog-icon {
+    top: 18%;
+}
+
+#stage1 .s1-pause-dialog .s1-control {
+    position: absolute;
+    inset-inline-start: 9%;
+}
+
+#stage1 [data-result="question-flat"] .s1-dialog-icon {
+    background: center/contain no-repeat url("../../images/game-stage1-data-result-question-flat-s1-dialog-icon.webp");
+}
+
+#stage1 [data-result="correct-flat"] .s1-dialog-icon, #stage1 .s1-slot .s1-check {
+    background: center/contain no-repeat url("../../images/game-stage1-data-result-correct-flat-s1-dialog-icon-stage1-s1-slot-s1-.webp");
+}
+
+#stage1 [data-result="incorrect-flat"] .s1-dialog-icon {
+    background: center/contain no-repeat url("../../images/game-stage1-data-result-incorrect-flat-s1-dialog-icon.webp");
+}
+
+#stage1 [data-result="pause-flat"] .s1-dialog-icon {
+    background: center/contain no-repeat url("../../images/game-stage1-data-result-pause-flat-s1-dialog-icon.webp");
+}
+
+#stage1.s1-mobile .s1-dialog-icon {
+    top: 10%;
+    width: 12%;
+    height: 12%;
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-dialog-icon {
+    top: 18%;
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #stage1 *, #stage1 *::before, #stage1 *::after {
+        animation: none!important;
+        transition: none!important;
+    }
+}
+
+/* At very narrow or zoomed viewports allow a readable vertical layout. | פריסה קריאה במסך צר או מוגדל */
+
+@media(max-width:320px) {
+
+    body.stage-one-active {
+        overflow-y: auto;
+    }
+
+    #stage1 .s1-control {
+        min-width: 37px;
+        min-height: 37px;
+    }
+}
+
+/* Shared controls and the tutorial use stable dimensions and exterior hover feedback. | גדלים קבועים ומשוב במעבר עכבר */
+
+#stage1 .s1-control {
+    flex-shrink: 0;
+}
+
+#stage1 .s1-control:hover {
+    filter: drop-shadow(0 3px 4px #241813aa);
+}
+
+#stage1 .s1-control:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0065e8;
+}
+
+#stage1 .s1-control[aria-pressed="true"] {
+    outline: 2px solid white;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px #0065e8;
+}
+
+#stage1 .s1-green, #stage1 .s1-blue, #stage1 .s1-outline {
+    border-width: 2px;
+    box-shadow: 0 3px 6px #23161938;
+}
+
+#stage1 .s1-green:hover, #stage1 .s1-blue:hover, #stage1 .s1-outline:hover, #stage1 .s1-choice:hover {
+    box-shadow: 0 4px 12px #23161988;
+}
+
+#stage1 .s1-prop:hover {
+    filter: drop-shadow(0 0 5px #fff8);
+}
+
+#stage1 .s1-demo-label {
+    border-radius: 999px;
+    font-size: calc(20 * var(--u));
+    bottom: auto!important;
+}
+
+#stage1.s1-mobile .s1-demo-label {
+    font-size: calc(13 * var(--u));
+    bottom: 1.2%;
+}
+
+#stage1 #s1-meters {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#stage1 #s1-hud {
+    z-index: 9;
+}
+
+#stage1:not(.s1-mobile) .s1-island {
+    object-fit: contain;
+}
+
+/* The graphic's badge and content area share one proportional 4:3 coordinate system. | יחס קבוע בין החלונית והתג */
+
+#stage1 .s1-dialog .s1-dialog-icon {
+    left: 50%;
+    top: 7%;
+    width: 10%;
+    height: 15%;
+}
+
+#stage1 .s1-dialog h2 {
+    position: absolute;
+    margin: 0;
+    font-size: calc(38 * var(--u));
+    font-weight: 800;
+    line-height: 1.15;
+    top: 27%;
+    left: 10%;
+    width: 80%;
+    font-size: calc(35 * var(--u));
+}
+
+#stage1 .s1-close {
+    top: 12%;
+    left: 3.5%;
+    width: 8%;
+    height: 11%;
+}
+
+#stage1 .s1-dialog.s1-feedback #s1-dialog-content {
+    flex-direction: column;
+    gap: 0;
+    top: 37%;
+    left: 17%;
+    width: 66%;
+    height: 26%;
+}
+
+#stage1 .s1-feedback #s1-dialog-detail {
+    top: 64%;
+    left: 12%;
+    width: 76%;
+}
+
+#stage1 .s1-feedback .s1-dialog-actions {
+    top: 81%;
+}
+
+#stage1 .s1-dialog.s1-pause-dialog .s1-dialog-icon {
+    top: 15%;
+    width: 11%;
+    height: 16%;
+}
+
+#stage1 .s1-pause-dialog .s1-dialog-actions {
+    flex-direction: row;
+    justify-content: center;
+    direction: rtl;
+    gap: calc(22 * var(--u));
+}
+
+#stage1 .s1-pause-dialog .s1-dialog-actions button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    font-size: calc(22 * var(--u));
+    padding: .45em .85em;
+    white-space: nowrap;
+}
+
+#stage1 .s1-pause-dialog .s1-control {
+    top: 34%;
+    right: 8%;
+    left: auto;
+    width: calc(53 * var(--u));
+    height: calc(53 * var(--u));
+    min-width: 44px;
+    min-height: 44px;
+}
+
+#stage1.s1-mobile .s1-dialog .s1-dialog-icon {
+    top: 7%;
+    width: 11%;
+    height: 15%;
+}
+
+#stage1.s1-mobile .s1-dialog h2 {
+    font-size: calc(19 * var(--u));
+    top: 27%;
+    left: 12%;
+    width: 76%;
+    font-size: calc(16 * var(--u));
+}
+
+#stage1.s1-mobile .s1-close {
+    top: 11%;
+    left: 2%;
+    width: 10%;
+    height: 12%;
+}
+
+#stage1.s1-mobile #s1-dialog-content {
+    gap: calc(16 * var(--u));
+    top: 42%;
+    height: 40%;
+    left: 11%;
+    width: 78%;
+    gap: calc(12 * var(--u));
+}
+
+#stage1.s1-mobile .s1-choice {
+    border-radius: 10px;
+    border-width: 2px;
+    padding: 3px;
+}
+
+#stage1.s1-mobile .s1-choice b {
+    font-size: calc(15 * var(--u));
+    font-size: calc(14 * var(--u));
+}
+
+#stage1.s1-mobile .s1-choice span {
+    font-size: calc(13 * var(--u));
+    font-size: calc(12 * var(--u));
+}
+
+#stage1.s1-mobile .s1-dialog.s1-feedback #s1-dialog-content {
+    top: 35%;
+    height: 26%;
+    left: 17%;
+    width: 66%;
+}
+
+#stage1.s1-mobile .s1-feedback #s1-dialog-detail {
+    top: 62%;
+    font-size: calc(13 * var(--u));
+}
+
+#stage1.s1-mobile .s1-feedback .s1-dialog-actions {
+    top: 76%;
+}
+
+#stage1.s1-mobile .s1-feedback .s1-dialog-actions button {
+    min-height: 44px;
+    font-size: calc(16 * var(--u));
+}
+
+#stage1.s1-mobile .s1-dialog.s1-pause-dialog .s1-dialog-icon {
+    top: 15%;
+}
+
+#stage1.s1-mobile .s1-pause-dialog #s1-dialog-detail {
+    font-size: calc(14 * var(--u));
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-dialog-actions {
+    gap: 3px;
+    gap: calc(10 * var(--u));
+}
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="restart"] .s1-dialog-actions {
+    top: 65%;
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-dialog-actions button {
+    font-size: calc(14 * var(--u));
+    padding: .4em .65em;
+    min-height: 44px;
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-control {
+    top: 32%;
+    right: 7%;
+}
+
+@media (hover:none), (pointer:coarse) {
+
+    #stage1 .s1-control::before {
+        content: attr(data-short) / "";
+        right: 50%;
+        transform: translateX(50%);
+        font-size: 11px;
+        padding: 1px 3px;
+        opacity: 0;
+    }
+
+    #stage1 .s1-control:focus::before {
+        opacity: 1;
+    }
+}
+
+/* Stage 2 preparation | שלב 2: הכנת הכמויות */
+
+#stage2 {
+    position: absolute;
+    inset: 0;
+    background: center/cover no-repeat url("../../images/game-stage2.webp");
+}
+
+.s1-mobile #stage2 {
+    background-image: url("../../images/game-s1-mobile-stage2.webp");
+}
+
+#stage2 img {
+    object-fit: contain;
+}
+
+#stage2 #s2-cloth, #stage2 #s2-tray {
+    z-index: 1;
+}
+
+#stage2 #s2-cloth {
+    object-fit: fill;
+}
+
+.s1-mobile #s2-cloth {
+    transform: rotate(-90deg);
+}
+
+#stage2 #s2-stock, #stage2 #s2-on-tray {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+#stage2 .s2-item {
+    position: absolute;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    background: transparent;
+    pointer-events: auto;
+}
+
+#stage2 .s2-moving {
+    animation: stage2-move .34s ease both;
+    z-index: 8;
+}
+
+@keyframes stage2-move {
+
+    from {
+        transform: translate(var(--s2-x),var(--s2-y));
+    }
+
+    to {
+        transform: translate(0,0);
+    }
+}
+
+#stage2 .s2-item img, #s2-next img {
+    width: 100%;
+    height: 100%;
+}
+
+#stage2 .s2-item:focus-visible, #stage2 button:focus-visible {
+    outline: 3px solid #0755c4;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white;
+    z-index: 7;
+}
+
+#stage2 .s2-completed-stock {
+    opacity: .35;
+}
+
+#stage2 .s2-shade {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: #333a38d4;
+}
+
+#stage2 .s2-pill {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: #48235d;
+    background: #fff3d8;
+    border: 1px solid #9b693d;
+    border-radius: 999px;
+    z-index: 4;
+    text-align: center;
+    line-height: 1.14;
+    font-weight: 800;
+}
+
+#stage2 #s2-plan {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 4px 4px;
+    font-size: clamp(13px,calc(23 * var(--u)),23px);
+    border-radius: calc(20 * var(--u));
+    box-shadow: 0 3px 6px #1f140a3b;
+}
+
+#stage2 .s2-plan-items {
+    display: flex;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    gap: 4px;
+}
+
+#stage2 .s2-plan-items span {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex: 1;
+    min-width: 0;
+    background: #fffcf4;
+    border: 1px solid #c9a87c;
+    border-radius: 8px;
+    font-size: 1.15em;
+}
+
+#stage2 .s2-plan-items img {
+    width: 56%;
+    height: 100%;
+}
+
+#stage2 #s2-stage {
+    font-size: clamp(14px,calc(24 * var(--u)),24px);
+}
+
+#stage2 #s2-copy {
+    padding: 3px 10px;
+    font-size: clamp(14px,calc(26 * var(--u)),26px);
+}
+
+#stage2 #s2-check {
+    z-index: 5;
+    min-height: 44px;
+    padding: 0 10px;
+    background: #045cf4;
+    border: 3px solid #fff3d8;
+    font-size: clamp(18px,calc(30 * var(--u)),30px);
+}
+
+#stage2 #s2-next {
+    z-index: 5;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+#stage2 #s2-tray-border {
+    z-index: 2;
+    border: 3px solid #227b12;
+    border-radius: 11%;
+    pointer-events: none;
+}
+
+#stage2 #s2-tray-border::after {
+    position: absolute;
+    content: "";
+    width: 14%;
+    height: 20%;
+    inset-inline-start: 0;
+    top: 1%;
+    background: center/contain no-repeat url("../../images/game-stage2-s2-tray-border-after.webp");
+}
+
+#stage2.s2-complete #s2-copy {
+    color: #195e12;
+}
+
+#stage1.s2-active .s1-collection, #stage1.s2-active .s1-count {
+    display: none!important;
+}
+
+#stage1.s2-active .s1-progress {
+    left: 27%;
+    width: 44.5%;
+}
+
+#stage1.s2-active.s1-mobile .s1-progress {
+    left: 5.1%;
+    width: min(41%,calc(94% - 188px));
+}
+
+#stage1.s2-active.s1-mobile .s1-hud {
+    right: 3%;
+    gap: 3px;
+}
+
+#stage1.s2-active .s2-feedback {
+    width: 52.33%;
+    height: 52.42%;
+    background-image: url("../../images/game-stage1-s2-active-s2-feedback.webp");
+}
+
+#stage1.s2-active.s1-mobile .s2-feedback {
+    width: 93.85%;
+    height: max(29.62%,205px);
+}
+
+#stage1.s2-active .s2-feedback h2 {
+    top: 29%;
+    color: #a31e37;
+}
+
+#stage1.s2-active .s2-feedback #s1-dialog-detail {
+    top: 49%;
+    inset-inline: 12%;
+    width: auto;
+}
+
+#stage1.s2-active .s2-feedback .s1-dialog-actions {
+    top: 65%;
+}
+
+#stage1.s2-active .s2-feedback .s1-dialog-icon {
+    inset: auto;
+    top: 9%;
+    left: 50%;
+    width: 8%;
+    height: 11%;
+    background: center/contain no-repeat url("../../images/game-stage1-s2-active-s2-feedback-s1-dialog-icon.webp");
+}
+
+#stage1.s2-active .s2-feedback .s1-close {
+    top: 16%;
+    left: 14.5%;
+    width: 8%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+#stage1.s2-active.s1-mobile .s2-feedback .s1-close {
+    top: 16%;
+    left: 11.5%;
+    width: 12%;
+}
+
+#stage1.s2-active.s1-mobile .s2-feedback #s1-dialog-detail {
+    font-size: clamp(14px,calc(16 * var(--u)),18px);
+}
+
+#stage1.s2-active.s1-mobile .s2-feedback .s1-dialog-actions button {
+    min-width: 0;
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    #stage2 .s2-item {
+        transition: none;
+    }
+}
+
+/* Stage 3 packaging | שלב 3: האריזות */
+
+#s3-world {
+    position: relative;
+    overflow: hidden;
+    background: center/100% 100% no-repeat var(--s3-background);
+    border-radius: inherit;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#s3 button {
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#s3 button:focus-visible {
+    outline: 3px solid #31125b;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+    z-index: 8;
+}
+
+#s3 .s3-blue {
+    color: white;
+    border-radius: 999px;
+    min-height: 44px;
+    min-width: 44px;
+    line-height: 1.05;
+    padding: 5px 18px;
+}
+
+#s3-cloth, #s3-task, #s3-controls, #s3-stage, #s3-progress, #s3-meal, #s3-check, #s3-hint, #s3-bag, #s3-bin, #s3-repeat, .s3-option, .s3-slot {
+    position: absolute;
+    margin: 0;
+}
+
+#s3-cloth {
+    background: center/100% 100% no-repeat var(--s3-cloth);
+}
+
+#s3.s3-mobile #s3-cloth {
+    background: none;
+}
+
+#s3.s3-mobile #s3-cloth::before {
+    content: "";
+    position: absolute;
+    width: 119.1%;
+    height: 83.96%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%) rotate(-90deg);
+    background: center/100% 100% no-repeat var(--s3-cloth);
+}
+
+#s3 .s3-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#s3-close, #s3-finish button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+}
+
+#s3-close img, #s3-finish button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#s3-stage, #s3-task, #s3-meal, #s3-hint, #s3-message {
+    display: grid;
+    place-items: center;
+    background: #fff3d8;
+    border: 1px solid #c69663;
+    border-radius: 999px;
+    text-align: center;
+    color: #482264;
+}
+
+#s3-stage {
+    font-size: clamp(16px,calc(24 * var(--s3-u)),29px);
+    line-height: 1;
+}
+
+#s3-task {
+    font-size: clamp(21px,calc(36 * var(--s3-u)),37px);
+    line-height: 1.1;
+}
+
+#s3.s3-mobile #s3-meal {
+    font-size: clamp(13px,calc(16 * var(--s3-u)),17px);
+}
+
+#s3-meal {
+    border-radius: 12px;
+    line-height: 1.12;
+    font-size: clamp(13px,calc(22 * var(--s3-u)),24px);
+    padding: 2px 4px 4px;
+    grid-template-rows: auto 1fr;
+}
+
+#s3-meal > div {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+#s3-meal span {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background: #fffcf4;
+    border: 1px solid #c9a87c;
+    border-radius: 7px;
+    width: 50%;
+}
+
+#s3-meal img {
+    width: 53%;
+    height: 100%;
+    max-height: calc(55 * var(--s3-u));
+    object-fit: contain;
+}
+
+#s3 .s3-option {
+    display: grid;
+    grid-template-rows: minmax(0,1fr) auto;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    color: inherit;
+    touch-action: manipulation!important;
+}
+
+#s3.s3-mobile .s3-option {
+    border-radius: 10px;
+}
+
+#s3 .s3-option img:first-child {
+    width: 80%;
+    height: 100%;
+    min-height: 0;
+    justify-self: center;
+    object-fit: contain;
+}
+
+#s3.s3-mobile .s3-option img:first-child {
+    width: 68%;
+}
+
+#s3 .s3-name {
+    display: block;
+    align-content: center;
+    padding: 2px 2px 3px;
+    background: #fff3d8;
+    border: 1px solid #b67e47;
+    border-radius: 999px;
+    font-size: clamp(13px,calc(24 * var(--s3-u)),24px);
+    line-height: 1.1;
+}
+
+#s3.s3-mobile .s3-name {
+    font-size: clamp(12px,calc(16 * var(--s3-u)),17px);
+}
+
+#s3 .s3-slot {
+    display: grid;
+    place-items: center;
+    border-radius: clamp(12px,calc(27 * var(--s3-u)),28px);
+}
+
+#s3 .s3-slot > img:first-child {
+    width: 77%;
+    height: 85%;
+    position: absolute;
+    inset: 7.5% 11.5%;
+    object-fit: contain;
+}
+
+#s3-bag, #s3-bin, #s3-repeat {
+    object-fit: contain;
+}
+
+#s3 [data-state="selected"] {
+    background: #fff0b0;
+    border: 2px solid #98701d;
+}
+
+#s3 [data-state="verified"] {
+    background: #e3f1d5;
+    border: 2px solid #228204;
+}
+
+#s3 [aria-disabled=true] {
+    cursor: default;
+}
+
+#s3 .s3-mark {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    width: clamp(15px,calc(29 * var(--s3-u)),29px);
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+#s3 .s3-dot {
+    border: 2px solid #98701d;
+    background: radial-gradient(circle,#98701d 0 35%,transparent 38%);
+    border-radius: 50%;
+}
+
+#s3.s3-packed #s3-bag {
+    background: #e3f1d577;
+    border: 2px solid #228204;
+    border-radius: 14px;
+}
+
+#s3-bag-success {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#s3-check {
+    font-size: clamp(20px,calc(36 * var(--s3-u)),34px);
+}
+
+#s3.s3-mobile #s3-check {
+    font-size: clamp(20px,calc(29 * var(--s3-u)),30px);
+}
+
+#s3-hint {
+    position: absolute;
+    z-index: 3;
+    left: 12%;
+    right: 12%;
+    bottom: 11%;
+    min-height: 33px;
+    padding: 4px 12px;
+    font-size: clamp(15px,calc(26 * var(--s3-u)),26px);
+}
+
+#s3-shade {
+    position: absolute;
+    inset: 0;
+    background: #333a38b3;
+    z-index: 4;
+}
+
+#s3 .s3-lit {
+    z-index: 5;
+}
+
+#s3-effects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#s3-effects img {
+    position: absolute;
+    object-fit: contain;
+}
+
+#s3-repeat {
+    z-index: 7;
+    pointer-events: none;
+}
+
+#s3-caption {
+    position: absolute;
+    z-index: 7;
+    bottom: 1.3%;
+    width: min(90%, 610px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+}
+
+#s3-message {
+    min-height: 36px;
+    width: 100%;
+    margin: 0;
+    padding: 3px 9px;
+    line-height: 1.12;
+    font-size: clamp(16px,calc(29 * var(--s3-u)),29px);
+}
+
+#s3-continue {
+    min-width: 125px;
+    font-size: clamp(18px,calc(26 * var(--s3-u)),28px);
+}
+
+#s3.s3-animated .s3-mark, #s3.s3-animated #s3-task, #s3.s3-animated #s3-check {
+    visibility: hidden;
+}
+
+#s3.s3-animated [data-state="selected"] {
+    background: transparent;
+    border-color: transparent;
+}
+
+#s3.s3-animated .s3-slot[data-state="selected"] {
+    background: #fffcf1e0;
+    border-color: #d8c9af;
+    border-width: 1px;
+}
+
+#s3.s3-animated .s3-slot > img {
+    visibility: hidden;
+}
+
+#s3.s3-ending .s3-hud, #s3.s3-ending #s3-task, #s3.s3-ending #s3-check, #s3.s3-ending #s3-caption {
+    visibility: hidden;
+}
+
+#s3 dialog {
+    position: absolute;
+    margin: auto;
+    outline: none;
+    border: 0;
+    overflow: visible;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+}
+
+#s3 dialog::backdrop {
+    background: #333a38b3;
+}
+
+#s3-dialog[open] {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: min(86vw,650px);
+    background: center/100% 100% no-repeat var(--s3-feedback);
+}
+
+#s3-dialog[data-kind="pause"], #s3-dialog[data-kind="confirm"] {
+    background-image: var(--s3-pause-frame);
+}
+
+#s3-dialog[data-kind="feedback"] h2 {
+    color: #a92237;
+}
+
+#s3-finish[open] {
+    width: min(92vw,calc(86vh * 552 / 828),552px);
+}
+
+#s3-finish::backdrop {
+    background: #333a38cc;
+    backdrop-filter: blur(8px);
+}
+
+#s3 .s3-prize {
+    position: relative;
+    width: 100%;
+    animation: s3-arrive .36s ease-out both;
+}
+
+#s3 .s3-prize > img, #s3 .s3-prize > button, #s3-finish-title {
+    position: absolute;
+    object-fit: contain;
+}
+
+#s3 .s3-rays {
+    width: 107.5%;
+    height: 53.67%;
+    left: -3.75%;
+    top: -5.83%;
+    animation: s3-arrive .65s ease-out both;
+}
+
+#s3 .s3-star {
+    width: 26.25%;
+    aspect-ratio: 1;
+    top: 3%;
+    animation: s3-arrive .35s ease-out both;
+}
+
+#s3 .s3-star-left {
+    left: 14%;
+    rotate: -13deg;
+    animation-delay: .12s;
+}
+
+#s3 .s3-star-middle {
+    width: 30%;
+    top: 0;
+    left: 35%;
+    animation-delay: .23s;
+}
+
+#s3 .s3-star-right {
+    left: 61%;
+    rotate: 19deg;
+    animation-delay: .34s;
+}
+
+#s3 .s3-ribbon {
+    width: 101.5%;
+    height: 22.5%;
+    top: 16.67%;
+    left: -.75%;
+}
+
+#s3-finish-title {
+    text-align: center;
+    top: 34%;
+    width: 100%;
+    left: 0;
+    font-weight: 800;
+    font-size: clamp(21px, min(7vw,4.4vh),46px);
+    color: #743819;
+    margin: 0;
+}
+
+#s3 .s3-lunch {
+    width: 42.75%;
+    left: 28.63%;
+}
+
+#s3-finish button {
+    width: 27.5%;
+    aspect-ratio: 1;
+    top: 73.43%;
+    border: 0;
+    background: transparent;
+}
+
+#s3-replay-button {
+    left: 21.2%;
+}
+
+#s3-finish-button {
+    left: 48.7%;
+}
+
+@keyframes s3-arrive {
+
+    from {
+        opacity: 0;
+        transform: scale(.86);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Stage 3 responsive geometry | פריסת שלב 3 לפי גודל המסך */
+
+/* Stage 3 shares the same proportional canvas and controls as stages 1–2. | שמירה על יחס תצוגה אחיד בכל השלבים */
+
+#s3 .s3-hud {
+    z-index: 9;
+}
+
+#s3 .s3-hud button {
+    pointer-events: auto;
+}
+
+#s3 .s1-hud {
+    position: absolute;
+    direction: ltr;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    z-index: 6;
+    right: 1.5%;
+    top: 1.61%;
+}
+
+#s3 .s1-control {
+    position: relative;
+    width: calc(68 * var(--u));
+    height: calc(68 * var(--u));
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+#s3 .s1-control img {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    border: calc(3.5 * var(--u)) solid #fff3da;
+}
+
+#s3 .s1-control[aria-disabled="true"] {
+    opacity: .8;
+    cursor: default;
+}
+
+#s3 .s1-control[aria-disabled="true"]::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 65%;
+    background: #49265b;
+    border: 1px solid white;
+    top: 49%;
+    left: 18%;
+    transform: rotate(-45deg);
+}
+
+#s3 .s1-control::before {
+    content: attr(aria-label) / "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    max-width: 180px;
+    direction: rtl;
+    background: #fff3da;
+    color: #49265b;
+    padding: 3px 7px;
+    border: 1px solid #a86a31;
+    border-radius: 8px;
+    font: 700 14px/1.2 Assistant,Arial,sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+#s3.s3-mobile .s1-hud {
+    left: auto;
+    top: 1.07%;
+}
+
+#s3.s3-mobile .s1-control {
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+    flex: 0 0 auto;
+}
+
+#s3 .s1-progress {
+    position: absolute;
+    top: 2.82%;
+    height: 4.33%;
+    z-index: 5;
+    direction: ltr;
+}
+
+#s3 .s1-track {
+    position: absolute;
+    inset: 0;
+    background: center/100% 100% no-repeat url("../../images/game-stage1-s1-track.webp");
+}
+
+#s3 .s1-channel {
+    position: absolute;
+    inset: 20% 1.2% 21% 1.2%;
+    overflow: hidden;
+    border-radius: 999px;
+}
+
+#s3 .s1-progress-bag {
+    position: absolute;
+    left: -2%;
+    top: -42%;
+    width: 12%;
+    height: 177%;
+    object-fit: contain;
+}
+
+#s3.s3-mobile .s1-progress {
+    top: 2.13%;
+    width: min(41.54%,calc(96% - 198px));
+    height: 2.61%;
+}
+
+#s3.s3-mobile .s1-progress-bag {
+    width: 25%;
+    left: -4.5%;
+}
+
+#s3 .s1-control:hover {
+    filter: drop-shadow(0 3px 4px #241813aa);
+}
+
+#s3 .s1-control:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #0065e8;
+}
+
+#s3 .s1-control[aria-pressed="true"] {
+    outline: 2px solid white;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px #0065e8;
+}
+
+#s3 .s1-progress {
+    left: 27%;
+    width: 44.5%;
+}
+
+#s3.s3-mobile .s1-progress {
+    left: 5.1%;
+    width: min(41%,calc(94% - 188px));
+}
+
+#s3.s3-mobile .s1-hud {
+    right: 3%;
+    gap: 3px;
+}
+
+#s3 #s3-fill {
+    position: absolute;
+    right: 0;
+    inset-block: 0;
+    border-radius: 999px 0 0 999px;
+    background: #208504;
+    width: 66.6667%;
+}
+
+#s3 .s1-control:hover::before, #s3 .s1-control:focus-visible::before {
+    opacity: 1;
+}
+
+@media (max-width:320px) {
+
+    #s3 .s1-control {
+        min-width: 37px;
+        min-height: 37px;
+    }
+
+    #s3.s3-mobile .s1-progress {
+        width: calc(95% - 160px);
+    }
+}
+
+#s3 .s3-blue {
+    background: #0065e8;
+    border: 2px solid #fff;
+    font-family: Rubik,Assistant,Arial,sans-serif;
+    box-shadow: 0 3px 6px #23161938;
+}
+
+#s3 .s3-blue:hover {
+    box-shadow: 0 4px 12px #23161988;
+}
+
+#s3-dialog[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(52vw,calc(67vh * 581 / 364),calc(830 * var(--u)));
+    max-width: 94vw;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 581 / 364;
+    padding: 0;
+    background-size: contain;
+    display: block;
+}
+
+#s3-dialog[data-kind="pause"], #s3-dialog[data-kind="confirm"] {
+    aspect-ratio: 1448 / 1086;
+}
+
+#s3-dialog h2 {
+    font-size: clamp(23px,3.5vw,42px);
+    font-weight: 800;
+    margin: 0;
+    position: absolute;
+    top: 29%;
+    left: 12%;
+    width: 76%;
+    font-family: Rubik,Assistant,Arial,sans-serif;
+    font-size: clamp(19px,calc(34 * var(--u)),35px);
+    line-height: 1.16;
+}
+
+#s3-dialog p {
+    font-size: clamp(17px,2.5vw,28px);
+    position: absolute;
+    top: 45%;
+    left: 12%;
+    width: 76%;
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(16px,calc(24 * var(--u)),25px);
+    line-height: 1.22;
+}
+
+#s3-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    position: absolute;
+    left: 9%;
+    width: 82%;
+    top: 68%;
+    gap: calc(12 * var(--u));
+}
+
+#s3-dialog-actions button {
+    font-size: clamp(16px,2vw,24px);
+    font-size: clamp(15px,calc(22 * var(--u)),23px);
+    width: auto;
+    padding: .45em .85em;
+    min-height: 44px;
+}
+
+#s3-warning {
+    position: absolute;
+    object-fit: contain;
+    left: 46%;
+    top: 8%;
+    width: 8%;
+    height: 15%;
+}
+
+#s3-close {
+    position: absolute;
+    left: 6%;
+    top: 13%;
+    width: 8%;
+    height: auto;
+    aspect-ratio: 1;
+    transform: translate(-50%,-15%);
+}
+
+#s3-dialog.s3-pause-style h2 {
+    top: 40%;
+}
+
+#s3-dialog.s3-pause-style p {
+    top: 51%;
+}
+
+#s3-dialog.s3-pause-style #s3-dialog-actions {
+    top: 64%;
+    gap: 8px;
+}
+
+#s3-dialog.s3-pause-style #s3-dialog-actions button:first-child {
+    background: #208504;
+    border-color: #fff4d9;
+}
+
+#s3-dialog.s3-pause-style #s3-dialog-actions button:nth-child(2) {
+    background: #fff4d9;
+    color: #155b2b;
+    border-color: #155b2b;
+}
+
+#s3.s3-mobile #s3-dialog[open] {
+    width: min(94vw,calc(370 * var(--u)));
+}
+
+#s3.s3-mobile #s3-dialog h2 {
+    font-size: clamp(16px,calc(22 * var(--u)),23px);
+}
+
+#s3.s3-mobile #s3-dialog p {
+    font-size: clamp(14px,calc(17 * var(--u)),18px);
+}
+
+#s3.s3-mobile #s3-dialog-actions button {
+    font-size: clamp(13px,calc(15 * var(--u)),16px);
+    padding: .3em .6em;
+}
+
+#s3.s3-mobile #s3-close {
+    width: 12%;
+}
+
+#s3.s3-mobile #s3-dialog-actions {
+    top: 68%;
+}
+
+#s3.s3-mobile #s3-dialog.s3-pause-style #s3-dialog-actions button {
+    white-space: nowrap;
+}
+
+#s3 #s3-caption {
+    bottom: 2%;
+    gap: 8px;
+}
+
+#s3 #s3-message {
+    font-size: clamp(16px,calc(25 * var(--u)),26px);
+    font-weight: 700;
+}
+
+#s3.s3-mobile #s3-task {
+    background: #fff3d8;
+    border: 1px solid #c69663;
+    font-size: 18px;
+}
+
+#s3 #s3-hint {
+    bottom: 17%;
+}
+
+#s3.s3-mobile #s3-hint {
+    bottom: 10%;
+}
+
+.demo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    direction: rtl;
+}
+
+#stage1 .demo-replay, #s3 .demo-replay {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
+    border: 2px solid #fff4d9;
+    border-radius: 50%;
+    background: #0065e8;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 6px #23161948;
+}
+
+#stage1 .demo-replay:hover, #s3 .demo-replay:hover {
+    box-shadow: 0 4px 12px #23161988;
+}
+
+#stage1.s1-mobile .demo-actions {
+    gap: 7px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #s3 *, #s3 *::before, #s3 *::after {
+        animation: none!important;
+        transition: none!important;
+    }
+}
+
+/* Shared controls | כפתורי שליטה משותפים */
+
+#s3 .s3-hud {
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    color: var(--ink);
+}
+
+#s3 #s3-controls {
+    left: auto;
+    height: auto;
+    width: auto;
+    justify-content: flex-start;
+    top: 1.61%;
+}
+
+#s3 #s3-value {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    height: 100%;
+    min-width: 8%;
+    padding: 0 .35em;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    border: 1px solid var(--brown);
+    border-radius: 999px;
+    font-weight: 800;
+    direction: ltr;
+    z-index: 2;
+    font-size: calc(25 * var(--u));
+}
+
+#s3.s3-mobile #s3-value {
+    font-size: calc(15 * var(--u));
+}
+
+/* Stage 1 tutorial | הדרכת שלב 1 */
+
+/* Stage 1 tutorial refresh only. Stages 2 and 3 remain untouched. | עיצוב הדרכה של שלב 1 בלבד */
+
+/* At the end, move the main action back to the lower center of the screen. | מיקום הכפתור המרכזי בסיום */
+
+@keyframes s1-fly {
+
+    to {
+        transform: translate(var(--flight-x),var(--flight-y)) scale(.78);
+    }
+}
+
+/* Interactive tutorial | הדרכה אינטראקטיבית */
+
+/* Pause artwork has more transparent canvas than the other HUD icons.
+   Enlarge only the artwork so its visible circular control matches its neighbours;
+   the button's actual hit area remains the same as the other HUD buttons. */
+
+/* A single skip control is present during practice; the blue start control
+   replaces it only on the final screen. */
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions button {
+    pointer-events: auto!important;
+    min-height: 44px!important;
+    min-width: 44px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-start {
+    display: inline-flex!important;
+    align-items: center!important;
+    justify-content: center!important;
+    min-width: 160px!important;
+    min-height: 48px!important;
+    height: auto!important;
+    padding: 9px 22px!important;
+    border: 2px solid #FFF3D8!important;
+    border-radius: 999px!important;
+    background: #045CF4!important;
+    color: #fff!important;
+    font: 800 19px/1.12 Assistant,Rubik,Arial,sans-serif!important;
+}
+
+.lesson-heading .lesson-feedback {
+    display: block;
+    font-weight: 900;
+}
+
+.lesson-heading .lesson-instruction {
+    display: block;
+    font-weight: 800;
+    color: #17496B!important;
+}
+
+.lesson-action-hint {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 2px 3px #20132688);
+    animation: lesson-hint-appear .24s ease-out both;
+}
+
+@keyframes lesson-hint-appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(4px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-start {
+    min-width: 150px!important;
+    min-height: 46px!important;
+    font-size: 17px!important;
+}
+
+@media(max-width:350px) {
+
+    :is(#stage1,#s3) .lesson-guide .lesson-actions {
+        width: 96%!important;
+    }
+
+    :is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-skip {
+        font-size: 14px!important;
+    }
+
+    :is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-start {
+        min-width: 142px!important;
+        font-size: 16px!important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .lesson-action-hint {
+        animation: none!important;
+    }
+}
+
+/* Navigation layout | פריסת כפתורי הניווט */
+
+/* Shared HUD and demonstration presentation. | סרגל שליטה משותף והמחשות */
+
+#s3 #s3-shade {
+    background: rgba(0,0,0,.8);
+}
+
+#stage1 .s1-demo-label {
+    position: absolute;
+    left: 49.5%!important;
+    top: 2.5%!important;
+    transform: translateX(-50%)!important;
+    width: auto!important;
+    height: auto!important;
+    min-width: calc(105 * var(--u));
+    padding: .3em .85em!important;
+    background: #fff3da;
+    border: 1px solid #a86a31;
+    border-radius: calc(12 * var(--u));
+    color: #49265b;
+    font-size: clamp(14px,calc(24 * var(--u)),24px);
+    font-weight: 800;
+    box-shadow: none;
+    z-index: 8;
+    pointer-events: none;
+}
+
+#stage1.s1-mobile .s1-demo-label {
+    left: 5%!important;
+    top: 2%!important;
+    transform: none!important;
+    font-size: clamp(12px,calc(15 * var(--u)),15px);
+}
+
+#stage1 #s1-stage-chip {
+    position: absolute;
+    z-index: 6;
+    left: 72.2%;
+    top: 2.7%;
+    width: 6.6%;
+    height: 4.3%;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    background: #fff3d8;
+    border: 1px solid #9b693d;
+    border-radius: 999px;
+    color: #48235d;
+    font-size: clamp(14px,calc(24 * var(--u)),24px);
+    font-weight: 800;
+}
+
+#stage1.s1-mobile #s1-stage-chip {
+    left: 57.2%;
+    top: 7.82%;
+    width: 34.36%;
+    height: 3.79%;
+}
+
+#stage1.s1-opening-active #s1-stage-chip, #stage1.s2-active #s1-stage-chip {
+    display: none;
+}
+
+/* The stage 1 and 2 pause control is literally the same element; apply the same geometry to stage 3. | גודל כפתור השהיה אחיד בכל השלבים */
+
+#stage1 #s1-pause, #s3 #s3-pause {
+    flex: 0 0 auto!important;
+    overflow: visible!important;
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+}
+
+#stage1 #s1-pause img, #s3 #s3-pause img {
+    inset: -12.5%!important;
+    width: 125%!important;
+    height: 125%!important;
+    max-width: none!important;
+    max-height: none!important;
+    object-fit: contain!important;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    object-fit: contain;
+    border: 0!important;
+    border-radius: 0!important;
+}
+
+#stage1 #s1-pause:hover, #s3 #s3-pause:hover {
+    filter: drop-shadow(0 3px 4px #241813aa);
+}
+
+/* Tray text and the two non-interactive destination slots. | טקסט המגש ושני אזורי ההנחה */
+
+#stage2 #s2-empty {
+    display: grid;
+    place-items: center;
+    color: #704d2e;
+    z-index: 2;
+    font-size: clamp(15px,calc(34 * var(--u)),34px);
+    font-weight: 800;
+    pointer-events: none;
+    padding: 0 12%;
+    font-size: clamp(15px,calc(30 * var(--u)),30px);
+    text-align: center;
+    line-height: 1.2;
+}
+
+#stage1.s1-mobile #stage2 #s2-empty {
+    padding: 0 9%;
+    font-size: clamp(13px,calc(18 * var(--u)),18px);
+}
+
+#s3 .s3-slot {
+    border: 2px dashed #a77d4e;
+    background: rgba(255,243,216,.55);
+    box-shadow: none;
+}
+
+#s3 .s3-slot[data-state="verified"] {
+    border: 2px solid #368117;
+    background: rgba(233,248,216,.76);
+}
+
+#s3 .s3-slot[data-state="selected"] {
+    border: 2px solid #a77d4e;
+    background: rgba(255,243,216,.55); cursor: pointer;
+}
+
+#s3 .s3-slot-placeholder {
+    color: #593a25;
+    font-weight: 700;
+    font-size: clamp(13px,calc(24 * var(--u)),24px);
+    padding: 5px;
+    text-align: center;
+    pointer-events: none;
+}
+
+#s3.s3-mobile .s3-slot-placeholder {
+    font-size: clamp(13px,calc(17 * var(--u)),17px);
+}
+
+/* Consistent RTL navigation, using the supplied assets without extra borders. | ניווט עקבי מימין לשמאל */
+
+#stage1 .game-back, #s3 .game-back {
+    position: absolute;
+    width: 9%;
+    height: 14%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    z-index: 8;
+    cursor: pointer;
+}
+
+#stage1 .game-back img, #s3 .game-back img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#stage1.s1-mobile .game-back, #s3.s3-mobile .game-back {
+    width: 17%;
+    height: 8%;
+    right: 6%!important;
+}
+
+#stage2 #s2-back {
+    position: absolute;
+    left: auto;
+    top: auto;
+}
+
+#stage1 #s1-back {
+    display: none;
+}
+
+#stage1.s1-playing:not(.s2-active) #s1-back {
+    display: block;
+}
+
+#s3.s3-animated #s3-back, #s3.s3-ending #s3-back, #s3.s3-packed #s3-back {
+    display: none;
+}
+
+#stage1.s1-mobile.s1-playing .s1-instruction {
+    top: 81.16%;
+}
+
+#stage1 .game-back:hover, #s3 .game-back:hover, #stage1 .s1-next:hover, #s3-finish button:hover {
+    filter: drop-shadow(0 3px 5px #24181388);
+}
+
+#s3-finish button img {
+    object-fit: contain;
+}
+
+/* Responsive dialogs | חלוניות רספונסיביות */
+
+/* The stage canvas and its world must always share the same dimensions. | התאמה בין מסגרת השלב לאזור המשחק */
+
+html, body {
+    max-width: 100%;
+}
+
+body.stage-three-active {
+    background: #173f40;
+    min-width: 0;
+}
+
+#s3 {
+    position: relative;
+    color: #482264;
+    font-weight: 800;
+    isolation: isolate;
+    --cream: #fff3da;
+    --ink: #49265b;
+    --brown: #a86a31;
+    --green: #208504;
+    --blue: #0065e8;
+    font-family: Assistant,Rubik,Arial,sans-serif;
+    color: var(--ink);
+    border-radius: calc(24 * var(--u));
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+#s3 *, #s3 *::before, #s3 *::after {
+    box-sizing: border-box;
+}
+
+#s3.s3-mobile #s3-message {
+    font-size: 16px;
+    font-size: clamp(14px,calc(17 * var(--u)),17px);
+}
+
+#s3.s3-mobile #s3-caption {
+    gap: 5px;
+    width: 90%;
+    bottom: 1.5%;
+}
+
+#s3.s3-mobile #s3-check.s3-lit {
+    top: 82.5%!important;
+}
+
+/* Arrows are proportionate, yet retain at least a 44 px hit area. | חצים עם שטח לחיצה של לפחות 44 פיקסלים */
+
+#stage1 #s1-next, #stage1 #s2-next, #stage1 .game-back, #s3 .game-back {
+    width: clamp(44px,calc(82 * var(--u)),82px)!important;
+    height: clamp(44px,calc(82 * var(--u)),82px)!important;
+    min-width: 44px;
+    min-height: 44px;
+    top: auto!important;
+    bottom: 2.5%;
+}
+
+#stage1 #s1-next, #stage1 #s2-next {
+    left: 2.5%!important;
+}
+
+#stage1 .game-back, #s3 .game-back {
+    right: 2.5%;
+}
+
+#stage1.s1-mobile #s1-next, #stage1.s1-mobile #s2-next, #stage1.s1-mobile .game-back, #s3.s3-mobile .game-back {
+    width: clamp(44px,calc(55 * var(--u)),55px)!important;
+    height: clamp(44px,calc(55 * var(--u)),55px)!important;
+    bottom: 1.8%;
+}
+
+#stage1 #s1-next img, #stage1 #s2-next img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* No transitional jump while entering the tutorial or opening the feedback. | מניעת קפיצה במעבר להדרכה או למשוב */
+
+#stage1.s2-active .s2-feedback .s1-close, #stage1.s2-active .s2-feedback .s1-close:hover, #stage1.s2-active .s2-feedback .s1-close:active {
+    animation: none!important;
+    transition: none!important;
+    transform: translate(-50%,-50%)!important;
+}
+
+/* Keep the read control outside the lunchbox artwork, but inside the accessible modal. | כפתור הקראה בתוך תחום החלונית הנגיש */
+
+#stage1 .s1-pause-dialog #s1-read::before, #s3-dialog.s3-pause-style #s3-read::before {
+    top: 100%;
+    bottom: auto;
+}
+
+#s3-dialog.s3-pause-style #s3-warning {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 15%;
+    width: 11%;
+    height: 16%;
+    object-fit: contain;
+}
+
+#stage1 .s1-dialog.s1-pause-dialog .s1-dialog-icon {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Three actions: prominent resume, two compact restart choices in the next row. | כפתור המשך ושני כפתורי התחלה מחדש */
+
+#stage1 .s1-pause-dialog[data-type="pause"] h2, #s3-dialog[data-kind="pause"] h2 {
+    top: 36%;
+}
+
+#stage1 .s1-pause-dialog[data-type="pause"] .s1-dialog-actions, #s3-dialog[data-kind="pause"] #s3-dialog-actions {
+    top: 51%;
+    left: 12%;
+    width: 76%;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    justify-items: center;
+    align-items: center;
+    gap: clamp(4px,calc(9 * var(--u)),9px);
+    direction: rtl;
+}
+
+#stage1 .s1-pause-dialog[data-type="pause"] .s1-dialog-actions button:first-child, #s3-dialog[data-kind="pause"] #s3-dialog-actions button:first-child {
+    grid-column: 1 / -1;
+}
+
+#stage1 .s1-pause-dialog[data-type="pause"] .s1-dialog-actions button, #s3-dialog[data-kind="pause"] #s3-dialog-actions button {
+    min-width: 0;
+    max-width: 100%;
+    width: auto;
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.12;
+    padding: .4em .65em;
+}
+
+#s3-dialog.s3-pause-style #s3-dialog-actions button:not(:first-child) {
+    background: #fff4d9;
+    color: #155b2b;
+    border: 2px solid #155b2b;
+}
+
+#stage1 .s1-pause-dialog[data-type="restart"] h2, #s3-dialog[data-kind="confirm"] h2 {
+    top: 34%;
+    left: 10%;
+    width: 80%;
+}
+
+#stage1 .s1-pause-dialog[data-type="restart"] #s1-dialog-detail, #s3-dialog[data-kind="confirm"] #s3-dialog-text {
+    top: 49%;
+    left: 10%;
+    width: 80%;
+}
+
+#stage1 .s1-pause-dialog[data-type="restart"] .s1-dialog-actions, #s3-dialog[data-kind="confirm"] #s3-dialog-actions {
+    top: 64%;
+    left: 10%;
+    width: 80%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+#stage1 .s1-pause-dialog[data-type="restart"] .s1-dialog-actions button, #s3-dialog[data-kind="confirm"] #s3-dialog-actions button {
+    min-width: 0;
+    max-width: 50%;
+    white-space: normal;
+    line-height: 1.12;
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-dialog-actions button, #s3.s3-mobile #s3-dialog.s3-pause-style #s3-dialog-actions button {
+    font-size: clamp(12px,calc(15 * var(--u)),15px);
+}
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="restart"] h2, #s3.s3-mobile #s3-dialog[data-kind="confirm"] h2 {
+    font-size: clamp(14px,calc(18 * var(--u)),18px);
+}
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="restart"] #s1-dialog-detail, #s3.s3-mobile #s3-dialog[data-kind="confirm"] #s3-dialog-text {
+    font-size: clamp(12px,calc(15 * var(--u)),15px);
+}
+
+#s3.s3-packed:not(.s3-ending) #s3-back {
+    display: block;
+}
+
+#s3 .s3-review-caption {
+    bottom: 12%;
+}
+
+#s3.s3-mobile .s3-review-caption {
+    bottom: 10%;
+}
+
+/* Override the older mobile-only pause positions, preserving both rows inside the frame. | מיקום שני קווי הכפתורים במובייל */
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="pause"] .s1-dialog-actions, #s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="pause"] #s3-dialog-actions {
+    top: 48%;
+    left: 12%;
+    width: 76%;
+    gap: 4px 6px;
+}
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="pause"] .s1-dialog-actions button, #s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="pause"] #s3-dialog-actions button {
+    white-space: normal;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: clamp(11px,calc(13.5 * var(--u)),14px);
+    line-height: 1.12;
+    padding: 3px 5px;
+}
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="pause"] .s1-dialog-actions button:first-child, #s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="pause"] #s3-dialog-actions button:first-child {
+    width: auto;
+    padding: 4px 12px;
+}
+
+#s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="confirm"] #s3-dialog-actions button {
+    white-space: normal;
+}
+
+#stage1 #s1-dialog-title:focus, #s3 #s3-dialog-title:focus, #s3 #s3-finish-title:focus {
+    outline: none;
+}
+
+@media (max-width:350px), (max-height:700px) and (max-width:500px) {
+
+    #stage1.s1-mobile .s1-pause-dialog[data-type="pause"] .s1-dialog-actions, #s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="pause"] #s3-dialog-actions {
+        top: 46%;
+        gap: 3px 4px;
+    }
+
+    #stage1.s1-mobile .s1-pause-dialog[data-type="pause"] h2, #s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="pause"] h2 {
+        top: 33%;
+        font-size: clamp(13px,calc(17 * var(--u)),17px);
+    }
+}
+
+/* Suppress accidental double-tap zoom while retaining pinch zoom and browser zoom. | מניעת זום מלחיצה כפולה ושמירת זום בצביטה */
+
+html, body, #stage1, #s3, #s3 dialog {
+    touch-action: manipulation;
+}
+
+#stage1 .s1-pause-dialog #s1-close, #s3-dialog.s3-pause-style #s3-close {
+    position: absolute;
+    left: 10%;
+    top: 27%;
+    width: clamp(44px,calc(53 * var(--u)),53px);
+    height: clamp(44px,calc(53 * var(--u)),53px);
+    transform: translate(-50%,-50%);
+    animation: none;
+    transition: none;
+    z-index: 3;
+}
+
+#stage1 .s1-pause-dialog #s1-close:hover, #stage1 .s1-pause-dialog #s1-close:active, #s3-dialog.s3-pause-style #s3-close:hover, #s3-dialog.s3-pause-style #s3-close:active {
+    transform: translate(-50%,-50%);
+}
+
+#stage1 .s1-pause-dialog #s1-read, #s3-dialog.s3-pause-style #s3-read {
+    position: absolute!important;
+    top: 31%!important;
+    left: auto!important;
+    right: 11%!important;
+    bottom: auto!important;
+    inset-inline-start: 11%!important;
+    width: clamp(44px,calc(53 * var(--u)),53px);
+    height: clamp(44px,calc(53 * var(--u)),53px);
+    z-index: 4;
+}
+
+#stage1 .s1-pause-dialog h2, #s3-dialog.s3-pause-style h2 {
+    left: 19%;
+    width: 62%;
+}
+
+#stage1.s1-mobile .s1-pause-dialog #s1-read, #s3.s3-mobile #s3-dialog.s3-pause-style #s3-read {
+    top: 25%!important;
+    right: 11%!important;
+}
+
+#stage1.s1-mobile .s1-pause-dialog #s1-close, #s3.s3-mobile #s3-dialog.s3-pause-style #s3-close {
+    left: 10%;
+    top: 25%;
+}
+
+#stage1.s1-mobile .s1-pause-dialog[data-type="restart"] h2, #s3.s3-mobile #s3-dialog[data-kind="confirm"] h2 {
+    left: 19%;
+    width: 62%;
+}
+
+@media (max-width:350px) {
+
+    #stage1.s1-mobile .s1-pause-dialog[data-type="pause"] h2, #s3.s3-mobile #s3-dialog.s3-pause-style[data-kind="pause"] h2 {
+        top: 36%;
+    }
+}
+
+/* Tutorial layers | שכבות ההדרכה */
+
+/* Keep all tutorial elements in one top layer so the skip control and flying bread
+   remain visible above the HUD slots. The transparent layer does not block HUD taps. */
+
+/* Tutorial controls | כפתורי ההדרכה */
+
+.lesson-guide {
+    --lesson-control-size: 52px;
+    position: absolute;
+    inset: 0;
+    z-index: 17;
+    pointer-events: none;
+    direction: rtl;
+    font-family: Assistant,Rubik,Arial,sans-serif;
+    color: #48235D;
+}
+
+.lesson-shade, .lesson-effects {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.lesson-shade {
+    transition: opacity .35s ease;
+}
+
+.lesson-guide.is-closing .lesson-shade, .lesson-guide.is-closing .lesson-heading, .lesson-guide.is-closing .lesson-actions, .lesson-guide.is-closing .lesson-effects {
+    opacity: 0;
+}
+
+.lesson-heading {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(54%,680px);
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+    text-align: center;
+    transition: opacity .3s;
+}
+
+.lesson-heading h2, .lesson-heading p {
+    margin: 0;
+    background: #FFF3D8;
+    color: #48235D;
+    border: 1px solid #B88E65;
+    box-shadow: 0 2px 5px #291a0d38;
+}
+
+.lesson-heading h2 {
+    border-radius: 999px;
+    padding: 3px 17px;
+    font-size: clamp(26px,2vw,28px);
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+.lesson-heading p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-size: clamp(22px,1.7vw,24px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.lesson-actions {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(1.5% + env(safe-area-inset-bottom,0px));
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    transition: opacity .3s;
+}
+
+:is(#stage1,#s3) .lesson-actions button {
+    pointer-events: auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    border: 1px solid #B88E65;
+    background: #FFF3D8;
+    color: #48235D;
+    font: 800 20px/1.12 Assistant,Rubik,Arial,sans-serif;
+    cursor: pointer;
+}
+
+:is(#stage1,#s3) .lesson-actions .lesson-start {
+    height: var(--lesson-control-size);
+    background: #045CF4;
+    color: #FFF;
+    border: 2px solid #FFF3D8;
+    box-shadow: 0 3px 6px #23161955;
+}
+
+:is(#stage1,#s3) .lesson-actions .lesson-again {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 3px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #FFF3D8;
+    font-size: 14px;
+    text-shadow: 0 1px 3px #000;
+}
+
+#stage1:not(.s2-active) .lesson-actions {
+    direction: ltr;
+}
+
+#stage1:not(.s2-active) .lesson-actions .lesson-start {
+    order: 1;
+    direction: rtl;
+}
+
+#stage1:not(.s2-active) .lesson-actions .lesson-again {
+    order: 2;
+    direction: rtl;
+}
+
+#stage1:not(.s2-active) .lesson-actions .lesson-skip {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 3px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: #FFF3D8;
+    font-size: 14px;
+    text-shadow: 0 1px 3px #000,0 1px 5px #000;
+}
+
+#stage1:not(.s2-active) .lesson-guide.is-mobile .lesson-actions .lesson-skip {
+    font-size: 14px;
+}
+
+#stage1:not(.s2-active) .lesson-skip img {
+    display: block;
+    width: var(--lesson-control-size);
+    height: var(--lesson-control-size);
+    object-fit: contain;
+    filter: drop-shadow(0 2px 3px #0006);
+}
+
+.lesson-again img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: var(--lesson-control-size);
+    object-fit: contain;
+}
+
+:is(#stage1,#s3) .lesson-actions button:hover {
+    filter: brightness(1.09);
+}
+
+:is(#stage1,#s3) .lesson-actions button:active {
+    scale: .97;
+}
+
+:is(#stage1,#s3) .lesson-actions button:focus-visible {
+    outline: 2px solid #FFF;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #48235D;
+}
+
+.lesson-guide.is-closing .lesson-actions button {
+    pointer-events: none;
+}
+
+.lesson-effects > img {
+    position: absolute;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#stage1.lesson-playing :is(#s1-progress,#s1-stage-chip,#s1-info,.s1-instruction,#s1-next,#s2-stage,#s2-copy,#s2-empty,#s2-next,.game-back), #s3.lesson-playing :is(#s3-progress,#s3-stage,#s3-info,#s3-task,#s3-hint,#s3-caption,.game-back), #stage1.lesson-playing:not(.lesson-show-check) #s2-check, #s3.lesson-playing:not(.lesson-show-check) #s3-check {
+    display: none!important;
+}
+
+#stage1.lesson-playing #s1-hud, #s3.lesson-playing .s3-hud {
+    z-index: 18;
+}
+
+#stage1.lesson-playing #s1-overlay {
+    z-index: 30;
+}
+
+.lesson-guide.is-mobile {
+    --lesson-control-size: 48px;
+}
+
+.lesson-guide.is-mobile .lesson-heading {
+    top: max(16px,calc(58 * var(--u) - 39px),env(safe-area-inset-top,0px));
+    left: 4%;
+    width: 92%;
+    transform: none;
+    gap: 6px;
+    direction: ltr;
+}
+
+.lesson-guide.is-mobile .lesson-heading h2 {
+    justify-self: start;
+    direction: rtl;
+    font-size: 22px;
+    padding: 3px 11px;
+}
+
+.lesson-guide.is-mobile .lesson-heading p {
+    direction: rtl;
+    font-size: 18px;
+    padding: 4px 6px;
+    line-height: 1.12;
+}
+
+#stage1 .lesson-guide.is-mobile .lesson-heading p {
+    justify-self: end;
+    width: 48%;
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions button:not(.lesson-again) {
+    font-size: 18px;
+}
+
+/* Short portrait canvases need the full top row for instructions. | מרווח להנחיות במסך אנכי קצר */
+
+.lesson-narrow .lesson-guide.is-mobile .lesson-heading {
+    top: max(15px,env(safe-area-inset-top,0px));
+    left: 2%;
+    width: 96%;
+}
+
+.lesson-narrow .lesson-guide.is-mobile .lesson-heading h2 {
+    padding-inline: 4px;
+}
+
+#stage1.lesson-narrow .lesson-guide.is-mobile .lesson-heading p {
+    width: 100%;
+}
+
+#stage1.lesson-narrow #s1-hud, #s3.lesson-narrow #s3-controls {
+    right: 1%!important;
+    gap: 2px;
+}
+
+#stage1.lesson-narrow .s1-collection {
+    top: auto;
+    bottom: 14%;
+}
+
+#stage1.lesson-narrow .s1-count {
+    top: auto;
+    bottom: 10.5%;
+}
+
+#stage1.lesson-narrow #s2-plan {
+    top: auto!important;
+    bottom: 10.5%;
+}
+
+#stage1.lesson-narrow.lesson-show-check #s2-check {
+    left: auto!important;
+    right: 3%;
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .lesson-guide *, .lesson-guide {
+        transition: none!important;
+    }
+}
+
+/* Progress meter | מד התקדמות */
+
+:is(#stage1,#s3) .game-stage-meter {
+    --meter-height: clamp(50px,calc(70 * var(--u)),64px);
+    position: absolute;
+    z-index: 8;
+    top: 1.6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(280px,calc(440 * var(--u)),380px);
+    height: var(--meter-height);
+    direction: rtl;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    list-style: none;
+    margin: 0;
+    isolation: isolate;
+    border-radius: 18px;
+    font-family: Assistant,Rubik,Arial,sans-serif;
+    background: none!important;
+    border: 0!important;
+    box-shadow: none!important;
+    padding: 0!important;
+    gap: 5px!important;
+}
+
+.game-stage-meter .game-stage-cell {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0;
+    background: #FFF3D8;
+    color: #48235D;
+    line-height: 1.05;
+    transition: background-color .25s,color .25s,border-color .25s;
+}
+
+.game-stage-meter .game-stage-cell strong {
+    font-size: clamp(14px,calc(22 * var(--u)),19px);
+    font-weight: 800;
+    line-height: 1.07;
+}
+
+.game-stage-meter .game-stage-cell .stage-name {
+    font-size: clamp(12px,calc(18 * var(--u)),15px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.game-stage-meter .stage-tick {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 15px;
+    height: 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #176A05;
+    color: #FFF;
+    border: 1px solid #FFF3D8;
+    font: 800 11px/1 Arial,sans-serif;
+}
+
+.game-stage-meter .completed strong {
+    padding-inline-start: 9px;
+}
+
+#stage1.s1-opening-active .game-stage-meter, #stage1.lesson-playing .game-stage-meter, #s3.lesson-playing .game-stage-meter {
+    display: none!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter {
+    --meter-height: clamp(43px,calc(54 * var(--u)),54px);
+    width: 92%;
+    padding: 4px 4px 7px;
+    border-radius: 14px;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter .game-stage-cell {
+    border-radius: 8px;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter .game-stage-cell .stage-name {
+    font-size: 12px;
+}
+
+#stage1.s1-mobile:not(.lesson-playing) .s1-collection {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 7px);
+}
+
+#stage1.s1-mobile:not(.lesson-playing) .s1-count {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 7px + 7%);
+}
+
+/* Reserve a separate strip for the accessible tooltips above the stage indicator. | מקום נפרד לרמזים נגישים */
+
+@media (max-width:350px) {
+
+    #s3.s3-mobile .game-stage-meter {
+        top: 62px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .game-stage-meter .game-stage-cell {
+        transition: none;
+    }
+}
+
+/* Tutorial navigation | ניווט בהדרכה */
+
+/* Manual tutorial navigation: fixed, consistent right-to-left control row. | שורת ניווט קבועה מימין לשמאל */
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions {
+    gap: 10px!important;
+    position: absolute!important;
+    width: min(94%,540px)!important;
+    flex-direction: row!important;
+    direction: rtl!important;
+    gap: clamp(4px,1.4vw,14px)!important;
+    pointer-events: none!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-nav-btn {
+    pointer-events: auto!important;
+    display: flex!important;
+    flex: 0 0 76px!important;
+    width: 76px!important;
+    min-width: 56px!important;
+    min-height: 76px!important;
+    height: auto!important;
+    padding: 0!important;
+    margin: 0!important;
+    border: 0!important;
+    border-radius: 0!important;
+    background: transparent!important;
+    box-shadow: none!important;
+    color: #FFF3D8!important;
+    text-shadow: 0 1px 3px #211326,0 1px 5px #211326!important;
+    font: 800 16px/1.1 Assistant,Rubik,Arial,sans-serif!important;
+    flex-direction: column!important;
+    align-items: center!important;
+    justify-content: flex-start!important;
+    gap: 2px!important;
+    white-space: normal!important;
+    cursor: pointer;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-nav-btn img {
+    display: block!important;
+    flex: 0 0 auto!important;
+    width: 60px!important;
+    height: 60px!important;
+    max-width: none!important;
+    object-fit: contain!important;
+    border: 0!important;
+    border-radius: 0!important;
+    box-shadow: none!important;
+    filter: none!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-nav-btn span {
+    display: block;
+    max-width: 92px;
+    text-align: center;
+    line-height: 1.08;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-nav-btn[disabled] {
+    opacity: .38!important;
+    cursor: not-allowed!important;
+    filter: none!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-skip {
+    pointer-events: auto!important;
+    display: inline-flex!important;
+    flex: 0 1 auto!important;
+    align-items: center!important;
+    justify-content: center!important;
+    min-width: 128px!important;
+    padding: 6px 14px!important;
+    margin: 0!important;
+    border: 1px solid #4A9990!important;
+    border-radius: 999px!important;
+    background: #D9EFEB!important;
+    color: #155B55!important;
+    box-shadow: none!important;
+    text-shadow: none!important;
+    font: 800 15px/1.1 Assistant,Rubik,Arial,sans-serif!important;
+    white-space: nowrap!important;
+    cursor: pointer;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-nav-btn:active, :is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-skip:active {
+    transform: scale(.97);
+}
+
+#stage1.lesson-show-check #s2-check, #s3.lesson-show-check #s3-check {
+    top: auto!important;
+    bottom: calc(1.5% + env(safe-area-inset-bottom,0px) + 56px);
+    bottom: calc(1.2% + env(safe-area-inset-bottom,0px) + 82px)!important;
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions {
+    width: 96%!important;
+    gap: 3px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-nav-btn {
+    flex: 0 0 64px!important;
+    width: 64px!important;
+    min-width: 52px!important;
+    min-height: 66px!important;
+    font-size: 14px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-nav-btn img {
+    width: 48px!important;
+    height: 48px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-skip {
+    min-width: 112px!important;
+    min-height: 38px!important;
+    height: 38px!important;
+    padding: 5px 10px!important;
+    font-size: 14px!important;
+}
+
+@media (max-width:350px) {
+
+    :is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions {
+        width: 98%!important;
+        gap: 2px!important;
+    }
+
+    :is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-nav-btn {
+        flex: 0 0 56px!important;
+        width: 56px!important;
+        min-width: 48px!important;
+        min-height: 61px!important;
+        font-size: 13px!important;
+    }
+
+    :is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-nav-btn img {
+        width: 43px!important;
+        height: 43px!important;
+    }
+
+    :is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions .lesson-skip {
+        min-width: 102px!important;
+        padding-inline: 7px!important;
+        font-size: 13px!important;
+    }
+}
+
+/* The uploaded pause artwork already contains its own finished circular rim. | מסגרת מובנית באיור כפתור ההשהיה */
+
+/* Shared game layout | פריסת משחק משותפת */
+
+/* Practice targets retain their existing artwork and hit areas. | שמירת האיורים ואזורי הלחיצה בהדרכה */
+
+#stage1 .lesson-guide .lesson-heading, #s3 .lesson-guide .lesson-heading {
+    gap: 5px;
+}
+
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-heading {
+    left: 3%!important;
+    width: 94%!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-skip {
+    min-height: 44px!important;
+    height: auto!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-final {
+    background: #045CF4!important;
+    border: 2px solid #FFF3D8!important;
+    border-radius: 999px!important;
+    min-height: 44px!important;
+    height: auto!important;
+    width: auto!important;
+    flex: 0 1 160px!important;
+    max-width: 47%!important;
+    padding: 7px 12px!important;
+    align-self: center!important;
+    justify-content: center!important;
+    font-size: 16px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-final img {
+    display: none!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-final span {
+    max-width: none!important;
+}
+
+:is(#stage1,#s3) .practice-target:focus-visible {
+    outline: 3px solid #FFF!important;
+    outline-offset: 2px;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-shade {
+    pointer-events: none;
+}
+
+#stage1.lesson-playing .s1-collection {
+    top: 2.5%;
+}
+
+#stage1.lesson-playing.s1-mobile .s1-collection {
+    top: 17.5%!important;
+    bottom: auto!important;
+}
+
+#stage1.lesson-playing.s1-mobile .s1-count {
+    top: 24.7%!important;
+    bottom: auto!important;
+}
+
+#stage1.lesson-playing .s1-count {
+    font-size: clamp(12px,calc(20 * var(--u)),19px);
+}
+
+#stage1.lesson-playing #s1-hud, #s3.lesson-playing #s3-controls {
+    z-index: 18;
+}
+
+#stage1 .permanent-task, #s3 .permanent-task {
+    position: absolute;
+    top: 11%;
+    width: 50%;
+    margin: 0;
+    color: #48235D;
+    font: 700 clamp(16px,calc(25 * var(--u)),24px)/1.15 Assistant,Arial,sans-serif;
+    pointer-events: none;
+}
+
+#stage1.s1-mobile .permanent-task, #s3.s3-mobile .permanent-task {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 5px);
+    left: 3%;
+    width: 94%;
+    font-size: clamp(14px,calc(17 * var(--u)),17px);
+}
+
+#stage1.s1-mobile:not(.lesson-playing) .s1-collection {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 60px);
+}
+
+#stage1.s1-mobile:not(.lesson-playing) .s1-count {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 60px + 7%);
+}
+
+#s3 #s3-task {
+    font-weight: 800;
+    display: none!important;
+}
+
+#stage1 .s1-count {
+    font-size: clamp(12px,calc(20 * var(--u)),20px);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+#stage1.s1-mobile .s1-count, #stage1.lesson-playing.s1-mobile .s1-count {
+    font-size: clamp(11px,calc(14 * var(--u)),14px);
+    width: 49%;
+    padding: 1px 3px;
+}
+
+#stage1.s1-mobile #s1-next, #stage1.s1-mobile #s2-next {
+    left: 6%!important;
+}
+
+#stage1.s1-mobile .game-nav-label, #s3.s3-mobile .game-nav-label {
+    font-size: 12px;
+}
+
+#stage1 :is(.game-back,.s1-next), #s3 .game-back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: visible!important;
+}
+
+#stage1 :is(.game-back,.s1-next) img, #s3 .game-back img {
+    height: 75%!important;
+    width: 100%!important;
+    object-fit: contain;
+}
+
+#stage1 .game-nav-label, #s3 .game-nav-label {
+    display: block;
+    white-space: nowrap;
+    color: #FFF3D8;
+    font: 800 clamp(12px,calc(18 * var(--u)),18px)/1.05 Assistant,Arial,sans-serif;
+    text-shadow: 0 1px 3px #261b13,0 0 4px #261b13;
+}
+
+#stage1 [hidden], #s3 [hidden] {
+    display: none!important;
+}
+
+#s3 .pack-remove:focus-visible {
+    outline: 3px solid #48235D;
+    outline-offset: 2px;
+}
+
+#s3 .pack-remove {
+    position: absolute;
+    top: -9px;
+    right: -9px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    padding: 7px;
+    z-index: 3;
+    cursor: pointer;
+}
+
+#s3 .pack-remove img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#s3 .s3-option[data-state="selected"] {
+    background: #FFF0B0;
+    border: 2px solid #98701D;
+}
+
+#s3.s3-ending::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0009;
+    z-index: 40;
+    pointer-events: none;
+}
+
+#s3 .s3-prize {
+    aspect-ratio: 552 / 730;
+}
+
+#s3 .s3-gold {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: fill;
+}
+
+#s3 .victory-trophy-space {
+    position: absolute;
+    top: 0;
+    left: 35%;
+    width: 30%;
+    height: 12%;
+}
+
+#s3 #s3-finish button {
+    top: 74%;
+    width: 29%;
+    height: 20%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    gap: 3px;
+    font: 800 clamp(13px,1.5vw,18px)/1.1 Assistant,Arial,sans-serif;
+    color: #48235D;
+}
+
+#s3 #s3-finish button img {
+    width: 100%;
+    height: 72%;
+    object-fit: contain;
+}
+
+#s3.s3-mobile #s3-finish-title {
+    font-size: clamp(19px,5.6vw,24px);
+}
+
+#s3.s3-mobile #victory-copy {
+    font-size: clamp(15px,4.4vw,18px);
+}
+
+#s3.s3-mobile #s3-finish button {
+    font-size: 15px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .lesson-guide * {
+        animation: none!important;
+        transition: none!important;
+    }
+}
+
+.practice-ring {
+    position: absolute;
+    border: 2px solid #FFDF7B;
+    border-radius: 10px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#stage1.s1-mobile:not(.lesson-playing) .s1-collection {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 52px);
+}
+
+#stage1.s1-mobile:not(.lesson-playing) .s1-count {
+    top: calc(max(66px,8.1%) + clamp(43px,calc(54 * var(--u)),54px) + 52px + 7%);
+    width: 50%;
+}
+
+#stage1.s1-mobile .s1-instruction {
+    font-size: clamp(14px,calc(19 * var(--u)),19px);
+    left: 18%;
+    width: 64%;
+    height: auto;
+    min-height: 36px;
+    top: auto!important;
+    bottom: 10%;
+    padding: 5px;
+}
+
+#stage1 .s1-dialog:not(.s1-pause-dialog) h2, #s3 #s3-dialog[data-kind="feedback"] h2 {
+    font-size: clamp(19px,calc(34 * var(--u)),28px);
+    line-height: 1.16;
+}
+
+#stage1.s1-mobile .s1-dialog:not(.s1-pause-dialog) h2, #s3.s3-mobile #s3-dialog[data-kind="feedback"] h2 {
+    font-size: clamp(16px,calc(23 * var(--u)),23px);
+}
+
+#stage1.s1-mobile .s1-dialog:not(.s1-pause-dialog) #s1-dialog-detail, #s3.s3-mobile #s3-dialog[data-kind="feedback"] p {
+    font-size: clamp(14px,calc(18 * var(--u)),18px);
+}
+
+/* Game feedback and restart confirmation | משובים ואישור התחלה מחדש */
+
+:is(#stage1,#s3) .lesson-guide .lesson-heading {
+    top: 3.1%;
+    gap: 12px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-heading h2 {
+    font-size: clamp(25px,calc(39 * var(--u)),34px)!important;
+    line-height: 1.13;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-heading p {
+    box-shadow: none;
+    background: #E4F3FC!important;
+    border: 1px solid #417CA6!important;
+    color: #17496B!important;
+    font-size: clamp(17px,calc(26 * var(--u)),23px)!important;
+    padding: 7px 12px;
+    line-height: 1.22!important;
+}
+
+.lesson-heading .lesson-feedback {
+    color: #205C24!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions :is(.lesson-skip,.lesson-start) {
+    position: static!important;
+    grid-column: auto!important;
+    flex: 0 0 auto!important;
+    margin: 0!important;
+    min-height: 44px!important;
+}
+
+:is(#stage1,#s3) .lesson-guide.lesson-final-state .lesson-actions {
+    bottom: 12%!important;
+}
+
+:is(#stage1.s2-active,#s3) .lesson-guide.lesson-final-state .lesson-actions {
+    bottom: 14%!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions button:focus-visible {
+    box-shadow: 0 0 0 2px #48235D!important;
+    outline: 3px solid #fff!important;
+    outline-offset: 3px!important;
+}
+
+@keyframes tutorialButtonPulseLegacy {
+
+    50% {
+        scale: 1.04;
+        filter: drop-shadow(0 0 12px #6ec6ff);
+    }
+}
+
+@keyframes nextButtonPulseLegacy {
+
+    50% {
+        scale: 1.05;
+        filter: drop-shadow(0 0 8px #fff0a0);
+    }
+}
+
+.game-stage-meter::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -3px;
+    width: 24px;
+    height: 8px;
+    background: linear-gradient(#FFE681,#F2B52F);
+    border: 1px solid #BD8020;
+    border-radius: 5px;
+    box-shadow: 0 1px 2px #66390055;
+    display: none!important;
+}
+
+.game-stage-meter .game-stage-cell {
+    border: 1px solid #AC916F!important;
+    box-shadow: 0 1px 3px #28190033;
+    border-radius: 11px;
+}
+
+.game-stage-meter .game-stage-cell.active {
+    color: white;
+    background: #207703!important;
+    border: 2px solid #FFDF7B!important;
+}
+
+.game-stage-meter .game-stage-cell.completed {
+    background: #E2EFCB!important;
+}
+
+.permanent-task::before {
+    content: "✓";
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: .78em;
+    line-height: 1;
+    padding: 2px;
+    margin-inline-end: 7px;
+}
+
+#stage1 .s1-instruction.initial-copy {
+    visibility: hidden!important;
+}
+
+:is(#stage1,#s3) .s1-control.hide-info-tooltip::before {
+    opacity: 0!important;
+}
+
+#stage1.s1-opening-active .s1-pause-dialog[data-type="pause"] .s1-dialog-actions {
+    display: flex!important;
+    flex-direction: row!important;
+    align-items: center!important;
+    justify-content: center!important;
+    gap: 12px!important;
+}
+
+#stage1.s1-opening-active .s1-pause-dialog[data-type="pause"] .s1-dialog-actions button {
+    flex: 0 1 auto!important;
+    width: auto!important;
+    min-width: 0!important;
+}
+
+:is(#s1-dialog,#s3-dialog).restart-confirming :is(h2,.s1-dialog-actions,#s3-dialog-actions) {
+    opacity: .42;
+    pointer-events: none;
+}
+
+.restart-confirmation {
+    position: absolute;
+    left: 12%;
+    width: 76%;
+    bottom: 12%;
+    padding: 8px 10px;
+    background: #E4F3FC;
+    border: 1px solid #417CA6;
+    border-radius: 14px;
+    color: #17496B;
+    text-align: center;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.restart-confirmation strong {
+    font-size: clamp(16px,calc(25 * var(--u)),23px);
+    line-height: 1.12;
+}
+
+.restart-confirmation p {
+    position: static!important;
+    width: auto!important;
+    margin: 0!important;
+    color: #17496B!important;
+    font-size: clamp(14px,calc(20 * var(--u)),18px)!important;
+    line-height: 1.12;
+}
+
+.restart-confirmation .restart-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.restart-confirmation button {
+    min-height: 44px;
+    border-radius: 999px;
+    padding: 4px 12px;
+    border: 2px solid #20670D;
+    font-weight: 800;
+    font-size: clamp(13px,calc(19 * var(--u)),18px);
+    line-height: 1.1;
+}
+
+.restart-confirmation .restart-cancel-button {
+    background: #207703;
+    color: white;
+    border-color: #fff3da;
+}
+
+.restart-confirmation .restart-confirm-button {
+    background: #FFF3D8;
+    color: #155B2B;
+}
+
+:is(#s1-dialog,#s3-dialog).restart-confirming :is(.s1-dialog-actions,#s3-dialog-actions) {
+    top: 43%!important;
+}
+
+:is(#s1-dialog,#s3-dialog).restart-confirming h2 {
+    top: 33%!important;
+}
+
+#s3 #s3-finish[open] {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 41;
+    width: min(88%,calc(520 * var(--u)),400px);
+    border: 0;
+    background: transparent;
+    padding: 0;
+    width: min(88%,calc(610 * var(--u)),480px,calc(90vh * 552 / 730))!important;
+}
+
+#s3 .s3-lunch {
+    height: 26%;
+}
+
+#s3.s3-mobile #s3-finish[open] {
+    width: 94%!important;
+    max-width: 480px;
+}
+
+@media(min-width:768px) {
+
+    #stage1:not(.s1-mobile) .game-stage-meter, #s3:not(.s3-mobile) .game-stage-meter {
+        left: 2.4%;
+        transform: none;
+        width: 27%;
+        height: clamp(43px,calc(65 * var(--u)),60px);
+    }
+
+    #stage1:not(.s1-mobile):not(.lesson-playing) .s1-collection {
+        left: 42%;
+        width: 16%;
+        top: 1.1%;
+        height: 6.3%;
+    }
+
+    #stage1:not(.s1-mobile):not(.lesson-playing) .s1-count {
+        left: 40%;
+        width: 20%;
+        top: 7.6%;
+        height: 3%;
+    }
+
+    #stage1:not(.s1-mobile):not(.lesson-playing) #s2-plan {
+        left: 41%!important;
+        top: .8%!important;
+        width: 18%!important;
+        height: 9.2%!important;
+    }
+
+    #stage1:not(.s1-mobile) .permanent-task, #s3:not(.s3-mobile) .permanent-task {
+        top: 12%;
+        left: 23%;
+        width: 54%;
+    }
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .lesson-guide.lesson-final-state .lesson-actions {
+    bottom: 9%!important;
+}
+
+#stage1.s1-mobile:not(.lesson-playing) :is(.s1-collection,.s1-count) {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#stage1.s1-mobile:not(.lesson-playing) #s2-plan {
+    left: 50%!important;
+    transform: translateX(-50%);
+}
+
+#stage1.s1-mobile .restart-confirmation, #s3.s3-mobile .restart-confirmation {
+    padding: 4px 5px;
+    gap: 3px;
+    bottom: 10%;
+}
+
+#stage1.s1-mobile .restart-confirmation button, #s3.s3-mobile .restart-confirmation button {
+    padding: 3px 5px;
+    font-size: 12px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .next-button-attention, :is(#stage1,#s3) .lesson-guide .lesson-start {
+        animation: none!important;
+        filter: drop-shadow(0 0 6px #75bfff);
+    }
+}
+
+/* Tutorial attention | רמזי תשומת לב בהדרכה */
+
+:is(#stage1,#s3) :is(#s1-pause,#s3-pause) img {
+    inset: 0!important;
+    width: 100%!important;
+    height: 100%!important;
+    border: calc(3.5 * var(--u)) solid #fff3da!important;
+    border-radius: 50%!important;
+    object-fit: cover!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions {
+    left: 50%!important;
+    right: auto!important;
+    transform: translateX(-50%)!important;
+    width: min(94%,360px)!important;
+    bottom: 2.2%!important;
+    display: flex!important;
+    align-items: center!important;
+    justify-content: center!important;
+    grid-template-columns: none!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-skip {
+    width: auto!important;
+    max-width: 100%!important;
+    order: 0!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-start {
+    box-shadow: 0 4px 16px #45aaff90!important;
+    width: auto!important;
+    max-width: 100%!important;
+    order: 0!important;
+    animation: tutorialButtonPulse 1.15s ease-in-out infinite!important;
+}
+
+:is(#stage1,#s3) .lesson-guide .lesson-actions button[hidden] {
+    display: none!important;
+}
+
+#s2-plan.plan-intro-highlight {
+    animation: planIntroPulse 1.05s ease-in-out 2;
+}
+
+@keyframes planIntroPulse {
+
+    50% {
+        box-shadow: 0 0 0 4px #ffdf7b,0 0 14px #ffdf7b88;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    #s2-plan.plan-intro-highlight {
+        animation: none;
+        outline: 3px solid #FFDF7B;
+    }
+}
+
+/* Task and popup spacing | ריווח משימות וחלוניות */
+
+/* ---------- top task layout ---------- | פריסת המשימה העליונה */
+
+#stage1 .permanent-task, #s3 .permanent-task {
+    background: #FFFAEE;
+    border: 1px solid #AD8962;
+    border-radius: 10px;
+    font-weight: 700;
+    width: fit-content!important;
+    max-width: min(72%,720px)!important;
+    min-height: 40px;
+    padding: 6px 16px!important;
+    left: 50%!important;
+    transform: translateX(-50%)!important;
+    display: flex!important;
+    align-items: center!important;
+    justify-content: center!important;
+    text-align: center!important;
+    white-space: normal!important;
+    z-index: 16!important;
+}
+
+#stage1:not(.lesson-playing):not(.s2-active) .permanent-task {
+    top: 1.2%!important;
+}
+
+#stage1:not(.lesson-playing):not(.s2-active) .s1-collection {
+    top: 8.4%!important;
+    left: 50%!important;
+    transform: translateX(-50%)!important;
+}
+
+#stage1:not(.lesson-playing):not(.s2-active) .s1-count {
+    top: 15.1%!important;
+    left: 50%!important;
+    transform: translateX(-50%)!important;
+    width: fit-content!important;
+    max-width: 34%!important;
+    min-width: 24%!important;
+    padding-inline: 12px!important;
+}
+
+#stage1.s2-active:not(.lesson-playing) .permanent-task {
+    top: 1.2%!important;
+}
+
+#stage1.s2-active:not(.lesson-playing) #s2-plan {
+    top: 8.4%!important;
+    left: 50%!important;
+    transform: translateX(-50%)!important;
+}
+
+#s3:not(.lesson-playing):not(.s3-ending) .permanent-task {
+    top: 11.2%!important;
+}
+
+#stage1.s1-mobile .permanent-task, #s3.s3-mobile .permanent-task {
+    max-width: 90%!important;
+    min-height: 34px!important;
+    padding: 4px 10px!important;
+    font-size: clamp(14px,calc(17 * var(--u)),18px)!important;
+    line-height: 1.18!important;
+}
+
+#stage1.s2-active .permanent-task::before {
+    font-size: .95em!important;
+    margin-inline-end: 8px!important;
+}
+
+/* ---------- simplified popups ---------- | חלוניות משוב פשוטות */
+
+#stage1 .s1-pause-dialog, #s3 #s3-dialog.s3-pause-style {
+    background: #F8EEDB!important;
+    border: 4px solid #99683D!important;
+    border-radius: 30px!important;
+    box-shadow: 0 12px 28px #00000040,inset 0 0 0 8px #FFF8EE!important;
+    overflow: visible!important;
+}
+
+#stage1 .s1-pause-dialog::before, #stage1 .s1-pause-dialog::after, #s3 #s3-dialog.s3-pause-style::before, #s3 #s3-dialog.s3-pause-style::after {
+    display: none!important;
+}
+
+#stage1 .s1-pause-dialog .s1-dialog-icon, #s3 #s3-dialog.s3-pause-style #s3-warning {
+    display: none!important;
+}
+
+#stage1 .s1-pause-dialog h2, #s3 #s3-dialog.s3-pause-style h2 {
+    top: 11.5%!important;
+    left: 13%!important;
+    width: 74%!important;
+    font-size: clamp(20px,calc(31 * var(--u)),28px)!important;
+    line-height: 1.16!important;
+}
+
+#stage1 .s1-pause-dialog #s1-dialog-detail, #s3 #s3-dialog.s3-pause-style #s3-dialog-text {
+    top: 30%!important;
+    left: 12%!important;
+    width: 76%!important;
+    font-size: clamp(15px,calc(22 * var(--u)),21px)!important;
+    line-height: 1.26!important;
+}
+
+#stage1 .s1-pause-dialog .s1-dialog-actions, #s3 #s3-dialog.s3-pause-style #s3-dialog-actions {
+    top: 64%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#stage1 .s1-pause-dialog .s1-dialog-actions button, #s3 #s3-dialog.s3-pause-style #s3-dialog-actions button {
+    min-height: 44px!important;
+}
+
+#stage1 .s1-pause-dialog #s1-close, #s3 #s3-dialog.s3-pause-style #s3-close {
+    top: 4%!important;
+    left: 4%!important;
+    transform: none!important;
+}
+
+#stage1 .s1-pause-dialog #s1-read, #s3 #s3-dialog.s3-pause-style #s3-read {
+    top: 4%!important;
+    right: 4%!important;
+    left: auto!important;
+    inset-inline-start: auto!important;
+    transform: none!important;
+}
+
+#stage1.s1-mobile .s1-pause-dialog h2, #s3.s3-mobile #s3-dialog.s3-pause-style h2 {
+    top: 12.5%!important;
+    font-size: clamp(18px,calc(22 * var(--u)),22px)!important;
+}
+
+#stage1.s1-mobile .s1-pause-dialog #s1-dialog-detail, #s3.s3-mobile #s3-dialog.s3-pause-style #s3-dialog-text {
+    top: 29%!important;
+    font-size: clamp(14px,calc(17 * var(--u)),18px)!important;
+}
+
+#stage1.s1-mobile .s1-pause-dialog .s1-dialog-actions, #s3.s3-mobile #s3-dialog.s3-pause-style #s3-dialog-actions {
+    top: 62%!important;
+}
+
+/* feedback popups - a bit more breathing space | מרווחים בחלוניות המשוב */
+
+#stage1 .s1-dialog:not(.s1-pause-dialog) h2, #s3 #s3-dialog[data-kind="feedback"] h2 {
+    top: 15%!important;
+}
+
+#stage1 .s1-dialog:not(.s1-pause-dialog) #s1-dialog-detail, #s3 #s3-dialog[data-kind="feedback"] p {
+    font-size: clamp(15px,calc(25 * var(--u)),22px);
+    line-height: 1.22;
+    top: 33%!important;
+}
+
+#stage1 .s1-dialog:not(.s1-pause-dialog) .s1-dialog-actions, #s3 #s3-dialog[data-kind="feedback"] #s3-dialog-actions {
+    top: 71%!important;
+}
+
+/* ---------- attention cues ---------- | רמזים חזותיים */
+
+@keyframes tutorialButtonPulse {
+
+    50% {
+        filter: drop-shadow(0 0 14px #75caff);
+    }
+}
+
+@keyframes nextButtonPulse {
+
+    50% {
+        filter: drop-shadow(0 0 10px #fff0a0);
+    }
+}
+
+@keyframes planReminderPulse {
+
+    50% {
+        transform: translateX(-50%) scale(1.03);
+        box-shadow: 0 0 0 4px #FFE98B,0 0 18px #FFD54A,0 0 28px #FFD54A66;
+    }
+}
+
+.next-button-attention {
+    animation: nextButtonPulse 1.1s ease-in-out infinite!important;
+}
+
+#s2-plan.plan-reminder {
+    animation: planReminderPulse 1.1s ease-in-out infinite!important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    :is(#stage1,#s3) .lesson-guide .lesson-actions .lesson-start, .next-button-attention, #s2-plan.plan-reminder {
+        animation: none!important;
+        filter: drop-shadow(0 0 8px #FFE98B)!important;
+    }
+}
+
+/* ---------- ending screen ---------- | מסך סיום המשחק */
+
+#s3 #s3-finish-title {
+    font: 800 clamp(22px,3vw,32px)/1.15 Assistant,Arial,sans-serif;
+    color: #48235D;
+    font-size: clamp(20px,calc(35 * var(--u)),32px);
+    top: 18%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#s3 #victory-copy {
+    position: absolute;
+    left: 11%;
+    width: 78%;
+    text-align: center;
+    font: 700 clamp(16px,2vw,22px)/1.2 Assistant,Arial,sans-serif;
+    color: #48235D;
+    top: 36%!important;
+}
+
+#s3 .s3-lunch {
+    top: 46%!important;
+}
+
+#s3 #s3-finish #s3-replay-button {
+    left: 36%;
+    right: auto!important;
+    bottom: auto!important;
+    top: 73%!important;
+}
+
+#s3 #s3-check {
+    min-width: clamp(144px,calc(220 * var(--u)),220px)!important;
+    width: auto!important;
+    padding-inline: 14px!important;
+    white-space: nowrap!important;
+}
+
+/* Modal layout and stable highlights | פריסת חלוניות והדגשות יציבות */
+
+/* No movement or scaling of the quantity card. The spotlight mask uses its stable bounding box. | כרטיס כמות יציב בעת הדגשה */
+
+#stage1 #s2-plan.plan-reminder, #stage1 #s2-plan.plan-intro-highlight {
+    animation: none!important;
+    outline: 3px solid #E7B63C!important;
+    outline-offset: 3px;
+    box-shadow: none!important;
+    filter: none!important;
+}
+
+#stage1.lesson-playing #s2-plan.plan-reminder {
+    outline: none!important;
+}
+
+#stage1.lesson-playing #s2-plan.plan-intro-highlight {
+    outline: 3px solid #FFDF7B!important;
+}
+
+/* Keep the original HUD geometry; hidden controls retain their slots. | כפתורים מוסתרים שומרים על מקומם */
+
+#stage1.lesson-playing #s1-hud button#s1-info, #s3.lesson-playing #s3-controls button#s3-info {
+    visibility: hidden!important;
+    pointer-events: none!important;
+}
+
+#stage1.lesson-playing #s1-read, #s3.lesson-playing #s3-read {
+    visibility: visible!important;
+}
+
+#stage1.modal-controls-visible #s1-hud, #s3.modal-controls-visible #s3-controls {
+    visibility: hidden!important;
+}
+
+#stage1.modal-controls-visible #s1-hud button, #s3.modal-controls-visible #s3-controls button {
+    visibility: hidden!important;
+}
+
+/* A modal's reading button is in its keyboard scope, but drawn at the original HUD coordinates. | כפתור הקראה נגיש במיקומו המקורי */
+
+#stage1 .modal-hud-control, #s3 .modal-hud-control {
+    position: fixed!important;
+    inset: auto!important;
+    left: var(--read-x)!important;
+    top: var(--read-y)!important;
+    width: var(--read-w)!important;
+    height: var(--read-h)!important;
+    min-width: 0!important;
+    min-height: 0!important;
+    display: block!important;
+    transform: none!important;
+    visibility: visible!important;
+    z-index: 100!important;
+    margin: 0!important;
+    padding: 0!important;
+    border: 0!important;
+    border-radius: 50%!important;
+    background: transparent!important;
+    overflow: visible!important;
+    aspect-ratio: 1!important;
+}
+
+#stage1 .modal-hud-control img, #s3 .modal-hud-control img {
+    position: absolute!important;
+    inset: 0!important;
+    width: 100%!important;
+    height: 100%!important;
+    object-fit: contain!important;
+    border: calc(3.5 * var(--u)) solid #FFF3DA!important;
+    border-radius: 50%!important;
+}
+
+.modal-hud-control::before {
+    display: none!important;
+}
+
+.modal-hud-control:focus-visible {
+    outline: 3px solid #fff!important;
+    outline-offset: 3px!important;
+    box-shadow: 0 0 0 5px #045CF4!important;
+}
+
+/* Illustrated question and feedback frames: reserve the badge area and keep content in the cream/pink interior. | מרווח לתג ולתוכן בחלוניות שאלה ומשוב */
+
+#stage1 #s1-dialog[data-type="choice"] h2 {
+    top: 27%!important;
+    left: 13%!important;
+    width: 74%!important;
+    line-height: 1.18!important;
+}
+
+#stage1 #s1-dialog[data-type="choice"] #s1-dialog-content {
+    top: 43%!important;
+    left: 16%!important;
+    width: 68%!important;
+    height: 34%!important; align-items: stretch; gap: 10px !important;
+}
+
+#stage1 #s1-dialog.s1-feedback h2 {
+    top: 27%!important;
+    left: 14%!important;
+    width: 72%!important;
+}
+
+#stage1 #s1-dialog.s1-feedback #s1-dialog-content {
+    top: 38%!important;
+    height: 22%!important;
+    left: 18%!important;
+    width: 64%!important;
+}
+
+#stage1 #s1-dialog.s1-feedback #s1-dialog-detail {
+    top: 62%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#stage1 #s1-dialog.s1-feedback #s1-dialog-actions {
+    top: 76%!important;
+}
+
+#stage1 #s1-dialog.s2-feedback h2 {
+    top: 27%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#stage1 #s1-dialog.s2-feedback #s1-dialog-detail {
+    top: 45%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#stage1 #s1-dialog.s2-feedback #s1-dialog-actions {
+    top: 65%!important;
+}
+
+#s3 #s3-dialog[data-kind="feedback"] h2 {
+    top: 29%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#s3 #s3-dialog[data-kind="feedback"] p {
+    top: 45%!important;
+    left: 12%!important;
+    width: 76%!important;
+}
+
+#s3 #s3-dialog[data-kind="feedback"] #s3-dialog-actions {
+    top: 65%!important;
+}
+
+/* Pause confirmation: real layout, not overlapping absolute-positioned content. | פריסת אישור השהיה ללא חפיפה */
+
+#stage1 #s1-dialog.s1-pause-dialog, #s3 #s3-dialog.s3-pause-style[open] {
+    display: flex!important;
+    flex-direction: column!important;
+    align-items: center!important;
+    justify-content: center!important;
+    gap: 12px!important;
+    aspect-ratio: auto!important;
+    height: auto!important;
+    min-height: 0!important;
+    padding: 48px 24px 30px!important;
+    max-height: 90%;
+    box-sizing: border-box!important;
+}
+
+#stage1 #s1-dialog.s1-pause-dialog h2, #s3 #s3-dialog.s3-pause-style h2, #stage1 #s1-dialog.s1-pause-dialog #s1-dialog-detail, #s3 #s3-dialog.s3-pause-style #s3-dialog-text, #stage1 #s1-dialog.s1-pause-dialog #s1-dialog-actions, #s3 #s3-dialog.s3-pause-style #s3-dialog-actions {
+    position: static!important;
+    inset: auto!important;
+    width: 100%!important;
+    transform: none!important;
+    margin: 0!important;
+}
+
+#stage1 #s1-dialog.s1-pause-dialog #s1-dialog-content, #stage1 #s1-dialog.s1-pause-dialog #s1-dialog-detail:empty, #s3 #s3-dialog.s3-pause-style #s3-dialog-text:empty {
+    display: none!important;
+}
+
+#stage1 #s1-dialog.s1-pause-dialog .restart-confirmation, #s3 #s3-dialog.s3-pause-style .restart-confirmation {
+    position: static!important;
+    inset: auto!important;
+    width: 100%!important;
+    margin-top: 3px!important;
+    box-sizing: border-box;
+}
+
+#stage1 #s1-dialog .restart-confirmation .restart-cancel-button, #s3 #s3-dialog .restart-confirmation .restart-cancel-button {
+    background: #207703!important;
+    color: #fff!important;
+    font-weight: 800!important;
+}
+
+#stage1 #s1-dialog .restart-confirmation .restart-confirm-button, #s3 #s3-dialog .restart-confirmation .restart-confirm-button {
+    background: #FFF3D8!important;
+    color: #155B2B!important;
+    font-weight: 800!important;
+}
+
+/* Victory: safe interior and independent close control. | מסך ניצחון עם כפתור סגירה נפרד */
+
+#s3 #s3-finish .s3-prize :is(#s3-finish-title,#victory-copy,.s3-lunch,#s3-replay-button) {
+    position: relative!important;
+    inset: auto!important;
+    transform: none!important;
+    margin: 0!important;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+#s3 #s3-finish .s3-lunch {
+    object-fit: contain;
+    width: 40%!important;
+    height: 20%!important;
+    max-height: none!important;
+}
+
+#s3 #s3-finish #s3-replay-button img {
+    width: 100%!important;
+    aspect-ratio: 1;
+}
+
+#s3 #s3-finish .s3-gold {
+    z-index: 0;
+}
+
+/* Small screens: avoid clipping the text or confirmation panel. | מניעת חיתוך תוכן במסכים קטנים */
+
+#stage1.s1-mobile #s1-dialog[data-type="choice"] h2 {
+    font-size: clamp(16px,4.5vw,23px)!important;
+}
+
+#stage1.s1-mobile #s1-dialog.s1-feedback #s1-dialog-detail {
+    font-size: clamp(14px,4vw,18px)!important;
+}
+
+#stage1.s1-mobile #s1-dialog.s1-pause-dialog, #s3.s3-mobile #s3-dialog.s3-pause-style[open] {
+    padding: 43px 12px 20px!important;
+    gap: 8px!important;
+}
+
+#stage1.s1-mobile #s1-dialog .restart-confirmation button, #s3.s3-mobile #s3-dialog .restart-confirmation button {
+    padding: 4px 8px!important;
+    font-size: 14px!important;
+}
+
+/* Mobile layout and victory controls | פריסת מובייל וכפתורי ניצחון */
+
+:is(#stage1,#s3) .lesson-instruction::before {
+    display: none!important;
+    content: none!important;
+}
+
+#stage1.lesson-playing #s1-hud button:not(#s1-info), #s3.lesson-playing #s3-controls button:not(#s3-info) {
+    visibility: visible!important;
+    pointer-events: auto!important;
+}
+
+/* Controls in modal scope at unchanged HUD coordinates. | כפתורים נגישים במקומם המקורי */
+
+:is(#stage1,#s3) .modal-control {
+    position: fixed!important;
+    inset: auto!important;
+    left: var(--read-x)!important;
+    top: var(--read-y)!important;
+    width: var(--read-w)!important;
+    height: var(--read-h)!important;
+    min-width: 0!important;
+    min-height: 0!important;
+    max-width: none!important;
+    max-height: none!important;
+    display: block!important;
+    transform: none!important;
+    visibility: visible!important;
+    z-index: 100!important;
+    margin: 0!important;
+    padding: 0!important;
+    border: 0!important;
+    background: transparent!important;
+    border-radius: 50%!important;
+    aspect-ratio: 1!important;
+    pointer-events: auto!important;
+}
+
+:is(#stage1,#s3) .modal-control img {
+    position: absolute!important;
+    inset: 0!important;
+    width: 100%!important;
+    height: 100%!important;
+    object-fit: contain!important;
+    border: calc(3.5 * var(--u)) solid #FFF3DA!important;
+    border-radius: 50%!important;
+}
+
+#s3 #s3-finish .modal-control {
+    display: block!important;
+    aspect-ratio: 1!important;
+}
+
+#s3 #s3-finish .modal-control img {
+    width: 100%!important;
+    height: 100%!important;
+}
+
+.modal-control::before {
+    display: none!important;
+}
+
+:is(#stage1,#s3) .modal-control:focus-visible {
+    outline: 3px solid white!important;
+    outline-offset: 3px!important;
+    box-shadow: 0 0 0 5px #045CF4!important;
+}
+
+:is(#stage1,#s3) .sound-off::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    width: 65%;
+    background: #49265b;
+    border: 1px solid white;
+    top: 49%;
+    left: 18%;
+    transform: rotate(-45deg);
+    pointer-events: none;
+}
+
+.popup-paused :is(h2,p,.s1-dialog-actions,#s3-dialog-actions,#s1-dialog-content,.restart-confirmation,.s3-prize) {
+    opacity: .58;
+}
+
+.popup-paused .modal-control[data-action="pause"] {
+    outline: 3px solid #FFDF7B!important;
+    outline-offset: 2px;
+}
+
+/* Keep trophy and controls inside the existing golden frame, with X anchored on its rim. | גביע וכפתורים בתוך מסגרת הניצחון */
+
+#s3 #s3-finish .s3-prize {
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px,1.4vh,18px);
+    box-sizing: border-box;
+    gap: clamp(4px,1vh,12px)!important;
+}
+
+#s3 #s3-finish .victory-trophy {
+    position: relative!important;
+    inset: auto!important;
+    transform: none!important;
+    width: 37%;
+    height: 20%;
+    object-fit: contain;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+#s3 #s3-finish #s3-finish-button img {
+    width: 100%!important;
+    height: 100%!important;
+}
+
+/* Mobile: stable non-overlapping HUD rows, not scaled desktop positions. | שורות שליטה נפרדות במובייל */
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .s1-hud {
+    left: auto!important;
+    top: var(--v27-top)!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .s1-hud .s1-control::before {
+    font-size: 11px;
+    line-height: 1.1;
+    padding: 1px 3px;
+    opacity: 0!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .s1-hud .s1-control:focus-visible::before {
+    opacity: 1!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .permanent-task::before {
+    display: none!important;
+    content: none!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter {
+    left: 50%!important;
+    width: min(92%,300px)!important;
+    transform: translateX(-50%)!important;
+    gap: 4px!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter .game-stage-cell strong {
+    font-size: 14px!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter .stage-name {
+    display: none!important;
+}
+
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter .stage-tick {
+    width: 13px;
+    height: 13px;
+    top: 2px;
+    right: 3px;
+}
+
+#stage1.s1-mobile.s2-active:not(.lesson-playing) #s2-plan {
+    line-height: 1.1;
+    padding: 2px 4px 3px;
+    gap: 2px;
+    font-size: 13px!important;
+    top:110px!important; left:50%!important; transform:translateX(-50%)!important;
+    width:50%!important; height:43px!important;
+}
+
+#stage1.s1-mobile #s1-dialog.s2-feedback h2 {
+    top: 30%!important;
+    left: 12%!important;
+    width: 76%!important;
+    font-size: clamp(15px,4.4vw,19px)!important;
+    line-height: 1.14!important;
+}
+
+#stage1.s1-mobile #s1-dialog.s2-feedback #s1-dialog-detail {
+    top: 49%!important;
+    font-size: clamp(14px,4vw,17px)!important;
+}
+
+#stage1.s1-mobile #s1-dialog.s2-feedback #s1-dialog-actions {
+    top: 68%!important;
+}
+
+#s3.s3-mobile:not(.lesson-playing) #s3-check {
+    left: 50%!important;
+    transform: translateX(-50%)!important;
+    width: max-content!important;
+    min-width: 0!important;
+    max-width: 47%!important;
+    padding: 4px 14px!important;
+    font-size: clamp(17px,5.2vw,23px)!important;
+}
+
+#s3.s3-mobile .game-back {
+    right: 3%!important;
+}
+
+#s3.s3-mobile #s3-finish .s3-prize {
+    gap: 6px!important;
+}
+
+/* Completed stage navigation | ניווט לאחר השלמת שלב */
+
+#s3.s3-mobile.s3-packed:not(.s3-ending):not(.lesson-playing) #s3-caption.s3-review-caption, #s3.s3-mobile.s3-packed:not(.s3-ending):not(.lesson-playing) .permanent-task {
+    display: none!important;
+}
+
+#s3.s3-mobile.s3-packed:not(.s3-ending):not(.lesson-playing) #s3-check {
+    width: max-content!important;
+    max-width: 57%!important;
+    padding: 4px 12px!important;
+    font-size: clamp(16px,4.6vw,22px)!important;
+    min-height: 44px!important;
+    white-space: nowrap!important;
+    z-index: 9!important;
+}
+
+/* Victory controls | כפתורי ניצחון */
+
+#s3.s3-ending #s3-pause, #s3 #s3-finish .modal-control[data-action="pause"] {
+    display: none!important;
+}
+
+/* Shared viewport and stage geometry: keep the entire game inside the visible area. | שמירה על כל המשחק בתוך שטח המסך */
+html { width: 100%; height: 100%; overflow: hidden; }
+body.stage-one-active, body.stage-three-active {
+    width: 100%; height: var(--game-viewport-height, 100dvh); min-height: 0 !important;
+    max-height: var(--game-viewport-height, 100dvh); overflow: hidden !important;
+    margin: 0; padding: 0; display: flex; align-items: center; justify-content: center;
+}
+#stage1, #s3 { flex: none; max-height: 100%; }
+/* These elements use coordinates from stage2Position, not document flow. | מיקום רכיבים לפי חישובי שלב 2 */
+#stage2 > #s2-cloth, #stage2 > #s2-tray, #stage2 > #s2-tray-border,
+#stage2 > #s2-empty, #stage2 > #s2-plan, #stage2 > #s2-copy,
+#stage2 > #s2-check, #stage2 > #s2-next { position: absolute; }
+/* Keep the confirmation controls away from the previous-stage button. | הפרדת אישור מכפתור חזרה לשלב קודם */
+#stage1.s1-mobile #stage2 #s2-check {
+    left: 50% !important; right: auto !important; top: auto !important; bottom: 2.8% !important;
+    transform: translateX(-50%) !important; width: 44% !important; max-width: 170px !important;
+    height: 44px !important; min-height: 44px !important;
+}
+#stage1.s1-mobile.lesson-show-check #stage2 #s2-check { bottom: 13% !important; }
+#stage1.s1-mobile #stage2 #s2-copy {
+    font-size: clamp(13px,calc(18 * var(--u)),18px);
+    line-height: 1.15;
+    padding: 3px 8px; left: 50% !important; transform: translateX(-50%) !important; width: 84% !important; height: auto !important; min-height: 30px; top: auto !important; bottom: 11% !important; }
+#stage1.s1-mobile #stage2.s2-complete #s2-copy { bottom: 13% !important; }
+/* Keep the plan and collection in a reserved row beneath the tutorial copy. | שורת תכנון ואיסוף מתחת לטקסט ההדרכה */
+#stage1.lesson-playing.s1-mobile #s2-plan {
+    top: 6px !important; bottom: auto !important;
+    left: 5px !important; transform: none !important;
+    width: calc(100% - 143px) !important; max-width: 145px;
+    height: 44px !important; font-size: 12px !important;
+}
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-heading { top: 52px !important; gap: 4px !important; }
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-heading h2 {
+    justify-self: center!important; font-size: 18px !important; padding: 3px 9px !important; }
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-heading p {
+    gap: 2px;
+    width: 100%!important; font-size: 14px !important; line-height: 1.2 !important; padding: 5px 7px !important; }
+:is(#stage1,#s3) .lesson-guide.is-mobile .lesson-actions { bottom: 4% !important; }
+/* Keep touch controls and task rows inside narrow portrait canvases. | שמירה על כפתורי מגע במסך אנכי צר */
+:is(#stage1.s1-mobile,#s3.s3-mobile) .s1-hud { gap: 0 !important; right: 4px !important; }
+:is(#stage1.s1-mobile,#s3.s3-mobile) .s1-hud .s1-control {
+    min-height: 44px!important; flex: 0 0 43px !important; width: 43px !important; height: 44px !important; min-width: 43px !important; }
+/* Flow layout inside illustrated dialogs: headings, food cards and actions cannot overlap. | פריסת תוכן בחלוניות ללא חפיפות */
+#stage1 #s1-dialog:not(.s1-pause-dialog), #s3 #s3-dialog[data-kind="feedback"][open] {
+    display: flex !important; flex-direction: column !important; align-items: center !important;
+    justify-content: center !important; gap: 10px !important;
+    height: auto !important; aspect-ratio: auto !important; max-height: 92% !important;
+    background-size: 100% 100% !important;
+    padding: 13% 8% 6% !important;
+}
+#stage1 #s1-dialog:not(.s1-pause-dialog) { padding: calc(115 * var(--u)) calc(95 * var(--u)) calc(55 * var(--u)) !important; min-height: calc(405 * var(--u)) !important; }
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-title,
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-content,
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-detail,
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-actions,
+#s3 #s3-dialog[data-kind="feedback"] #s3-dialog-title,
+#s3 #s3-dialog[data-kind="feedback"] #s3-dialog-text,
+#s3 #s3-dialog[data-kind="feedback"] #s3-dialog-actions {
+    position: static !important; inset: auto !important; transform: none !important;
+    width: 100% !important; height: auto !important; margin: 0 !important; flex-shrink: 0;
+    text-align: center;
+}
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-content:empty,
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-detail:empty,
+#stage1 #s1-dialog:not(.s1-pause-dialog) #s1-dialog-actions:empty { display: none !important; }
+#stage1 #s1-dialog[data-type="choice"] .s1-choice { height: auto !important; min-height: 100px; gap: 3px; padding: 6px !important; }
+#stage1 #s1-dialog[data-type="choice"] .s1-choice img { height: clamp(42px,calc(105 * var(--u)),105px) !important; width: 90% !important; }
+#stage1 #s1-dialog.s1-feedback .s1-feedback-food { height: clamp(45px,calc(105 * var(--u)),105px) !important; width: 45% !important; }
+#stage1 #s1-dialog:not(.s1-pause-dialog) .s1-dialog-icon, #s3 #s3-dialog[data-kind="feedback"] #s3-warning { top: 7% !important; height: 14% !important; }
+#stage1.s1-mobile #s1-dialog:not(.s1-pause-dialog), #s3.s3-mobile #s3-dialog[data-kind="feedback"][open] {
+    width: 96% !important; max-width: 96% !important; min-height: 230px !important;
+    padding: 74px 27px 25px !important; gap: 8px !important;
+}
+#stage1.s1-mobile #s1-dialog:not(.s1-pause-dialog) #s1-dialog-title, #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-title { font-size: 16px !important; line-height: 1.22 !important; }
+#stage1.s1-mobile #s1-dialog:not(.s1-pause-dialog) #s1-dialog-detail, #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-text { font-size: 14px !important; line-height: 1.25 !important; }
+#stage1.s1-mobile #s1-dialog[data-type="choice"] .s1-choice b { font-size: 14px !important; }
+#stage1.s1-mobile #s1-dialog[data-type="choice"] .s1-choice span { font-size: 12px !important; line-height: 1.2; }
+#stage1.s1-mobile #s1-dialog[data-type="choice"] .s1-choice small { font-size: 11px !important; }
+#stage1.s1-mobile #s1-dialog.s1-feedback .s1-feedback-name { font-size: 14px !important; }
+#stage1.s1-mobile #s1-dialog:not(.s1-pause-dialog) #s1-dialog-actions button, #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-actions button { min-height: 44px !important; font-size: 15px !important; }
+
+/* Very short portrait viewports: reserve a separate hit area for back navigation. | אזור לחיצה נפרד לכפתור חזרה במסך קצר */
+#s3.s3-mobile.compact-canvas:not(.lesson-playing) #s3-check { left: 43% !important; max-width: 47% !important; }
+#s3.s3-mobile.compact-canvas.s3-packed:not(.s3-ending):not(.lesson-playing) #s3-check { left: 43% !important; max-width: 58% !important; font-size: 14px !important; padding-inline: 8px !important; }
+
+/* Bottom navigation must fit even when the fixed 44px hit area is taller than the scaled coordinates. | התאמת שטח לחיצה של ניווט תחתון */
+#s3.s3-mobile:not(.lesson-playing) #s3-check { top: auto !important; bottom: 3% !important; height: 44px !important; }
+
+#s3.s3-ending #s3-controls #s3-pause,
+#s3 #s3-finish .modal-control[data-action="pause"] { display: none !important; }
+
+/* Stage-one tutorial: separate the collection preview from the cabinet and the heading.
+   Keep the destination visible before the flight starts and until the tutorial ends. */
+#stage1.lesson-playing.s1-mobile:not(.s2-active):not(.lesson-collection-step) #s1-meters {
+    visibility: hidden;
+}
+#stage1.lesson-playing.s1-mobile.lesson-collection-step .s1-collection {
+    top: auto !important;
+    bottom: calc(9% + 82px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 62% !important;
+    height: 42px !important;
+    padding: 4px 8px !important;
+}
+#stage1.lesson-playing.s1-mobile.lesson-collection-step .s1-count {
+    top: auto !important;
+    bottom: calc(9% + 58px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 74% !important;
+    height: 21px !important;
+    font-size: 12px !important;
+}
+/* Mobile question/feedback frame: safe space is based on the actual frame height,
+   not the viewport width. The illustration's badge and lower rim stay clear. */
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:not(.s1-pause-dialog) {
+    --feedback-height: min(calc(844 * var(--u) - 70px), max(340px,calc(560 * var(--u))));
+    width: 96% !important;
+    height: var(--feedback-height) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: calc(var(--feedback-height) * .27) max(23px,10%) calc(var(--feedback-height) * .12) !important;
+    gap: 7px !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:not(.s1-pause-dialog) #s1-dialog-title {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:not(.s1-pause-dialog) #s1-dialog-detail {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog.s1-feedback #s1-dialog-content {
+    min-height: 0 !important;
+    gap: 3px !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog.s1-feedback .s1-feedback-food {
+    height: clamp(39px,calc(75 * var(--u)),75px) !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog[data-type="choice"] #s1-dialog-content {
+    gap: 6px !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog[data-type="choice"] .s1-choice {
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    max-width: 50% !important;
+}
+/* Stage 1: reserve space beneath the illustrated badge, including desktop feedback. | מרווח מתחת לתג החלונית בשלב 1 */
+#stage1:not(.s2-active):not(.s1-mobile) #s1-dialog:not(.s1-pause-dialog) {
+    padding: calc(160 * var(--u)) calc(95 * var(--u)) calc(55 * var(--u)) !important;
+    min-height: calc(450 * var(--u)) !important;
+    gap: clamp(6px,calc(10 * var(--u)),10px) !important;
+    justify-content: flex-start !important;
+}
+#stage1:not(.s2-active) #s1-dialog:not(.s1-pause-dialog) #s1-dialog-title {
+    position: static !important;
+    margin: 0 !important;
+    width: 100% !important;
+    line-height: 1.2 !important;
+    overflow-wrap: break-word;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:not(.s1-pause-dialog) {
+    justify-content: center !important;
+    padding-top: calc(var(--feedback-height) * .30) !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog.s1-feedback #s1-dialog-title {
+    font-size: clamp(17px,calc(21 * var(--u)),21px) !important;
+}
+/* Stage 3 pause uses the same content-sized panel as stages 1 and 2.
+   A fixed element with inset:0 and height:auto otherwise stretches vertically. */
+#s3 #s3-dialog.s3-pause-style[open] {
+    height: max-content !important;
+    min-height: 0 !important;
+    max-height: calc(var(--game-viewport-height,100dvh) - 24px) !important;
+    width: min(51.07vw,calc(830 * var(--u)),650px) !important;
+    overflow: visible;
+}
+#s3.s3-mobile #s3-dialog.s3-pause-style[open] {
+    width: min(94vw,calc(370 * var(--u))) !important;
+}
+/* Victory: compact golden panel with its crest overlapping the top rim.
+   The trophy and rays are decorative; all readable content stays in normal flow. */
+#s3 #s3-finish[open], #s3.s3-mobile #s3-finish[open] {
+    width: min(88%,370px,calc(var(--game-viewport-height,100dvh) * .57)) !important;
+    height: max-content !important;
+    max-height: none !important;
+    overflow: visible;
+}
+#s3 #s3-finish .s3-prize, #s3.s3-mobile #s3-finish .s3-prize {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+    align-items: center !important;
+    justify-items: center;
+    align-content: stretch;
+    aspect-ratio: 552 / 730 !important;
+    padding: 33% 11% 16% !important;
+    gap: clamp(4px,calc(7 * var(--u)),7px) !important;
+    overflow: visible !important;
+}
+#s3 #s3-finish .victory-crest {
+    position: absolute;
+    top: 9%;
+    left: 0;
+    width: 100%;
+    height: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+#s3 #s3-finish .victory-glow {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 94%;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%,-81%);
+    opacity: .96;
+}
+#s3 #s3-finish .victory-crest .victory-trophy {
+    position: absolute !important;
+    inset: auto !important;
+    top: 0 !important;
+    left: 50% !important;
+    width: 40% !important;
+    height: auto !important;
+    transform: translate(-50%,-50%) !important;
+    object-fit: contain;
+    z-index: 2;
+    filter: drop-shadow(0 3px 5px #76450038);
+}
+#s3 #s3-finish #s3-finish-title {
+    width: 100%!important;
+    font-size: clamp(19px,calc(31 * var(--u)),30px)!important;
+    text-align: center;
+    font-size: clamp(17px,calc(26 * var(--u)),23px) !important;
+    line-height: 1.18 !important;
+    color: #48235D;
+}
+#s3 #s3-finish #victory-copy {
+    width: 100%!important;
+    font-size: clamp(16px,calc(22 * var(--u)),22px)!important;
+    font-size: clamp(14px,calc(18 * var(--u)),17px) !important;
+    line-height: 1.22 !important;
+}
+#s3 #s3-finish .s3-prize .s3-lunch {
+    width: 57% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    object-fit: contain;
+}
+#s3 #s3-finish #s3-replay-button, #s3.s3-mobile #s3-finish #s3-replay-button {
+    width: max-content !important;
+    height: auto !important;
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 0 4px !important;
+    gap: 2px !important;
+    font-size: clamp(14px,calc(18 * var(--u)),17px) !important;
+    align-self: center;
+    justify-content: center;
+}
+#s3 #s3-finish #s3-replay-button img, #s3.s3-mobile #s3-finish #s3-replay-button img {
+    width: clamp(44px,calc(68 * var(--u)),68px) !important;
+    height: auto !important;
+}
+#s3 #s3-finish #s3-replay-button span {
+    line-height: 1.25 !important;
+    white-space: nowrap;
+}
+#s3 #s3-finish #s3-finish-button {
+    min-width: 44px;
+    min-height: 44px;
+    position: absolute!important;
+    right: auto!important;
+    bottom: auto!important;
+    width: 44px!important;
+    height: 44px!important;
+    transform: translate(-50%,-50%)!important;
+    top: 10.5% !important;
+    left: 13.5% !important;
+    z-index: 5 !important;
+}
+#s3.s3-mobile #s3-finish #s3-finish-title {
+    font-size: clamp(17px,5vw,22px)!important;
+    font-size: clamp(16px,calc(21 * var(--u)),21px) !important;
+}
+#s3.s3-mobile #s3-finish #victory-copy {
+    font-size: clamp(14px,4.1vw,17px)!important;
+    font-size: clamp(14px,calc(16 * var(--u)),16px) !important;
+}
+@media (max-height: 480px) and (orientation: landscape) {
+    #s3 #s3-finish[open], #s3.s3-mobile #s3-finish[open] {
+        width: min(88%,calc(var(--game-viewport-height,100dvh) * .59)) !important;
+    }
+    #s3 #s3-finish .s3-prize, #s3.s3-mobile #s3-finish .s3-prize {
+        padding: 33% 10% 16% !important;
+        gap: 3px !important;
+    }
+    #s3 #s3-finish .victory-glow {
+        width: 72%;
+    }
+    #stage1:not(.s2-active):not(.s1-mobile) #s1-dialog:not(.s1-pause-dialog) {
+        padding-top: calc(200 * var(--u)) !important;
+        padding-bottom: max(20px,calc(55 * var(--u))) !important;
+    }
+    #s3.s3-packed:not(.s3-ending):not(.lesson-playing) #s3-caption.s3-review-caption {
+        display: none;
+    }
+}
+
+/* The completion caption is informational and must not cover the reopen button. | כיתוב סיום שאינו חוסם פתיחה מחדש */
+#s3.s3-packed:not(.s3-ending) #s3-caption.s3-review-caption {
+    pointer-events: none;
+}
+
+/* Responsive QA refinements v40 | התאמות רספונסיביות */
+@media (max-width: 500px) and (max-height: 720px) and (orientation: portrait) {
+    #stage1.s1-mobile #s1-step-count {
+        font-size: max(13px, calc(15 * var(--u)));
+    }
+    #stage1.s1-mobile .s1-count {
+        font-size: max(12px, calc(14 * var(--u)));
+    }
+    #s3.s3-mobile .s3-name,
+    #s3.s3-mobile #s3-meal {
+        font-size: max(13px, calc(16 * var(--s3-u)));
+    }
+}
+
+/* Keep the Stage 3 keyboard tooltip below the progress indicator. | רמז מקלדת מתחת למד ההתקדמות בשלב 3 */
+#s3.s3-mobile .s1-hud .s1-control:focus-visible::before {
+    top: calc(100% + 52px);
+    max-width: 150px;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Compact phone landscape uses the full available width; tablets keep their existing layout. | ניצול רוחב המסך בטלפון אופקי */
+@media (orientation: landscape) and (min-width: 568px) and (max-width: 1000px) and (max-height: 500px) {
+    #stage1.s1-landscape,
+    #s3.s3-landscape {
+        margin: 0 auto;
+        border-radius: 12px;
+    }
+    #stage1.s1-landscape .s1-hud,
+    #s3.s3-landscape .s1-hud {
+        gap: max(5px, calc(10 * var(--u)));
+    }
+    #stage1.s1-landscape .s1-control,
+    #s3.s3-landscape .s1-control {
+        min-width: 42px;
+        min-height: 42px;
+    }
+
+/* Landscape header layout: reserve separate lanes for progress, task, target and controls. | חלוקת הכותרת והשליטה במצב אופקי */
+    #stage1.s1-landscape:not(.s2-active) .permanent-task,
+    #s3.s3-landscape .permanent-task {
+        top: 1.5% !important;
+        left: 31% !important;
+        width: 43% !important;
+        max-width: 43% !important;
+        min-height: 42px;
+        transform: none !important;
+        padding: 3px 8px !important;
+        font-size: clamp(13px, calc(20 * var(--u)), 16px);
+    }
+    #stage1.s1-landscape.s2-active .permanent-task {
+        top: 12.7% !important;
+        left: 31% !important;
+        width: 43% !important;
+        max-width: 43% !important;
+        min-height: 32px;
+        transform: none !important;
+        padding: 2px 6px !important;
+        font-size: clamp(12px, calc(18 * var(--u)), 15px);
+    }
+    #stage1.s1-landscape.s2-active #s2-plan {
+        top: 1% !important;
+        left: 41.2% !important;
+        width: 18% !important;
+        height: 35px !important;
+        transform: none !important;
+    }
+    #stage1.s1-landscape .s1-hud .s1-control:focus-visible::before,
+    #s3.s3-landscape .s1-hud .s1-control:focus-visible::before {
+        opacity: 0 !important;
+    }
+}
+
+/* =========================================================
+   V44 - Responsive popup layout
+   Keep dialog panels inside the scaled game canvas while
+   preserving modal controls at their original HUD positions.
+   ========================================================= */
+
+/* Stage 1 and Stage 2 share an in-canvas feedback overlay. | חלונית משוב משותפת לשלבים 1 ו-2 */
+#stage1.s1-mobile #s1-dialog {
+    width: min(92%, calc(360 * var(--u))) !important;
+    max-width: calc(360 * var(--u)) !important;
+    max-height: calc(780 * var(--u)) !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+#stage1.s1-mobile #s1-dialog::-webkit-scrollbar {
+    display: none;
+}
+
+#stage1.s1-mobile #s1-dialog:not(.s1-pause-dialog) {
+    padding: calc(74 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)) !important;
+    gap: calc(8 * var(--u)) !important;
+}
+
+#stage1.s1-mobile #s1-dialog.s1-pause-dialog {
+    padding: calc(43 * var(--u)) calc(12 * var(--u)) calc(20 * var(--u)) !important;
+}
+
+/* Stage 3: use auto margins to center the native dialog.
+   Do not use transform here: modal HUD controls are fixed to the
+   original viewport coordinates and must not inherit a transform. */
+#s3 #s3-dialog[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(var(--game-viewport-height, 100dvh) - 24px) !important;
+}
+
+/* Feedback frame uses its natural desktop proportions. | יחס מסגרת המשוב במחשב */
+#s3 #s3-dialog[data-kind="feedback"][open] {
+    width: min(51vw, calc(830 * var(--u)), 650px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 581 / 364 !important;
+    padding: calc(115 * var(--u)) calc(95 * var(--u)) calc(55 * var(--u)) !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+#s3 #s3-dialog[data-kind="feedback"][open]::-webkit-scrollbar {
+    display: none;
+}
+
+/* Pause and restart dialogs also stay centered without shifting
+   their cloned keyboard/screen-reader controls. */
+#s3 #s3-dialog.s3-pause-style[open] {
+    max-height: calc(780 * var(--u)) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+/* Responsive mobile proportions are calculated from the actual
+   scaled 390 x 844 game canvas, not from the browser viewport. */
+@media (max-width: 767px) {
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"][open] {
+        width: min(90vw, calc(350 * var(--u))) !important;
+        max-width: calc(350 * var(--u)) !important;
+        max-height: calc(780 * var(--u)) !important;
+        aspect-ratio: 1.2 !important;
+        padding: calc(82 * var(--u)) calc(42 * var(--u)) calc(25 * var(--u)) !important;
+        gap: calc(7 * var(--u)) !important;
+    }
+
+    #s3.s3-mobile #s3-dialog.s3-pause-style[open] {
+        width: min(90vw, calc(350 * var(--u))) !important;
+        max-width: calc(350 * var(--u)) !important;
+        max-height: calc(780 * var(--u)) !important;
+        padding: calc(43 * var(--u)) calc(12 * var(--u)) calc(20 * var(--u)) !important;
+    }
+
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-title {
+        font-size: clamp(16px, calc(23 * var(--u)), 23px);
+        line-height: 1.16;
+    }
+
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-text {
+        font-size: clamp(14px, calc(18 * var(--u)), 18px);
+        line-height: 1.22;
+    }
+
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-actions button {
+        min-height: 44px;
+        min-width: 96px;
+        font-size: clamp(14px, calc(16 * var(--u)), 16px);
+    }
+
+    #s3.s3-mobile #s3-dialog #s3-close {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        top: 3%;
+        left: 3%;
+    }
+}
+
+/* Extra-small phones: keep the text and action button inside the frame. | שמירה על טקסט וכפתור במסכים קטנים במיוחד */
+@media (max-width: 360px) {
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"][open] {
+        padding: calc(76 * var(--u)) calc(34 * var(--u)) calc(22 * var(--u)) !important;
+        gap: calc(5 * var(--u)) !important;
+    }
+
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"] #s3-dialog-actions button {
+        min-width: 88px;
+        padding-inline: 10px;
+    }
+}
+
+/* =========================================================
+   V45 - Final popup proportions
+   Stage 1/2 feedback frames keep the original 4:3 artwork ratio
+   on desktop. Stage 3 keeps its approved sizing; only its mobile
+   close control is moved fully onto the frame.
+   ========================================================= */
+
+/* The overlay is the sizing reference, not the browser viewport. | חישוב גודל ביחס לשכבת החלונית */
+
+/* Desktop Stage 1/2 dialogs: size from both canvas dimensions so
+   the 4:3 frame cannot become too wide for a short desktop window. */
+@media (min-width: 768px) {
+    #stage1:not(.s1-mobile) #s1-dialog:not(.s1-pause-dialog) {
+        width: min(52.33cqw, calc(88cqh * 4 / 3), 740px) !important;
+        max-width: min(92cqw, 740px) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: 88cqh !important;
+        aspect-ratio: 4 / 3 !important;
+        box-sizing: border-box !important;
+        background-size: 100% 100% !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+
+    #stage1:not(.s1-mobile) #s1-dialog:not(.s1-pause-dialog)::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Stage 3 feedback keeps the approved panel dimensions.
+   Reset the inherited half-button translation that pushed the X
+   outside the frame on phones. */
+@media (max-width: 767px) {
+    #s3.s3-mobile #s3-dialog[data-kind="feedback"][open] #s3-close {
+        left: 3% !important;
+        top: 3% !important;
+        transform: none !important;
+    }
+}
+
+/* Selected items can be removed by clicking the item or its close button. | הסרת פריט נבחר בלחיצה עליו או על כפתור הסגירה */
+
+/* Portrait HUD: separate controls, stage navigation, instructions and progress.
+   Keep the playing area and all desktop geometry unchanged. */
+:is(#stage1.s1-mobile,#s3.s3-mobile) { --v27-hud-width: 173px; --v27-top:4px; --v27-meter-y:51px; --v27-info-y:110px; }
+#stage1.s1-mobile #s1-hud, #s3.s3-mobile #s3-controls {
+    top:4px!important; left:50%!important; right:auto!important;
+    transform:translateX(-50%)!important; width:188px!important;
+    max-width:96%!important; justify-content:center!important; gap:3px!important;
+}
+#stage1.s1-mobile #s1-hud .s1-control, #s3.s3-mobile #s3-controls .s1-control {
+    flex:0 0 44px!important; width:44px!important; height:44px!important;
+    min-width:44px!important; min-height:44px!important;
+}
+:is(#stage1.s1-mobile,#s3.s3-mobile) .game-stage-meter {
+    top:51px!important; height:25px!important;
+}
+#stage1.s1-mobile:not(.lesson-playing):not(.s2-active) .permanent-task,
+#stage1.s1-mobile.s2-active:not(.lesson-playing) .permanent-task,
+#s3.s3-mobile:not(.lesson-playing):not(.s3-ending) .permanent-task {
+    top:79px!important; left:4%!important; right:4%!important;
+    width:92%!important; max-width:none!important; transform:none!important;
+    height:auto!important; min-height:28px!important; padding:3px 6px!important;
+    font-size:14px!important; line-height:1.2!important; overflow-wrap:normal!important;
+}
+#stage1.s1-mobile:not(.lesson-playing):not(.s2-active) .s1-collection {
+    top:110px!important; left:4%!important; right:auto!important;
+    width:39%!important; height:27px!important; transform:none!important;
+}
+#stage1.s1-mobile:not(.lesson-playing):not(.s2-active) .s1-count {
+    top:110px!important; left:auto!important; right:4%!important;
+    width:50%!important; min-width:0!important; max-width:none!important;
+    height:27px!important; transform:none!important; padding:2px 4px!important;
+    display:flex; justify-content:center; align-items:center;
+    white-space:normal!important; font-size:12px!important; line-height:1.15!important;
+}
+/* Keep the existing opening, tutorial and final-state visibility rules. | שמירה על מצבי הפתיחה, ההדרכה והסיום */
+#stage1.s1-opening-active .permanent-task, #stage1.lesson-playing .permanent-task,
+#s3.lesson-playing .permanent-task, #s3.s3-ending .permanent-task {display:none!important;}
+/* The mobile icon's accessible name and focus outline remain; no tooltip over another control. | שם נגיש וסימון מיקוד של כפתורי מובייל */
+#stage1.s1-mobile #s1-hud .s1-control::before,
+#s3.s3-mobile #s3-controls .s1-control::before {display:none!important;opacity:0!important;}
+@media (max-width:300px) {
+ #stage1.s1-mobile:not(.lesson-playing):not(.s2-active) .s1-collection,
+ #stage1.s1-mobile:not(.lesson-playing):not(.s2-active) .s1-count {top:108px!important;height:24px!important;}
+}
+
+/* Editing controls never remain visible during feedback or packing. | הסתרת כפתורי עריכה בזמן משוב ואריזה */
+#s3.s3-animated:not(.lesson-playing) .pack-remove {display:none!important;}
+#s3.s3-animated:not(.lesson-playing) .s3-slot[data-state="verified"] > img:first-child {visibility:visible;}
+#s3.s3-animated:not(.lesson-playing) .s3-slot[data-state="verified"] > .s3-mark,
+#s3.s3-animated:not(.lesson-playing) .s3-option[data-state="verified"] > .s3-mark {visibility:visible;}
+
+/* Neutral return action, distinct from the red incorrect-answer feedback. | כפתור חזרה ניטרלי שאינו משוב שגוי */
+#s3 .pack-remove {display:grid;place-items:center;}
+#s3 .pack-remove .pack-return-icon {display:grid;place-items:center;width:100%;height:100%;border:1.5px solid #26756c;border-radius:50%;background:#fff7df;color:#155e55;font:800 23px/1 Arial,sans-serif;pointer-events:none;box-shadow:0 1px 3px #382b1525;}
+#s3 .pack-remove:hover .pack-return-icon {background:#d9f0e6;}
+
+/* Review after closing the final popup: one message and a single action row. | מסך סיום אחרי סגירת החלונית */
+#s3.s3-reviewing:not(.s3-ending):not(.lesson-playing) #s3-caption {display:none!important;}
+#s3.s3-reviewing:not(.s3-ending):not(.lesson-playing) .permanent-task {
+    display:flex!important;
+}
+#s3 #s3-review-actions {
+    position:absolute; bottom:2%; left:50%; transform:translateX(-50%);
+    width:min(66%,460px); display:flex; justify-content:center; align-items:center;
+    gap:8px; z-index:9;
+}
+#s3.s3-reviewing:not(.s3-ending):not(.lesson-playing) #s3-review-actions #s3-check,
+#s3.s3-reviewing:not(.s3-ending):not(.lesson-playing) #site-continue-button {
+    position:static!important; inset:auto!important; transform:none!important;
+    width:auto!important; min-width:0!important; max-width:none!important;
+    height:auto!important; min-height:44px!important; flex:1 1 0;
+    margin:0!important; padding:5px 10px!important;
+    font-size:clamp(14px,calc(26 * var(--u)),22px)!important;
+    line-height:1.15!important; white-space:normal!important; border-radius:999px!important;
+}
+#s3.s3-reviewing:not(.s3-ending):not(.lesson-playing) #s3-review-actions #s3-check {
+    background:#0065e8; color:white;
+}
+#s3.s3-ending #s3-review-actions, #s3.lesson-playing #s3-review-actions {display:none!important;}
+#s3.s3-mobile #s3-review-actions {
+    left:3%; right:24%; bottom:2%; transform:none; width:auto; gap:5px;
+}
+#s3.s3-mobile.s3-reviewing:not(.s3-ending):not(.lesson-playing) #s3-review-actions #s3-check,
+#s3.s3-mobile.s3-reviewing:not(.s3-ending):not(.lesson-playing) #site-continue-button {
+    padding:4px 5px!important; font-size:14px!important;
+}
+#s3.s3-mobile.s3-reviewing:not(.s3-ending):not(.lesson-playing) .permanent-task {
+    top:79px!important; left:4%!important; right:4%!important; width:92%!important;
+    max-width:none!important; transform:none!important; display:flex!important;
+}
+
+/* Mobile only: stage 1 food dialogs, preserving the original badge and frame artwork.
+   Three vertical slices keep the top and bottom at their natural proportions.
+   Only the plain middle of the frame grows to accommodate the content. */
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:is([data-type="choice"],.s1-feedback):not(.s1-pause-dialog) {
+    --food-frame-width: min(96cqw, calc(375 * var(--u)));
+    --food-frame-top: calc(var(--food-frame-width) * .225);
+    --food-frame-bottom: calc(var(--food-frame-width) * .09);
+    width: var(--food-frame-width) !important;
+    max-width: 96% !important;
+    height: auto !important;
+    min-height: calc(var(--food-frame-width) * .75) !important;
+    max-height: calc(100cqh - 60px) !important;
+    aspect-ratio: auto !important;
+    padding: var(--food-frame-top) max(15px, calc(var(--food-frame-width) * .085)) var(--food-frame-bottom) !important;
+    gap: 6px !important;
+    justify-content: center !important;
+    background: none !important;
+    border: 0 solid transparent !important;
+    border-image-source: var(--food-frame-art) !important;
+    border-image-slice: 30% 0 12% 0 fill !important;
+    border-image-width: var(--food-frame-top) 0 var(--food-frame-bottom) 0 !important;
+    border-image-repeat: stretch !important;
+    overflow-y: auto !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:is([data-type="choice"],.s1-feedback):not(.s1-pause-dialog) .s1-dialog-icon {
+    top: calc(var(--food-frame-width) * .058) !important;
+    width: calc(var(--food-frame-width) * .13) !important;
+    height: calc(var(--food-frame-width) * .11) !important;
+    background-size: contain !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog:is([data-type="choice"],.s1-feedback):not(.s1-pause-dialog) #s1-close {
+    top: calc(var(--food-frame-width) * .095) !important;
+    left: 3% !important;
+    width: 44px !important;
+    height: 44px !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog[data-type="choice"] .s1-choice {
+    min-height: 0 !important;
+    padding: 5px !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog[data-type="choice"] .s1-choice img {
+    height: clamp(38px,calc(75 * var(--u)),75px) !important;
+    height: clamp(34px,calc(64 * var(--u)),64px) !important;
+    object-fit: contain !important;
+}
+#stage1.s1-mobile:not(.s2-active) #s1-dialog.s1-feedback .s1-feedback-food {
+    height: clamp(36px,calc(65 * var(--u)),65px) !important;
+    object-fit: contain !important;
+}
+/* Stage 2 tutorial only: the quantity card and the three visible HUD buttons
+   get separate horizontal lanes. The normal playing HUD is unchanged. */
+#stage1.s1-mobile.s2-active.lesson-playing #s1-hud {
+    top: 4px !important;
+    right: 5px !important;
+    left: auto !important;
+    width: 138px !important;
+    transform: none !important;
+    gap: 3px !important;
+}
+#stage1.s1-mobile.s2-active.lesson-playing #s1-hud #s1-info {
+    display: none !important;
+}
+#stage1.s1-mobile.s2-active.lesson-playing #stage2 #s2-plan {
+    top: 6px !important;
+    left: 5px !important;
+    right: auto !important;
+    width: min(145px, calc(100% - 158px)) !important;
+    max-width: none !important;
+    transform: none !important;
+}
+
+#stage1.s1-mobile:not(.s2-active) #s1-dialog[data-type="choice"] { --food-frame-art: url("../../images/game-stage1-s1-dialog.webp"); }
+
+#stage1.s1-mobile:not(.s2-active) #s1-dialog.s1-feedback[data-result="correct-flat"] { --food-frame-art: url("../../images/game-stage1-s1-feedback-data-result-correct-flat.webp"); }
+
+#stage1.s1-mobile:not(.s2-active) #s1-dialog.s1-feedback[data-result="incorrect-flat"] { --food-frame-art: url("../../images/game-stage1-s1-feedback-data-result-incorrect-flat.webp"); }
+
+/* Honor the reduced motion setting from the learning page. | כיבוד הגדרת הפחתת תנועה של האתר */
+body.motion-paused *, body.motion-paused *::before, body.motion-paused *::after {
+    animation: none !important;
+    transition: none !important;
+}

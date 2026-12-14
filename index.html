@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="author" content="רותם דורי ואלסיד מורנו"/>
+<meta content="לומדים לתכנן ארוחת עשר עם פחות בזבוז מזון ואריזות" name="description"/>
+<title>אורזים חכם | ארוחת עשר עם פחות בזבוז</title>
+<link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+<link href="images/site-favicon.png" rel="icon" type="image/png"/>
+
+
+</head>
+<body class="game-locked">
+<div id="game-entry-shade" aria-hidden="true" hidden></div>
+<div id="quiz-entry-shade" hidden aria-hidden="true"><div class="quiz-entry-content"><img alt="" src="images/site-illustration-6.webp" width="200" height="200"/><p>עוברים לאתגר הסיום...</p></div></div>
+<a class="skip-link" href="#intro-title">דילוג לתוכן הלמידה</a>
+<!-- Main navigation and learning progress | ניווט ראשי והתקדמות בלמידה -->
+<nav aria-label="ניווט והתקדמות בלומדה" class="main-nav journey-nav">
+<a aria-current="location" class="journey-link active" href="#start"><span class="journey-disc"><img alt="" height="144" src="images/site-illustration-7.webp" width="144"/></span><span class="journey-name">פתיח</span><span aria-hidden="true" class="journey-here">כאן</span></a>
+<a class="journey-link" href="#roadmap"><span class="journey-disc"><img alt="" height="144" src="images/site-illustration-8.webp" width="144"/></span><span class="journey-name">צעדים</span><span aria-hidden="true" class="journey-here">כאן</span></a>
+<a class="journey-link" href="#game-invite"><span class="journey-disc"><img alt="" height="144" src="images/site-illustration-9.webp" width="144"/></span><span class="journey-name">משחק</span><span aria-hidden="true" class="journey-here">כאן</span></a>
+<a class="journey-link" id="quiz-nav-link" href="#game-unlock-notice" aria-label="טופס – נעול עד להשלמת המשחק"><span class="journey-disc"><img alt="" height="144" src="images/site-illustration-10.webp" width="144"/></span><span class="journey-name">טופס</span><span aria-hidden="true" class="journey-here">כאן</span></a>
+</nav>
+<!-- Opening screen and background video | מסך פתיחה וסרטון רקע -->
+<header class="hero" id="start">
+<img alt="אורזים חכם" class="hero-logo" src="images/site-hero-logo.png"/>
+<img alt="" class="hero-decoration hero-clouds hero-clouds-left" src="images/site-hero-decoration.png"/>
+<img alt="" class="hero-decoration hero-clouds hero-clouds-right" src="images/site-hero-decoration-2.png"/>
+<div aria-hidden="true" class="hero-landscape"></div>
+<img alt="" class="hero-decoration hero-butterfly" src="images/site-hero-decoration-3.png"/>
+
+<img alt="" class="hero-decoration hero-foreground" src="images/site-hero-decoration-4.png"/>
+<img alt="" aria-hidden="true" class="hero-character-poster" id="hero-character-poster" src="images/site-hero-character-poster.png"/>
+<video aria-hidden="true" class="hero-background-video" id="hero-background-video" loop="" muted="" playsinline="" preload="metadata" src="videos/site-hero-background-video.webm" tabindex="-1"></video>
+
+<div class="hero-content">
+<h1 id="intro-title" tabindex="-1">איזה כיף שהגעת!</h1>
+<p>בכל יום נזרקות לפח ארוחות עשר רבות וגם שקיות ניילון בכמויות גדולות.</p>
+<p>זריקת אוכל ואריזות חד־פעמיות<br/> לא רק גורמת לבזבוז, אלא גם פוגעת בטבע ובבעלי החיים.</p>
+<a class="start-button glossy-image-button" href="#lesson-intro" aria-label="מתחילים!"><img class="glossy-button-art" src="images/site-glossy-button-art.webp" alt="" width="1086" height="362" decoding="sync" fetchpriority="high" draggable="false"><span class="visually-hidden">מתחילים!</span></a>
+</div>
+</header>
+<script src="js/hero-video.js"></script>
+<main class="container-fluid p-0">
+<!-- Learning overview | סקירת שלושת צעדי הלמידה -->
+<div class="steps-overview" id="steps">
+<section aria-labelledby="overview-title" class="lesson-intro" id="lesson-intro">
+<img alt="" class="lesson-decoration lesson-sandwich" src="images/site-lesson-decoration.png"/>
+<img alt="" class="lesson-decoration lesson-leaves" src="images/site-lesson-decoration-2.png"/>
+<div class="overview-heading">
+<h2 id="overview-title">היום נלמד איך לשמור על הסביבה!</h2>
+<p>ונגלה 3 צעדים פשוטים להכנת ארוחה טעימה ומזינה.</p>
+</div>
+<div class="lesson-video">
+<button class="lesson-play-trigger" id="lesson-play-trigger" type="button" aria-controls="lesson-media" aria-expanded="false"><span class="lesson-box-art" aria-hidden="true"><img class="lesson-frame lesson-frame-0" alt="" src="images/site-lesson-frame.png" loading="eager"/><img class="lesson-frame lesson-frame-1" alt="" src="images/site-lesson-frame-2.png" loading="eager"/><img class="lesson-frame lesson-frame-2" alt="" src="images/site-lesson-frame-3.png" loading="eager"/></span><span class="lesson-box-caption">לחצו על הקופסה לצפייה בסרטון</span></button>
+<div id="lesson-media" hidden><div class="lesson-player-shell" id="lesson-player-shell"><video aria-label="סרטון הסבר על שלושת הצעדים להכנת ארוחת עשר" controls="" id="smart-bite-video" tabindex="0" playsinline="" preload="metadata">
+<source src="videos/site-lesson-video.mp4" type="video/mp4"/>
+<track default="" kind="captions" label="עברית" src="captions/site-lesson-captions.vtt" srclang="he"/>
+                הדפדפן אינו תומך בנגן וידאו.
+            </video>
+<div id="lesson-controls" class="lesson-controls" role="group" aria-label="פקדי הסרטון" hidden>
+  <div class="lesson-controls-row">
+    <button type="button" id="lesson-toggle" aria-label="הפעלת הסרטון">▶</button>
+    <span id="lesson-time" dir="ltr">0:00 / 0:00</span>
+    <input type="range" id="lesson-seek" min="0" max="0" step="0.1" value="0" aria-label="מיקום בסרטון" disabled>
+    <span class="lesson-controls-spacer"></span>
+    <button type="button" id="lesson-mute" aria-label="השתקת הסרטון" aria-pressed="false">♫</button>
+    <input type="range" id="lesson-volume" min="0" max="1" step="0.05" value="1" aria-label="עוצמת שמע">
+    <button type="button" id="lesson-captions" aria-label="כתוביות" aria-pressed="true">CC</button>
+    <select id="lesson-speed" aria-label="מהירות ניגון"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <button type="button" id="lesson-fullscreen" aria-label="מסך מלא">⛶</button>
+  </div>
+</div>
+</div></div>
+<details id="lesson-transcript" hidden>
+<summary>תמלול הסרטון</summary>
+<p>איך מכינים ארוחת עשר טעימה ומבזבזים פחות? בואו נכיר שלושה צעדים פשוטים!</p>
+<p>צעד ראשון - בודקים מה יש בבית. כמו נחמן, נבדוק אילו מאכלים כבר יש במקרר.</p>
+<p>רוני מצאה לחם בארון. אין צורך לקנות לחם חדש!</p>
+<p>דניאל בוחר תפוח שכבר יש בבית. כדאי להשתמש בפירות לפני שהם מתקלקלים.</p>
+<p>צעד שני - בוחרים כמות מתאימה. כמו ליאן, ניקח רק את מה שנאכל.</p>
+<p>צעד שלישי - בוחרים אריזה רב-פעמית. נחמן בוחר תיק אוכל במקום שקית שנזרקת לפח.</p>
+<p>רוני אורזת בקופסה רב-פעמית, שאפשר להשתמש בה שוב ושוב וכך לצמצם פסולת.</p>
+<p>אז זכרו! בודקים מה יש, בוחרים כמות מתאימה ואורזים באריזה רב-פעמית. עכשיו תורכם לשחק!</p>
+</details>
+</div>
+</section>
+<section aria-labelledby="roadmap-title" class="roadmap" id="roadmap">
+<div class="roadmap-heading">
+<h2 id="roadmap-title">אז איך אורזים חכם?</h2>
+<p>3 צעדים פשוטים שנעשה יחד!</p>
+</div>
+<div class="overview-grid">
+<article class="overview-step overview-one">
+<div class="roadmap-icon">
+<img alt="" class="img-fluid" src="images/site-img-fluid.png"/>
+<span aria-hidden="true">צעד 1</span>
+</div>
+<h3>בודקים בבית</h3>
+</article>
+<article class="overview-step overview-two">
+<div class="roadmap-icon">
+<img alt="" class="img-fluid" src="images/site-lesson-decoration.png"/>
+<span aria-hidden="true">צעד 2</span>
+</div>
+<h3>בוחרים כמות</h3>
+</article>
+<article class="overview-step overview-three">
+<div class="roadmap-icon">
+<img alt="" class="img-fluid" src="images/site-img-fluid-2.png"/>
+<span aria-hidden="true">צעד 3</span>
+</div>
+<h3>אורזים חכם</h3>
+</article>
+</div>
+<img alt="" class="roadmap-leaves" src="images/site-lesson-decoration-2.png"/>
+<a class="primary-button teal-action" href="#step-home" data-teal-shape="b">ממשיכים ללמוד</a>
+</section>
+</div>
+<!-- Step 1 | צעד 1: בדיקה מה יש בבית -->
+<section aria-labelledby="step-home-title" class="learning-step first-step" id="step-home">
+<div aria-hidden="true" class="section-wave"></div>
+<div class="detail-layout">
+<div class="step-topline">
+<span class="chapter-position">צעד 1 מתוך 3</span>
+<div aria-hidden="true" class="step-dots"><span class="current">צעד 1</span><span>צעד 2</span><span>צעד 3</span></div>
+</div>
+<div class="detail-copy">
+<h2 id="step-home-title">מה כבר יש בבית?</h2>
+<p>לפני הכנת ארוחת העשר, כדאי לבדוק מה כבר יש במקרר, בארון ובקערת הפירות.</p>
+<div class="sticky-note">
+<h3>למה זה חשוב?</h3>
+<p>כדי להשתמש באוכל שכבר יש בבית לפני שהוא מתקלקל.</p>
+</div>
+</div>
+<div class="detail-visual step-art">
+<img alt="ליאן בודקת אילו מאכלים יש בבית" class="art-image" src="images/site-art-image.webp"/>
+<svg class="detail-accent" viewBox="0 0 620 620" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M359 253 L366 240 M372 260 L384 252 M378 274 L388 272" fill="none" stroke="#FFF4A6" stroke-width="5" stroke-linecap="round"/><path d="M359 253 L366 240 M372 260 L384 252 M378 274 L388 272" fill="none" stroke="#FFFDF0" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+</div>
+</section>
+<!-- Step 2 | צעד 2: תכנון כמות האוכל -->
+<section aria-labelledby="step-two-title" class="learning-step second-step" id="step-two">
+<div aria-hidden="true" class="section-wave"></div>
+<svg class="step-arrow" aria-hidden="true" focusable="false" viewBox="0 0 100 320" xmlns="http://www.w3.org/2000/svg">
+<path d="M 47 8 C 44 28 59 46 62 66 S 65 109 38 118 C 8 128 9 87 34 92 C 67 99 55 143 42 170 S 30 213 42 239 Q 53 269 72 304" fill="none" stroke="#56812f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" opacity=".86"/>
+<g fill="none" stroke="#56812f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M 52 55 L 62 66 L 68 53"/><path d="M 35 156 L 42 170 L 56 165"/><path d="M 30 230 L 42 239 L 46 225"/><path d="M 58 300 L 72 304 L 71 289"/></g>
+</svg>
+<div class="detail-layout">
+<div class="step-topline">
+<span class="chapter-position">צעד 2 מתוך 3</span>
+<div aria-hidden="true" class="step-dots"><span>צעד 1</span><span class="current">צעד 2</span><span>צעד 3</span></div>
+</div>
+<div class="detail-copy">
+<h2 id="step-two-title">כמה אוכל כדאי לקחת?</h2>
+<p>כדאי לחשוב כמה אוכל נצליח לאכול בארוחה ולקחת כמות מתאימה.</p>
+<div class="sticky-note">
+<h3>למה זה חשוב?</h3>
+<p>כדי שפחות אוכל יישאר וייזרק לפח.</p>
+</div>
+</div>
+<div class="detail-visual step-art step-art-two">
+<img alt="דניאל מתכנן כמה אוכל לקחת לארוחה" class="art-image" src="images/site-art-image-2.webp"/>
+<svg class="thought-reveal" viewBox="0 0 620 620" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="thought-veil-color" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#f0fbfc"/><stop offset="1" stop-color="#e3f5f7"/></linearGradient></defs>
+<path d="M345 179 Q354 174 378 172 L394 142 Q405 123 425 126 L489 144 Q511 151 510 176 L495 210 L489 236 Q480 259 463 274 Q449 280 433 275 L370 258 Q345 252 340 234 L339 210 Q336 190 345 179Z" fill="url(#thought-veil-color)"/>
+</svg>
+</div>
+</div>
+</section>
+<!-- Step 3 | צעד 3: בחירת אריזה רב פעמית -->
+<section aria-labelledby="step-three-title" class="learning-step third-step" id="step-three">
+<div aria-hidden="true" class="section-wave"></div>
+<svg class="step-arrow" aria-hidden="true" focusable="false" viewBox="0 0 100 320" xmlns="http://www.w3.org/2000/svg">
+<path d="M 47 8 C 44 28 59 46 62 66 S 65 109 38 118 C 8 128 9 87 34 92 C 67 99 55 143 42 170 S 30 213 42 239 Q 53 269 72 304" fill="none" stroke="#56812f" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" opacity=".86"/>
+<g fill="none" stroke="#56812f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M 52 55 L 62 66 L 68 53"/><path d="M 35 156 L 42 170 L 56 165"/><path d="M 30 230 L 42 239 L 46 225"/><path d="M 58 300 L 72 304 L 71 289"/></g>
+</svg>
+<div class="detail-layout">
+<div class="step-topline">
+<span class="chapter-position">צעד 3 מתוך 3</span>
+<div aria-hidden="true" class="step-dots"><span>צעד 1</span><span>צעד 2</span><span class="current">צעד 3</span></div>
+</div>
+<div class="detail-copy">
+<h2 id="step-three-title">במה כדאי לארוז?</h2>
+<p>כדאי לבחור קופסת אוכל ובקבוק לשימוש חוזר.</p>
+<div class="sticky-note">
+<h3>למה זה חשוב?</h3>
+<p>כדי לייצר פחות פסולת ולשמור על הסביבה.</p>
+</div>
+</div>
+<div class="detail-visual step-art step-art-three">
+<img alt="רוני אורזת את האוכל בקופסה רב־פעמית" class="art-image" src="images/site-art-image-3.webp"/>
+<svg class="detail-accent" viewBox="0 0 620 620" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M401 271 L407 278 M412 253 L416 266 M430 252 L427 266" fill="none" stroke="#FFF4A6" stroke-width="5" stroke-linecap="round"/><path d="M401 271 L407 278 M412 253 L416 266 M430 252 L427 266" fill="none" stroke="#FFFDF0" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+</div>
+</section>
+<!-- Transition from the three learning steps to Roni's interactive game | מעבר מהלמידה למשחק של רוני -->
+<section aria-labelledby="game-invite-title" class="game-invite" id="game-invite">
+<div aria-hidden="true" class="section-wave"></div>
+<div class="game-invite-inner">
+<div class="game-invite-copy">
+<h2 id="game-invite-title">עכשיו תורכם לשחק!</h2>
+<a class="game-invite-button teal-action" href="#game" data-teal-shape="c">יאללה, למשחק!</a>
+</div>
+</div>
+</section>
+<!-- The interactive Roni game | המשחק האינטראקטיבי של רוני -->
+<section aria-label="משחק" class="roni-section" id="game">
+<!-- Game frame and loading controls | מסגרת המשחק ובקרי הטעינה -->
+<div id="game-view" aria-label="תצוגת המשחק">
+<div class="game-view-toolbar"><button id="game-expand" type="button" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>מסך מלא</span></button></div>
+<div aria-label="אזור המשחק" class="roni-frame game-slot" id="game-slot" data-game-src="game/index.html">
+    <div id="game-placeholder"><span>מכינים את המשחק...</span></div>
+    <div id="game-loading" hidden>
+        <img alt="" src="images/site-illustration-6.webp" width="200" height="200"/>
+        <strong id="game-loading-status" role="status" aria-live="polite">מכינים את המשחק...</strong>
+        <div class="game-loading-track" aria-hidden="true"><div class="game-loading-fill"></div></div>
+        
+    </div>
+</div>
+</div>
+<div class="after-game-hint" id="game-unlock-notice" tabindex="-1">
+<div class="game-gate gate-new" id="game-gate-locked">
+<div class="gate-art"><img src="images/site-gate-illustration.webp" alt="" class="gate-illustration" width="555" height="500"></div>
+<div class="gate-copy">
+
+<h2>אתגר הסיום מחכה לכם!</h2>
+<p>סיימו את המשחק כדי לפתוח את האתגר המסכם.</p>
+<button class="gate-locked-label" type="button" disabled>האתגר עדיין נעול <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></button>
+</div></div>
+<div class="game-gate gate-new" id="game-gate-open" hidden>
+<div class="gate-art"><img src="images/site-gate-illustration-2.webp" alt="" class="gate-illustration" width="685" height="586"></div>
+<div class="gate-copy">
+<span class="gate-state gate-state-open">מצב פתוח <span aria-hidden="true">🔓</span></span>
+<h2>האתגר נפתח!</h2>
+<p>כל הכבוד! עכשיו אפשר לבדוק מה למדנו.</p>
+<a class="start-button teal-action" href="#quiz" data-teal-shape="d">לאתגר הסיום!</a>
+</div></div>
+<p id="gate-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+</div>
+</section>
+<!-- Final quiz | שאלון הערכה מסכם -->
+<section aria-labelledby="quiz-title" class="quiz-section" id="quiz">
+<div class="quiz-container">
+<div class="quiz-heading">
+<h2 id="quiz-title">אתגר הסיום!</h2>
+<p>4 שאלות קצרות, ונגלה כמה קל לצמצם בזבוז!</p>
+</div>
+<div class="quiz-layout">
+<div class="quiz-main">
+<!-- Quiz welcome screen | מסך כניסה לשאלון -->
+<div class="quiz-card quiz-welcome" id="quiz-welcome">
+<span class="quiz-number">✦</span>
+<h3>מה למדנו?</h3>
+<p>ארבע שאלות קצרות!</p>
+<div class="student-fields">
+<div class="form-field">
+<p class="learner-greeting" id="learner-greeting">איזה כיף שהגעת! 👋</p>
+</div>
+<div class="form-field">
+<label for="student-grade">באיזו כיתה?</label>
+<input aria-describedby="intro-error" id="student-grade" maxlength="10" placeholder="לדוגמה: ד׳1" required="" type="text"/>
+</div>
+</div>
+<p aria-live="polite" class="lms-notice" hidden="" id="lms-notice" role="status"></p>
+<p aria-live="polite" class="question-feedback" id="intro-error" role="status"></p>
+<button class="quiz-button teal-action" id="start-quiz" type="button" data-teal-shape="e">
+                            התחלת האתגר
+                        </button>
+</div>
+<!-- Shown only if Moodle cannot save a quiz attempt. | הודעה אם לא ניתן לשמור תשובה במודל -->
+<p class="lms-notice" hidden="" id="lms-interaction-notice" role="alert"></p>
+<!-- Question 1: single choice | שאלה 1: בחירה יחידה -->
+<section class="quiz-card question-panel" hidden="" id="question-1">
+<span class="quiz-number">01</span>
+<h3 tabindex="-1">איזה פרי כדאי לאכול קודם?</h3>
+<p>בקערה יש בננה בשלה ותפוח שיכול להישמר עוד כמה ימים.</p>
+<fieldset class="question-fieldset">
+<legend class="question-prompt">
+                                איזה פרי כדאי לאכול קודם?
+                            </legend>
+<label class="answer-option">
+<input id="q1a" name="q1" type="radio" value="a"/>
+<span>את התפוח.</span>
+</label>
+<label class="answer-option">
+<input id="q1b" name="q1" type="radio" value="b"/>
+<span>את הבננה.</span>
+</label>
+<label class="answer-option">
+<input id="q1c" name="q1" type="radio" value="c"/>
+<span>לקנות פרי חדש.</span>
+</label>
+</fieldset>
+<div aria-live="polite" class="question-feedback" id="feedback-1" role="status"></div>
+<div class="question-actions">
+<button class="quiz-button teal-action" id="check-1" type="button" data-teal-shape="a">
+                                בדיקת תשובה
+                            </button>
+<button class="quiz-button teal-action" hidden="" id="next-1" type="button" data-teal-shape="b">
+                                לשאלה הבאה!
+                            </button>
+</div>
+</section>
+<!-- Question 2: multiple choices | שאלה 2: בחירה מרובה -->
+<section class="quiz-card question-panel" hidden="" id="question-2">
+<span class="quiz-number">02</span>
+<h3 tabindex="-1">הרגלים חכמים</h3>
+<fieldset class="question-fieldset">
+<legend class="question-prompt">
+                                אילו פעולות עוזרות לצמצם בזבוז?
+                            </legend>
+<p class="quiz-hint">
+                                יש לסמן את כל התשובות הנכונות.
+                            </p>
+<label class="answer-option">
+<input id="q2a" type="checkbox"/>
+<span>בדיקה של מה שיש בבית.</span>
+</label>
+<label class="answer-option">
+<input id="q2b" type="checkbox"/>
+<span>בחירת כמות אוכל מתאימה.</span>
+</label>
+<label class="answer-option">
+<input id="q2c" type="checkbox"/>
+<span>
+                                    שימוש בשקית חדשה בכל יום.
+                                </span>
+</label>
+<label class="answer-option">
+<input id="q2d" type="checkbox"/>
+<span>שימוש בקופסת אוכל רב-פעמית.</span>
+</label>
+<label class="answer-option">
+<input id="q2e" type="checkbox"/>
+<span>הכנת יותר אוכל ממה שצריך.</span>
+</label>
+</fieldset>
+<div aria-live="polite" class="question-feedback" id="feedback-2" role="status"></div>
+<div class="question-actions">
+<button class="quiz-button teal-action" id="check-2" type="button" data-teal-shape="c">
+                                בדיקת תשובות
+                            </button>
+<button class="quiz-button teal-action" hidden="" id="next-2" type="button" data-teal-shape="d">
+                                לשאלה הבאה!
+                            </button>
+</div>
+</section>
+<!-- Question 3: order the steps | שאלה 3: סידור הצעדים -->
+<section class="quiz-card question-panel" hidden="" id="question-3">
+<span class="quiz-number">03</span>
+<h3 tabindex="-1">מה קודם למה?</h3>
+<p class="question-prompt" id="order-instruction">
+                            סידור שלושת הצעדים לפי הסדר בעזרת החיצים.
+                        </p>
+<ol aria-describedby="order-instruction" class="order-list" id="order-list">
+<li class="order-item" data-step="pack" id="order-pack">
+<span>אריזה בקופסה רב-פעמית.</span>
+<div class="order-controls">
+<button aria-label="העברת האריזה למעלה" class="move-up" type="button">↑</button>
+<button aria-label="העברת האריזה למטה" class="move-down" type="button">↓</button>
+</div>
+</li>
+<li class="order-item" data-step="home" id="order-home">
+<span>בדיקה של מה שיש בבית.</span>
+<div class="order-controls">
+<button aria-label="העברת בדיקת הבית למעלה" class="move-up" type="button">↑</button>
+<button aria-label="העברת בדיקת הבית למטה" class="move-down" type="button">↓</button>
+</div>
+</li>
+<li class="order-item" data-step="amount" id="order-amount">
+<span>בחירת כמות מתאימה.</span>
+<div class="order-controls">
+<button aria-label="העברת בחירת הכמות למעלה" class="move-up" type="button">↑</button>
+<button aria-label="העברת בחירת הכמות למטה" class="move-down" type="button">↓</button>
+</div>
+</li>
+</ol>
+<p id="order-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+<div aria-live="polite" class="question-feedback" id="feedback-3" role="status"></div>
+<div class="question-actions">
+<button class="quiz-button teal-action" id="check-3" type="button" data-teal-shape="e">
+                                בדיקת הסדר
+                            </button>
+<button class="quiz-button teal-action" hidden="" id="next-3" type="button" data-teal-shape="f">
+                                לשאלה האחרונה!
+                            </button>
+</div>
+</section>
+<!-- Question 4: dropdown list | שאלה 4: רשימת בחירה -->
+<section class="quiz-card question-panel" hidden="" id="question-4">
+<span class="quiz-number">04</span>
+<h3 tabindex="-1">במה כדאי לארוז?</h3>
+<p>הכריך והתפוח כבר מוכנים.</p>
+<label class="question-prompt" for="q4">
+                            איזו אריזה תעזור לצמצם פסולת?
+                        </label>
+<p class="quiz-hint" id="q4-choice-hint">בחרו אריזה אחת.</p>
+<div class="quiz-select-wrap">
+<select aria-describedby="q4-choice-hint" class="quiz-select" id="q4">
+<option value="">בחירת אריזה...</option>
+<option value="a">
+                                שקית חד-פעמית.
+                            </option>
+<option value="b">
+                                קופסת אוכל רב-פעמית.
+                            </option>
+<option value="c">
+                                ניילון נצמד.
+                            </option>
+</select>
+<span aria-hidden="true" class="quiz-select-icon"><img alt="" src="images/site-illustration.png"/></span>
+<span aria-hidden="true" class="quiz-select-arrow"></span>
+</div>
+
+<div aria-live="polite" class="question-feedback" id="feedback-4" role="status"></div>
+<div class="question-actions">
+<button class="quiz-button teal-action" id="check-4" type="button" data-teal-shape="g">
+                                בדיקת תשובה
+                            </button>
+<button class="quiz-button teal-action" hidden="" id="next-4" type="button" data-teal-shape="h"><span class="finish-check" aria-hidden="true">✓</span><span class="finish-label">סיום האתגר!</span><span aria-hidden="true" class="finish-star finish-star-a">✦</span><span aria-hidden="true" class="finish-star finish-star-b">✦</span></button>
+</div>
+</section>
+<!-- Success screen | מסך סיום השאלון -->
+<section class="quiz-success" hidden="" id="quiz-success">
+<div class="celebration-effects" id="celebration-effects" aria-hidden="true"></div>
+
+<div class="success-content">
+
+<div class="achievement-heading"><div class="achievement-medal" aria-hidden="true"><img src="images/site-illustration-11.webp" alt="" width="300" height="300"></div><div class="achievement-copy"><h3 id="achievement-heading-text" tabindex="-1">כל הכבוד!</h3><p id="success-greeting"></p><p class="success-summary">האתגר הושלם בהצלחה!</p></div></div>
+<p aria-live="polite" class="lms-notice" hidden="" id="lms-success-notice" role="status"></p>
+
+<div class="success-steps">
+<div class="success-badge"><img alt="" src="images/site-illustration-12.webp"/><span>בדיקה</span></div>
+<div class="success-badge"><img alt="" src="images/site-illustration-13.webp"/><span>תכנון</span></div>
+<div class="success-badge"><img alt="" src="images/site-illustration-14.webp"/><span>אריזה</span></div>
+</div>
+
+<p class="quiz-hint" hidden="" id="retry-score-note">אפשר לתרגל שוב. הציון שכבר נשמר בניסיון הזה במודל לא ישתנה.</p>
+<div class="success-actions">
+
+<a class="back-home-button teal-action" href="#start" data-teal-shape="h">
+                            חזרה להתחלה
+                        </a>
+<button type="button" id="exit-learning-site" class="success-exit">ליציאה מהאתר</button>
+<button type="button" id="retry-quiz" class="retry-button success-retry-link" hidden>תרגול נוסף</button>
+<p id="success-exit-status" role="status" hidden></p>
+</div>
+</div>
+</section>
+
+</div>
+<!-- Quiz illustration | איור השאלון -->
+<aside class="quiz-side">
+<div class="quiz-art">
+<div aria-hidden="true" class="quiz-art-shape" id="quiz-art-shape"></div>
+<span aria-hidden="true" class="quiz-deco deco-one">✦</span>
+<span aria-hidden="true" class="quiz-deco deco-two">✳</span>
+<img alt="ארבעת הילדים מכינים ארוחת עשר בקופסה רב-פעמית" id="quiz-side-art-img" src="images/site-quiz-side-art-img.webp"/>
+</div>
+<div class="quiz-floating-note" id="quiz-side-art-note">
+                            🌟 בדרך לארוחה חכמה!
+                        </div>
+<div class="quiz-reminder">
+<h3>חשוב לזכור:</h3>
+<p>
+                            בדיקת מה שיש בבית, תכנון הכמות ובחירת אריזה שאפשר להשתמש בה שוב!
+                        </p>
+</div>
+</aside>
+</div>
+</div>
+</section>
+</main>
+<!-- Final celebration video | סרטון חגיגת הסיום -->
+<div id="victory-overlay" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="חגיגת השלמת האתגר"><div id="victory-backdrop" aria-hidden="true"></div><video id="victory-video" playsinline muted preload="metadata" aria-label="סרטון חגיגת ניצחון" tabindex="-1"></video><audio id="victory-sound" preload="auto" src="audio/site-victory-sound.wav"></audio></div>
+<!-- Credits and academic disclaimer | קרדיטים והצהרה על עבודה אקדמית -->
+<footer class="site-footer">
+<p>תכנון חכם, פחות בזבוז 🌱</p>
+<small>יחידת למידה בנושא צמצום בזבוז מזון ואריזות · 2026</small>
+<small class="site-credits">התוצר פותח במסגרת מטלה אקדמית בקורס תכנות 3, ללא שיתוף פעולה עם הלקוח במסגרת המטלה.</small>
+<small class="site-credits">האיורים ורכיבים בתוצר נוצרו בסיוע כלי בינה מלאכותית. תיעוד מפורט במסמך המלווה. · <a href="https://fonts.google.com/specimen/Rubik">Rubik</a> (OFL)</small>
+<small class="site-credits">ספריות: <a href="https://getbootstrap.com/">Bootstrap 5.3.3</a> (MIT) · <a href="https://github.com/pipwerks/scorm-api-wrapper">pipwerks SCORM Wrapper</a> (MIT)</small>
+</footer>
+<!-- Load scripts after the page elements | טעינת קובצי הקוד לאחר רכיבי העמוד -->
+<script src="js/scorm-api-wrapper.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/quiz.js"></script>
+<!-- Accessibility menu | תפריט נגישות -->
+<div aria-label="כלי נגישות" id="a11y-tools">
+<div hidden="" id="a11y-panel" role="region" aria-label="כלי נגישות"><h3 class="access-title">נגישות</h3>
+<button aria-pressed="false" id="a11y-nikud" type="button">הצגת ניקוד</button>
+<button id="a11y-read" type="button">הקראת החלק הנוכחי</button>
+<button disabled="" id="a11y-stop" type="button">עצירת הקראה</button><button aria-pressed="false" id="a11y-motion" type="button">עצירת תנועה באתר</button>
+<button aria-pressed="false" id="a11y-quiz-sound" type="button">השתקת צלילי הטופס</button>
+<button aria-pressed="false" id="a11y-standard-cursor" type="button">שימוש בסמן עכבר רגיל</button>
+<p aria-live="polite" id="a11y-status" role="status"></p>
+</div>
+<button aria-controls="a11y-panel" aria-expanded="false" id="a11y-toggle" type="button"><svg aria-hidden="true" fill="none" focusable="false" height="21" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="21"><circle cx="12" cy="4" r="2"></circle><path d="M4 9l8 2 8-2M12 11v5m0 0-4 6m4-6 4 6"></path></svg>נגישות</button>
+</div>
+<script src="js/reading-support.js"></script>
+<script src="js/lesson-video.js"></script>
+<script src="js/navigation-and-success.js"></script>
+
+<script id="sandwich-quiz-effects" src="js/quiz-effects.js"></script>
+
+<script id="game-lock-controller" src="js/game-lock.js"></script>
+
+<script id="approved-game-loader-controller" src="js/game-loader.js"></script>
+<script id="learning-detail-motion-controller" src="js/learning-motion.js"></script>
+<script id="quiz-entry-controller" src="js/quiz-transition.js"></script>
+<script src="js/exit.js"></script>
+</body>
+</html>
